@@ -75,6 +75,10 @@ document.addEventListener('DOMContentLoaded', () => {
           'Geopolitics Research Notes',
           '故障診断と原因の切り分け'
         ],
+        '.card .button': [
+          '夢馬AIを使う <span aria-hidden="true">↗</span>',
+          'Use Yumeuma AI <span aria-hidden="true">↗</span>'
+        ],
         '.card p': [
           'Google ColabとHugging FaceでAIモデルを動かし、Hugging Face Spaces上の夢馬AIをWebサイトに埋め込んで公開しています。',
           'GitHub Pagesで公開しているポートフォリオ。HTML/CSS/JavaScriptを使い、情報設計からデザイン、実装、改善まで自分で進めています。',
@@ -160,6 +164,9 @@ document.addEventListener('DOMContentLoaded', () => {
           'Geopolitics Research Notes',
           'Troubleshooting and Root Cause Analysis'
         ],
+        '.card .button': [
+          'Use Yumeuma AI <span aria-hidden="true">↗</span>'
+        ],
         '.card p': [
           'An AI project using Google Colab and Hugging Face. The Yumeuma AI demo is now embedded in this portfolio through Hugging Face Spaces.',
           'A portfolio published with GitHub Pages. I work on its information architecture, design, implementation, and improvements using HTML, CSS, and JavaScript.',
@@ -209,7 +216,7 @@ document.addEventListener('DOMContentLoaded', () => {
           document.querySelectorAll(selector).forEach((node, index) => {
             const value = values[index];
             if (value === undefined) return;
-            if (selector === '.hero-lead' || selector === '.hero-actions .button.primary' || selector === '.about-copy p') {
+            if (selector === '.hero-lead' || selector === '.hero-actions .button.primary' || selector === '.about-copy p' || selector === '.card .button') {
               node.innerHTML = value;
             } else {
               node.textContent = value;
