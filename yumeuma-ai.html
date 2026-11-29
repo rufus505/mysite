@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e1b">
+  <meta name="description" content="夢馬AIと会話できるチャットページ。Qwen2.5-3B-Instructを利用した個人AI実験です。">
+  <link rel="canonical" href="https://rufus505.github.io/mysite/yumeuma-ai.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="夢馬AI | Yuma Eto">
+  <meta property="og:description" content="Qwen2.5-3B-Instructを利用した個人AI実験。">
+  <meta property="og:url" content="https://rufus505.github.io/mysite/yumeuma-ai.html">
+  <title>夢馬AI | Yuma Eto</title>
+  <link rel="icon" href="/mysite/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/mysite/yumeuma-ai.css">
+  <script type="module" src="/mysite/yumeuma-ai.js"></script>
+</head>
+<body>
+  <header class="ai-header">
+    <a class="brand" href="/mysite/" aria-label="Yuma Eto ホーム">YE<span>.</span></a>
+    <div class="header-label">PERSONAL AI EXPERIMENT</div>
+    <a class="back-link" href="/mysite/">ポートフォリオへ <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="ai-main">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow"><span class="pulse"></span> HUGGING FACE SPACE</div>
+      <h1 id="page-title">夢馬<span>AI.</span></h1>
+      <p>Qwen2.5-3B-Instruct を利用した、パーソナルAI実験。</p>
+    </section>
+
+    <section class="chat-panel" aria-label="夢馬AIチャット">
+      <div class="chat-toolbar">
+        <div class="model-info">
+          <span class="model-indicator" aria-hidden="true"></span>
+          <div><strong>YUMEUMA AI</strong><small>Qwen2.5-3B-Instruct</small></div>
+        </div>
+        <button class="reset-button" id="resetChat" type="button" title="会話をクリア">会話をクリア</button>
+      </div>
+
+      <div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions text">
+        <article class="message assistant-message">
+          <div class="message-label">夢馬AI</div>
+          <div class="bubble">こんにちは！夢馬AIです。気軽に話しかけてください。</div>
+        </article>
+      </div>
+
+      <div class="typing-status" id="typingStatus" aria-live="polite"></div>
+      <form class="composer" id="chatForm">
+        <label class="visually-hidden" for="messageInput">メッセージ</label>
+        <textarea id="messageInput" name="message" rows="1" maxlength="2000" placeholder="夢馬AIにメッセージを送る..." required></textarea>
+        <button class="send-button" id="sendButton" type="submit" aria-label="メッセージを送信">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.8 21 12 4 19.2l2.1-6.1L15 12l-8.9-1.1L4 4.8Z"/></svg>
+        </button>
+      </form>
+      <p class="chat-note">AIの回答には誤りが含まれる場合があります。個人情報や秘密情報は入力しないでください。</p>
+    </section>
+
+    <footer class="ai-footer">
+      <span>POWERED BY HUGGING FACE</span>
+      <a href="https://huggingface.co/spaces/Rufus7613/yumeuma-ai" target="_blank" rel="noopener noreferrer">Spaceを開く ↗</a>
+    </footer>
+  </main>
+</body>
+</html>
