@@ -258,8 +258,8 @@ document.addEventListener('DOMContentLoaded', () => {
           button.setAttribute('aria-pressed', String(active));
         });
         const labels = english
-          ? ['About','Projects','Research','Learning','Journal']
-          : ['プロフィール','制作','研究・関心','学習','ジャーナル'];
+          ? ['About','Projects','Research','Learning','Journal','Yumeuma AI']
+          : ['プロフィール','制作','研究・関心','学習','ジャーナル','夢馬AI'];
         navLinks.querySelectorAll('a').forEach((link,index) => { link.textContent = labels[index]; });
         applyTranslations(language);
         document.querySelector('.skip-link').textContent = english ? 'Skip to content' : '本文へスキップ';
