@@ -62,10 +62,17 @@
             <span class="ai-kicker">INTERACTIVE DEMO</span>
             <h2 id="demo-title">夢馬AIと会話する</h2>
           </div>
-          <a class="button secondary ai-open-link" href="https://rufus7613-yumeuma-ai.hf.space" target="_blank" rel="noopener noreferrer">別タブで開く ↗</a>
+          <div class="ai-demo-actions">
+            <button class="button secondary ai-expand-button" id="aiExpandButton" type="button" aria-expanded="false" aria-controls="aiDemoFrame">全画面表示 ⛶</button>
+            <a class="button secondary ai-open-link" href="https://rufus7613-yumeuma-ai.hf.space" target="_blank" rel="noopener noreferrer">別タブで開く ↗</a>
+          </div>
         </div>
 
-        <div class="ai-demo-frame">
+        <div class="ai-demo-frame" id="aiDemoFrame">
+          <div class="ai-demo-toolbar">
+            <span>YUMEUMA AI / LIVE DEMO</span>
+            <button class="ai-demo-close" id="aiDemoClose" type="button">閉じる ×</button>
+          </div>
           <iframe
             src="https://rufus7613-yumeuma-ai.hf.space"
             title="夢馬AI - Hugging Face Spaces"
@@ -100,10 +107,34 @@
               <li><strong>Python</strong><span>AIアプリケーションの実装</span></li>
               <li><strong>Gradio</strong><span>チャットインターフェース</span></li>
               <li><strong>Hugging Face Spaces</strong><span>アプリケーションの公開・実行環境</span></li>
-              <li><strong>Qwen2.5-3B</strong><span>使用モデル（プロジェクト設定に基づく）</span></li>
+              <li><strong>Qwen/Qwen2.5-3B-Instruct</strong><span>使用する言語モデル</span></li>
             </ul>
           </article>
         </div>
+        <section class="ai-model-spec" aria-labelledby="model-spec-title">
+          <span class="ai-card-index">03 / MODEL SPECIFICATION</span>
+          <h3 id="model-spec-title">モデル情報</h3>
+          <dl class="ai-spec-grid">
+            <div><dt>Model</dt><dd>Qwen/Qwen2.5-3B-Instruct</dd></div>
+            <div><dt>Parameters</dt><dd>約30億（3B）</dd></div>
+            <div><dt>Framework / UI</dt><dd>Python · Gradio</dd></div>
+            <div><dt>Platform</dt><dd>Hugging Face Spaces</dd></div>
+          </dl>
+        </section>
+        <section class="ai-history-section" aria-labelledby="history-title">
+          <span class="ai-card-index">04 / DEVELOPMENT HISTORY</span>
+          <h3 id="history-title">開発履歴</h3>
+          <ol class="ai-timeline">
+            <li>
+              <time datetime="2026-09-17">2026.09.17</time>
+              <div><strong>公開モデルをColabで動かす</strong><p>Hugging Faceで公開されているモデルを探し、Google Colab上で実行。コードや使い方を確認しながら、夢馬AIの原型を作り始める。</p></div>
+            </li>
+            <li>
+              <time datetime="2026-11-29">2026.11.29</time>
+              <div><strong>Hugging Face Spacesで公開・Webサイトに統合</strong><p>Gradioを使ったアプリをHugging Face Spacesで公開し、GitHub Pagesのmysiteに埋め込み。サイト内から実際に会話できるデモを実現。</p></div>
+            </li>
+          </ol>
+        </section>
         <aside class="ai-privacy-note">
           <strong>利用時の注意</strong>
           <p>入力したメッセージは、埋め込み先であるHugging Face Spaces上のアプリケーションに送信されます。個人情報や他人に知られたくない情報は入力しないでください。回答はAIによって生成されるため、重要な情報は別の信頼できる資料でも確認してください。</p>
@@ -112,6 +143,33 @@
     </section>
   </main>
 
+  <script>
+    (() => {
+      const frame = document.getElementById('aiDemoFrame');
+      const expandButton = document.getElementById('aiExpandButton');
+      const closeButton = document.getElementById('aiDemoClose');
+      if (!frame || !expandButton || !closeButton) return;
+
+      const setExpanded = (expanded) => {
+        frame.classList.toggle('is-expanded', expanded);
+        document.body.classList.toggle('ai-demo-expanded', expanded);
+        expandButton.setAttribute('aria-expanded', String(expanded));
+        expandButton.textContent = expanded ? '全画面表示を終了' : '全画面表示 ⛶';
+        if (expanded) closeButton.focus();
+        else expandButton.focus();
+      };
+
+      expandButton.addEventListener('click', () => {
+        setExpanded(expandButton.getAttribute('aria-expanded') !== 'true');
+      });
+      closeButton.addEventListener('click', () => setExpanded(false));
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && frame.classList.contains('is-expanded')) {
+          setExpanded(false);
+        }
+      });
+    })();
+  </script>
   <footer class="ai-footer">
     <div class="container ai-footer-inner">
       <span>© 2026 Yuma Eto</span>
