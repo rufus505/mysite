@@ -1,7 +1,7 @@
 // Register the service worker to speed up repeat visits with browser-side caching.
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/mysite/sw.js', { scope: '/mysite/' }).catch(() => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
       // The site remains usable even if service-worker registration fails.
     });
   }, { once: true });
