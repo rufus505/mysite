@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mysite-static-v1';
+const CACHE_NAME = 'mysite-static-v2';
 const APP_PREFIX = '/mysite/';
 
 self.addEventListener('install', () => {
