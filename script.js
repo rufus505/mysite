@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ],
         '.card .button': [
           '夢馬AIを使う <span aria-hidden="true">↗</span>',
-          'Use Yumeuma AI <span aria-hidden="true">↗</span>'
+          'Use Yuma AI <span aria-hidden="true">↗</span>'
         ],
         '.card p': [
           'Google ColabとHugging FaceでAIモデルを動かし、Hugging Face Spaces上の夢馬AIをWebサイトに埋め込んで公開しています。',
@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
           'Use Yumeuma AI <span aria-hidden="true">↗</span>'
         ],
         '.card p': [
-          'An AI project using Google Colab and Hugging Face. The Yumeuma AI demo is now embedded in this portfolio through Hugging Face Spaces.',
+          'An AI project using Google Colab and Hugging Face. The Yuma AI demo is now embedded in this portfolio through Hugging Face Spaces.',
           'A portfolio published with GitHub Pages. I work on its information architecture, design, implementation, and improvements using HTML, CSS, and JavaScript.',
           'How are AI-generated and human-written texts becoming similar? This research project explores writing characteristics and interaction through investigation and presentation.',
           'A science-fiction universe built around the super-organism Xeros and the planet Glaeva, with original settings and history.',
@@ -265,7 +265,7 @@ document.addEventListener('DOMContentLoaded', () => {
           button.setAttribute('aria-pressed', String(active));
         });
         const labels = english
-          ? ['About','Projects','Research','Learning','Journal','Yumeuma AI']
+          ? ['About','Projects','Research','Learning','Journal','Yuma AI']
           : ['プロフィール','制作','研究・関心','学習','ジャーナル','夢馬AI'];
         navLinks.querySelectorAll('a').forEach((link,index) => { link.textContent = labels[index]; });
         applyTranslations(language);
