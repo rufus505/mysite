@@ -41,25 +41,30 @@ function addMessage(role, text) {
 }
 
 function extractReply(data) {
-  if (typeof data === "string") return data;
-  if (Array.isArray(data)) {
-    for (let i = data.length - 1; i >= 0; i -= 1) {
-      const item = data[i];
-      if (typeof item === "string" && item.trim()) return item;
-      if (item && typeof item === "object") {
-        if (typeof item.text === "string") return item.text;
-        if (typeof item.content === "string") return item.content;
-        if (typeof item.message === "string") return item.message;
-        if (Array.isArray(item) && typeof item[item.length - 1] === "string") return item[item.length - 1];
+  function findText(value) {
+    if (typeof value === "string") return value.trim() || "";
+    if (Array.isArray(value)) {
+      for (let i = value.length - 1; i >= 0; i -= 1) {
+        const text = findText(value[i]);
+        if (text) return text;
+      }
+      return "";
+    }
+    if (value && typeof value === "object") {
+      if (value.role === "user") return "";
+      for (const key of ["text", "response", "content", "message", "output"]) {
+        if (typeof value[key] === "string" && value[key].trim()) return value[key].trim();
+      }
+      for (const key of ["data", "value", "messages", "history"]) {
+        if (value[key] !== undefined) {
+          const text = findText(value[key]);
+          if (text) return text;
+        }
       }
     }
+    return "";
   }
-  if (data && typeof data === "object") {
-    for (const key of ["text", "response", "message", "content", "output"]) {
-      if (typeof data[key] === "string") return data[key];
-    }
-  }
-  return "";
+  return findText(data);
 }
 
 function setBusy(busy) {
