@@ -29,6 +29,9 @@ AI・プログラミング・数学・国際情勢など、気になったこと
 
 ## Features
 
+- Hugging Face Spaces（Gradio API）と連携した夢馬AIチャット
+- Qwen2.5-3B-Instructを利用したAIデモページ（`yumeuma-ai.html`）
+
 - ダークテーマ／ライトテーマの切り替え
 - 選択したテーマのブラウザ内保存
 - PC・タブレット・スマートフォンに対応したレスポンシブデザイン
@@ -51,6 +54,9 @@ AI・プログラミング・数学・国際情勢など、気になったこと
 ```text
 mysite/
 ├── index.html       # ページ構造・メタ情報・構造化データ
+├── yumeuma-ai.html  # 夢馬AIチャットページ
+├── yumeuma-ai.css   # 夢馬AIページのデザイン
+├── yumeuma-ai.js    # Gradio API接続・チャット処理
 ├── style.css        # デザイン・レスポンシブ対応
 ├── script.js        # テーマ切り替え・言語切り替え・UI制御
 ├── favicon.png      # サイトアイコン
@@ -69,7 +75,7 @@ mysite/
 - `robots.txt` でサイトマップの場所を案内
 - `sitemap.xml` に公開中のトップページを登録
 
-現在は1ページ構成のため、サイトマップにはトップページのみを掲載しています。独立した記事・プロジェクトページを追加した場合は、そのURLもサイトマップに追加してください。
+夢馬AIの独立ページもサイトマップに登録しています。
 
 ## Run Locally
 
