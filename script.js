@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
           '故障診断と原因の切り分け'
         ],
         '.card p': [
-          'Google ColabとHugging Faceを使ってAIモデルを動かし、応答やカスタマイズの可能性を試す実験。将来的には自分のWebサイトとの連携も検討しています。',
+          'Google ColabとHugging FaceでAIモデルを動かし、Hugging Face Spaces上の夢馬AIをWebサイトに埋め込んで公開しています。',
           'GitHub Pagesで公開しているポートフォリオ。HTML/CSS/JavaScriptを使い、情報設計からデザイン、実装、改善まで自分で進めています。',
           'AIと人間の文章表現はどのように似ていくのか。文章の特徴や相互作用に注目し、問いを立てて調査・発表する探究活動です。',
           '超生命体Xerosと惑星Glaevaを中心に、独自の設定や歴史を組み立てるSF世界観プロジェクト。',
@@ -161,7 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
           'Troubleshooting and Root Cause Analysis'
         ],
         '.card p': [
-          'An experiment using Google Colab and Hugging Face to run AI models and explore their responses and customization. I am also considering connecting the model to my own website in the future.',
+          'An AI project using Google Colab and Hugging Face. The Yumeuma AI demo is now embedded in this portfolio through Hugging Face Spaces.',
           'A portfolio published with GitHub Pages. I work on its information architecture, design, implementation, and improvements using HTML, CSS, and JavaScript.',
           'How are AI-generated and human-written texts becoming similar? This research project explores writing characteristics and interaction through investigation and presentation.',
           'A science-fiction universe built around the super-organism Xeros and the planet Glaeva, with original settings and history.',
