@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e1b">
+  <meta name="author" content="Yuma Eto">
+  <meta name="description" content="夢馬AIをブラウザから体験できるデモページです。Hugging Face Spaces上で公開しているAIアシスタントと会話できます。">
+  <link rel="canonical" href="https://rufus505.github.io/mysite/yumeuma-ai.html">
+  <title>夢馬AI | Yuma Eto Portfolio</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="Yuma Eto | Portfolio">
+  <meta property="og:title" content="夢馬AI | Yuma Eto Portfolio">
+  <meta property="og:description" content="Hugging Face Spacesを活用した、個人開発のAIアシスタント。">
+  <meta property="og:url" content="https://rufus505.github.io/mysite/yumeuma-ai.html">
+  <meta property="og:image" content="https://rufus505.github.io/mysite/ogp.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="夢馬AI | Yuma Eto Portfolio">
+  <meta name="twitter:description" content="Hugging Face Spacesを活用した、個人開発のAIアシスタント。">
+  <meta name="twitter:image" content="https://rufus505.github.io/mysite/ogp.svg">
+  <link rel="icon" href="/mysite/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/mysite/style.min.css">
+  <link rel="stylesheet" href="/mysite/yumeuma-ai.css">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('theme');
+      const preferredTheme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = savedTheme || preferredTheme;
+    } catch (_) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
+</head>
+<body class="ai-page">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header class="ai-topbar">
+    <nav class="container ai-nav" aria-label="メインナビゲーション">
+      <a class="brand" href="/mysite/" aria-label="Yuma Eto ポートフォリオ">YE<span>.</span></a>
+      <a class="ai-back-link" href="/mysite/">← Back to Portfolio</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="ai-hero">
+      <div class="container">
+        <div class="eyebrow">AI PROJECT / LIVE DEMO</div>
+        <h1>夢馬<span>AI.</span></h1>
+        <p class="ai-lead"><strong>Personal AI Assistant</strong><br>自分で動かしたAIモデルを、誰でも試せるチャットアシスタントとして公開するプロジェクトです。</p>
+        <div class="ai-meta" aria-label="プロジェクト情報">
+          <span>Hugging Face Spaces</span>
+          <span>Gradio</span>
+          <span>Qwen2.5-3B</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ai-demo-section" aria-labelledby="demo-title">
+      <div class="container">
+        <div class="ai-section-heading">
+          <div>
+            <span class="ai-kicker">INTERACTIVE DEMO</span>
+            <h2 id="demo-title">夢馬AIと会話する</h2>
+          </div>
+          <a class="button secondary ai-open-link" href="https://rufus7613-yumeuma-ai.hf.space" target="_blank" rel="noopener noreferrer">別タブで開く ↗</a>
+        </div>
+
+        <div class="ai-demo-frame">
+          <iframe
+            src="https://rufus7613-yumeuma-ai.hf.space"
+            title="夢馬AI - Hugging Face Spaces"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="clipboard-write"
+          ></iframe>
+        </div>
+        <p class="ai-demo-caption">初回のアクセスや、しばらく利用されていなかった後は、AIの起動に時間がかかる場合があります。</p>
+        <noscript><p class="ai-notice">チャットを利用するにはJavaScriptを有効にしてください。<a href="https://rufus7613-yumeuma-ai.hf.space" target="_blank" rel="noopener noreferrer">Hugging Faceで夢馬AIを開く</a></p></noscript>
+      </div>
+    </section>
+
+    <section class="ai-about-section" aria-labelledby="about-title">
+      <div class="container">
+        <div class="ai-section-heading">
+          <div>
+            <span class="ai-kicker">ABOUT THE PROJECT</span>
+            <h2 id="about-title">夢馬AIについて</h2>
+          </div>
+        </div>
+        <div class="ai-about-grid">
+          <article class="ai-about-card">
+            <span class="ai-card-index">01 / PURPOSE</span>
+            <h3>モデルを動かし、使える形にする</h3>
+            <p>AIモデルを実際に動かす経験から発展させ、チャット形式で利用できるデモとして公開しています。モデルの実行環境にはHugging Face Spacesを使用しています。</p>
+          </article>
+          <article class="ai-about-card">
+            <span class="ai-card-index">02 / TECHNOLOGY</span>
+            <h3>使用技術</h3>
+            <ul class="ai-tech-list">
+              <li><strong>Python</strong><span>AIアプリケーションの実装</span></li>
+              <li><strong>Gradio</strong><span>チャットインターフェース</span></li>
+              <li><strong>Hugging Face Spaces</strong><span>アプリケーションの公開・実行環境</span></li>
+              <li><strong>Qwen2.5-3B</strong><span>使用モデル（プロジェクト設定に基づく）</span></li>
+            </ul>
+          </article>
+        </div>
+        <aside class="ai-privacy-note">
+          <strong>利用時の注意</strong>
+          <p>入力したメッセージは、埋め込み先であるHugging Face Spaces上のアプリケーションに送信されます。個人情報や他人に知られたくない情報は入力しないでください。回答はAIによって生成されるため、重要な情報は別の信頼できる資料でも確認してください。</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ai-footer">
+    <div class="container ai-footer-inner">
+      <span>© 2026 Yuma Eto</span>
+      <a href="/mysite/">← Back to Portfolio</a>
+    </div>
+  </footer>
+</body>
+</html>
