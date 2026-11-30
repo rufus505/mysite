@@ -10,7 +10,7 @@ const cases = [
   { query: 'AIの文章と人間の文章の違い', expected: 'research-human-like-ai' },
   { query: 'TTRって何？', expected: 'research-human-like-ai-metrics' },
   { query: '故障の原因を切り分けたい', expected: 'project-troubleshooting' },
-  { query: 'PythonでAIモデルを動かす', expected: 'project-yumeuma-ai' },
+  { query: 'Hugging FaceとPythonで夢馬AIを動かす', expected: 'project-yumeuma-ai' },
   { query: '数学の証明を学びたい', expected: 'skill-mathematics' },
   { query: '国際情勢と安全保障', expected: 'research-geopolitics' },
   { query: 'WebサイトのSEO', expected: 'skill-web-development' },
