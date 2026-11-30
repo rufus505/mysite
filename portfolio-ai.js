@@ -1,3 +1,5 @@
+import "./portfolio-search.js";
+import "./portfolio-rag.js";
 import { CreateWebWorkerMLCEngine } from "https://esm.run/@mlc-ai/web-llm@0.2.89";
 
 const MODEL_IDS = {
