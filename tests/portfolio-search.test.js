@@ -11,7 +11,7 @@ const cases = [
   { query: 'TTRって何？', expected: 'research-human-like-ai-metrics' },
   { query: '故障の原因を切り分けたい', expected: 'project-troubleshooting' },
   { query: 'Hugging FaceとPythonで夢馬AIを動かす', expected: 'project-yumeuma-ai' },
-  { query: '数学の証明を学びたい', expected: 'skill-mathematics' },
+  { query: 'ガロア理論と数学の証明を学ぶ', expected: 'skill-mathematics' },
   { query: '国際情勢と安全保障', expected: 'research-geopolitics' },
   { query: 'WebサイトのSEO', expected: 'skill-web-development' },
   { query: 'XerosのSF世界観', expected: 'project-xeros' }
@@ -26,6 +26,7 @@ for (const testCase of cases) {
 }
 
 assert.deepEqual(PortfolioSearch.search(data, ''), [], 'Empty query should return no results');
+assert.deepEqual(PortfolioSearch.search(data, 'qzxv-984-no-match'), [], 'Unrelated query should return no results');
 assert.ok(PortfolioSearch.search(data, 'AI', { type: 'research' }).every(item => item.type === 'research'),
   'Type filter should only return research records');
 
