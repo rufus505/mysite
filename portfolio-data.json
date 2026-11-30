@@ -1,0 +1,437 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-11-30",
+  "language": "ja",
+  "description": "Yuma Etoの公開ポートフォリオをPortfolio AIが検索・参照するための構造化データ。各recordは独立して検索できる小さな情報単位。",
+  "profile": {
+    "name": "Yuma Eto",
+    "displayName": "Yuma Eto",
+    "role": "学生・制作者・学習者",
+    "tagline": "興味を知識に、知識を制作へ。",
+    "summary": "AI・プログラミング・数学・国際情勢などに関心を持ち、調査・実験・制作を通じて仕組みを理解する過程を記録している。",
+    "interests": [
+      "人工知能",
+      "プログラミング",
+      "数学",
+      "世界史",
+      "国際情勢",
+      "安全保障",
+      "SF世界観づくり",
+      "文房具"
+    ],
+    "website": "https://mysite-rho-azure.vercel.app/",
+    "github": "https://github.com/rufus505"
+  },
+  "skills": [
+    {
+      "id": "skill-web",
+      "name": "Web制作",
+      "level": "学習・実践中",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "description": "HTML・CSS・JavaScriptを使い、Webサイトの情報設計、デザイン、実装、改善に取り組む。"
+    },
+    {
+      "id": "skill-ai",
+      "name": "AI・機械学習",
+      "level": "学習・実験中",
+      "technologies": [
+        "Python",
+        "Google Colab",
+        "Hugging Face",
+        "LLM"
+      ],
+      "description": "AIモデルを実際に動かし、生成AIや大規模言語モデルの仕組みを学ぶ。"
+    },
+    {
+      "id": "skill-math",
+      "name": "数学",
+      "level": "学習中",
+      "technologies": [
+        "数学",
+        "証明",
+        "数学史"
+      ],
+      "description": "公式を覚えるだけでなく、数学的な考え方や証明、数学が発展してきた歴史を学ぶ。"
+    },
+    {
+      "id": "skill-research",
+      "name": "調査・分析",
+      "level": "探究活動で実践",
+      "technologies": [
+        "比較分析",
+        "データ整理",
+        "可視化"
+      ],
+      "description": "問いを立て、情報やデータを整理し、複数の視点から考察する。"
+    }
+  ],
+  "records": [
+    {
+      "id": "profile-overview",
+      "type": "profile",
+      "category": "profile",
+      "title": "プロフィールと活動方針",
+      "summary": "興味を知識に変え、調査・実験・制作を通じて理解を深める学生・制作者。",
+      "content": "数学や世界史を好み、物事を一つの見方だけで決めつけず、背景や仕組みを考えることに関心がある。最近はAI、プログラミング、情報技術への興味が強く、Web制作やAIモデルの実験に取り組む。国際情勢、安全保障、数学・科学の歴史、SFの世界観づくりにも関心がある。学びを調べる・試す・作る・振り返るという行動につなげることを大切にしている。",
+      "tags": [
+        "プロフィール",
+        "学習",
+        "制作",
+        "AI",
+        "数学",
+        "世界史"
+      ],
+      "technologies": [],
+      "date": null,
+      "status": "ongoing",
+      "url": "/about.html"
+    },
+    {
+      "id": "skill-web-development",
+      "type": "skill",
+      "category": "technology",
+      "title": "Web制作：HTML・CSS・JavaScript",
+      "summary": "静的Webサイトの情報設計、デザイン、実装、SEOや表示速度の改善に取り組む。",
+      "content": "HTML、CSS、JavaScriptを使ったWeb制作。ページ構成、ナビゲーション、レスポンシブデザイン、テーマと言語設定、SEO、CSSの最適化、Service Workerなどを学びながら実装・改善している。",
+      "tags": [
+        "Web制作",
+        "フロントエンド",
+        "サイト設計",
+        "SEO",
+        "パフォーマンス"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Vercel",
+        "GitHub"
+      ],
+      "date": null,
+      "status": "learning",
+      "url": "/projects.html"
+    },
+    {
+      "id": "skill-ai-ml",
+      "type": "skill",
+      "category": "technology",
+      "title": "AI・機械学習・大規模言語モデル",
+      "summary": "PythonやGoogle Colab、Hugging Faceを使い、AIモデルを動かしながら仕組みを学ぶ。",
+      "content": "生成AI、機械学習、AIエージェント、大規模言語モデル（LLM）に関心がある。モデルを利用するだけでなく、実際に動かして内部の仕組みや推論、学習、効率化について理解を深めたいと考えている。",
+      "tags": [
+        "AI",
+        "人工知能",
+        "機械学習",
+        "生成AI",
+        "LLM",
+        "大規模言語モデル"
+      ],
+      "technologies": [
+        "Python",
+        "Google Colab",
+        "Hugging Face"
+      ],
+      "date": null,
+      "status": "learning",
+      "url": "/learning.html"
+    },
+    {
+      "id": "skill-mathematics",
+      "type": "skill",
+      "category": "learning",
+      "title": "数学・証明・数学史",
+      "summary": "数学の公式だけでなく、証明や概念が生まれた背景・発見の歴史を学ぶ。",
+      "content": "数学の問題演習、証明、数学的な考え方に関心がある。高校数学から発展的な数学まで学び、ガロア理論などの抽象的な分野や、数学の発見・発展の歴史にも興味を持っている。",
+      "tags": [
+        "数学",
+        "証明",
+        "数学史",
+        "ガロア理論",
+        "学習"
+      ],
+      "technologies": [
+        "数学"
+      ],
+      "date": null,
+      "status": "learning",
+      "url": "/learning.html"
+    },
+    {
+      "id": "project-yumeuma-ai",
+      "type": "project",
+      "category": "ai-experiment",
+      "title": "夢馬AI — Personal AI Experiment",
+      "summary": "Google ColabとHugging FaceでAIモデルを動かし、Webサイト上で会話できるデモとして公開。",
+      "content": "Google ColabとHugging Faceを使った個人AI実験。Hugging Face Spaces上に夢馬AIを公開し、ポートフォリオのWebサイトに埋め込んでいる。AIモデルを実際に動かす経験を通じて、AIを使う側から仕組みを理解して作る側へ関心を広げている。",
+      "tags": [
+        "夢馬AI",
+        "AIモデル",
+        "チャットボット",
+        "生成AI",
+        "実験"
+      ],
+      "technologies": [
+        "Python",
+        "Google Colab",
+        "Hugging Face Spaces",
+        "Qwen2.5-3B"
+      ],
+      "date": null,
+      "status": "exploring",
+      "url": "/yumeuma-ai.html"
+    },
+    {
+      "id": "project-personal-website",
+      "type": "project",
+      "category": "web-development",
+      "title": "Personal Website — Yuma Eto Portfolio",
+      "summary": "HTML・CSS・JavaScriptで構築し、Vercelで公開している個人ポートフォリオ。",
+      "content": "情報設計からデザイン、実装、SEO、パフォーマンス改善まで継続的に取り組む個人Webサイト。GitHubでソースコードを管理し、Vercelを本番公開先として利用している。Projects、Research、Learning、Journalなどを独立したページとして構成している。",
+      "tags": [
+        "ポートフォリオ",
+        "Webサイト",
+        "Web制作",
+        "SEO",
+        "Vercel"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "GitHub",
+        "Vercel"
+      ],
+      "date": null,
+      "status": "in-progress",
+      "url": "/"
+    },
+    {
+      "id": "research-human-like-ai",
+      "type": "research",
+      "category": "ai-and-writing",
+      "title": "人間っぽいAI、AIっぽい人間！？",
+      "summary": "人間が書いた文章と生成AIの文章を比較し、文章表現の共通点や違いを探る探究活動。",
+      "content": "生成AIが自然な文章を書くようになった今、人間の文章とAIが生成した文章はどのような点で似ていて、どのような点で異なるのかを調べる。文章だけを見て書き手が人間かAIかを見分けられるのか、という問いを出発点に、文章の特徴を比較・分析する。学校での探究・発表を起点とした継続中の取り組み。",
+      "tags": [
+        "人間っぽいAI",
+        "AIっぽい人間",
+        "生成AI",
+        "人間",
+        "文章",
+        "探究活動"
+      ],
+      "technologies": [
+        "生成AI",
+        "文章分析",
+        "比較分析"
+      ],
+      "date": null,
+      "status": "in-progress",
+      "url": "/projects/human-like-ai.html"
+    },
+    {
+      "id": "research-human-like-ai-metrics",
+      "type": "research",
+      "category": "ai-and-writing",
+      "title": "AI文章と人間の文章を比較する分析指標",
+      "summary": "文長の分散、TTR、文字・記号比率を使って文章の特徴を比較する。",
+      "content": "文長の分散は文の長さのばらつきや文章のリズムを確認する指標。TTR（異なり語数比率）は語彙の多様性を捉える指標で、文章の長さに影響される。文字・記号比率は文字種や記号の使われ方を比較する。複数の文章サンプルについて指標を算出し、グラフで可視化して傾向を確認する。ただし、これらの指標だけでAI生成か人間による文章かを断定することはできず、ジャンル、文章量、媒体、編集条件などを考慮する必要がある。",
+      "tags": [
+        "文長の分散",
+        "TTR",
+        "異なり語数比率",
+        "文字比率",
+        "記号比率",
+        "文章分析",
+        "指標"
+      ],
+      "technologies": [
+        "統計",
+        "データ可視化",
+        "文章分析"
+      ],
+      "date": null,
+      "status": "in-progress",
+      "url": "/projects/human-like-ai.html"
+    },
+    {
+      "id": "project-troubleshooting",
+      "type": "project",
+      "category": "engineering",
+      "title": "故障診断と原因の切り分け",
+      "summary": "デジタル機器の不具合について、症状の観察・仮説・検証を通じて原因候補を絞る学習。",
+      "content": "身近なタブレット端末の不具合をきっかけに、機器が正常に動かないときの原因の探し方に関心を持った。観察できた事実と推測を分け、ソフトウェア、ハードウェア、電源、周辺環境などに原因候補を分類する。症状を記録し、仮説を立て、安全な範囲で確認し、根拠と不確実性を整理する。端末の分解や危険な操作は行わず、データ保護と安全を優先する。",
+      "tags": [
+        "故障診断",
+        "原因の切り分け",
+        "トラブルシューティング",
+        "ソフトウェア",
+        "ハードウェア",
+        "タブレット"
+      ],
+      "technologies": [
+        "システム",
+        "ハードウェア",
+        "ソフトウェア"
+      ],
+      "date": null,
+      "status": "learning",
+      "url": "/projects/troubleshooting.html"
+    },
+    {
+      "id": "research-ai-and-society",
+      "type": "research",
+      "category": "ai-and-society",
+      "title": "AIと社会",
+      "summary": "生成AIの進歩、AIエージェント、教育や情報格差、社会への影響に関心を持つ。",
+      "content": "生成AIの進歩やAIエージェントの発展だけでなく、教育、AI利用の格差、日常生活や社会への影響について考える。AIを一部の人だけが高度に使えるのではなく、多くの人が簡単に活用できるようにすることにも関心がある。",
+      "tags": [
+        "AIと社会",
+        "AIエージェント",
+        "教育",
+        "情報格差",
+        "生成AI"
+      ],
+      "technologies": [
+        "人工知能",
+        "社会"
+      ],
+      "date": null,
+      "status": "ongoing",
+      "url": "/research.html"
+    },
+    {
+      "id": "research-geopolitics",
+      "type": "research",
+      "category": "international-affairs",
+      "title": "国際情勢・安全保障",
+      "summary": "国際関係、紛争、地政学、日本を取り巻く安全保障環境を複数の視点から学ぶ。",
+      "content": "台湾海峡、朝鮮半島、日本の安全保障など、国際情勢に関する情報を集め、歴史的背景や複数の立場を踏まえて整理する個人学習。国際関係、紛争、地政学、日本を取り巻く安全保障環境に関心がある。",
+      "tags": [
+        "国際情勢",
+        "安全保障",
+        "地政学",
+        "台湾海峡",
+        "朝鮮半島",
+        "日本"
+      ],
+      "technologies": [
+        "世界史",
+        "国際関係"
+      ],
+      "date": null,
+      "status": "learning",
+      "url": "/research.html"
+    },
+    {
+      "id": "research-math-science",
+      "type": "research",
+      "category": "mathematics-and-science",
+      "title": "数学・科学・宇宙",
+      "summary": "数学の発展史や証明、科学技術、宇宙に関する新しい動向を学ぶ。",
+      "content": "数学が発展してきた歴史、数学的な証明、科学技術の新しい動向、宇宙に関心がある。公式や結論だけでなく、それらがどのような問題意識や発見から生まれたのかを理解したい。",
+      "tags": [
+        "数学",
+        "科学",
+        "宇宙",
+        "数学史",
+        "証明"
+      ],
+      "technologies": [
+        "数学",
+        "科学"
+      ],
+      "date": null,
+      "status": "learning",
+      "url": "/research.html"
+    },
+    {
+      "id": "journal-engineering",
+      "type": "journal",
+      "category": "engineering",
+      "title": "不具合の原因を考えることも、ものづくりの入口",
+      "summary": "症状だけで判断せず、原因を仮定して切り分ける考え方への関心。",
+      "content": "機器の問題をきっかけに、症状だけで判断せず、原因を仮定して切り分ける考え方に興味を持った。故障を調べることも、技術やものづくりを理解する入口になる。",
+      "tags": [
+        "故障",
+        "原因分析",
+        "エンジニアリング",
+        "ものづくり"
+      ],
+      "technologies": [
+        "エンジニアリング"
+      ],
+      "date": null,
+      "status": "ongoing",
+      "url": "/journal.html"
+    },
+    {
+      "id": "journal-ai-model",
+      "type": "journal",
+      "category": "ai-experiment",
+      "title": "AIモデルを自分の環境で動かしてみる",
+      "summary": "AIモデルを実際に動かした経験から、AIの仕組みを理解して作る側への関心が広がった。",
+      "content": "モデルを実際に動かすことで、AIを使う側から、仕組みを理解して作る側へ関心が広がった。Google ColabやHugging Faceを通じた実験が、AI・機械学習への学習意欲につながっている。",
+      "tags": [
+        "AIモデル",
+        "機械学習",
+        "実験",
+        "学習"
+      ],
+      "technologies": [
+        "Google Colab",
+        "Hugging Face",
+        "Python"
+      ],
+      "date": null,
+      "status": "ongoing",
+      "url": "/journal.html"
+    },
+    {
+      "id": "journal-mathematics",
+      "type": "journal",
+      "category": "mathematics",
+      "title": "数学を、発見の歴史から理解したい",
+      "summary": "公式の暗記にとどまらず、数学的な考え方が発展してきた過程を学びたい。",
+      "content": "公式を覚えるだけでなく、人類がどのような問題に出会い、考え方を発展させてきたのかを追って学びたい。数学の歴史と証明を結びつけて理解することに関心がある。",
+      "tags": [
+        "数学",
+        "数学史",
+        "証明",
+        "学習"
+      ],
+      "technologies": [
+        "数学"
+      ],
+      "date": null,
+      "status": "ongoing",
+      "url": "/journal.html"
+    },
+    {
+      "id": "project-xeros",
+      "type": "project",
+      "category": "worldbuilding",
+      "title": "Xeros — Worldbuilding Universe",
+      "summary": "超生命体Xerosと惑星Glaevaを中心に、独自の設定や歴史を構築するSF世界観プロジェクト。",
+      "content": "超生命体Xerosと惑星Glaevaを中心に、独自の設定や歴史を組み立てるSF世界観プロジェクト。SFや世界観づくり、架空の歴史や設定の構築に関心がある。",
+      "tags": [
+        "Xeros",
+        "Glaeva",
+        "SF",
+        "世界観",
+        "創作"
+      ],
+      "technologies": [
+        "Worldbuilding",
+        "Writing"
+      ],
+      "date": null,
+      "status": "ongoing-idea",
+      "url": "/projects.html"
+    }
+  ]
+}
