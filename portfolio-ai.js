@@ -139,13 +139,12 @@ async function loadModel() {
 
 async function answerQuestion(question) {
   if (!engine || isGenerating) return;
+  appendMessage("user", question);
   const records = window.PortfolioRAG.retrieve(portfolioData, question, { limit: 3, threshold: 0.12 });
   if (!records.length) {
     appendMessage("assistant", "ポートフォリオ内に、質問に関連する情報を見つけられませんでした。別の言葉で質問してみてください。");
     return;
   }
-
-  appendMessage("user", question);
   const answerParagraph = appendMessage("assistant", "関連資料を確認しています…", records);
   chatHistory.push({ role: "user", content: question });
   setBusy(true);
