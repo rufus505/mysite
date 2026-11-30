@@ -21,6 +21,11 @@ on:
       - "portfolio-data.json"
       - "portfolio-search.js"
       - "tests/portfolio-search.test.js"
+      - "portfolio-rag.js"
+      - "tests/portfolio-rag.test.js"
+      - "portfolio-ai.js"
+      - "portfolio-ai.worker.js"
+      - "portfolio-ai.html"
       - ".github/workflows/portfolio-search-tests.yml"
 
 jobs:
