@@ -1,6 +1,6 @@
 import "./portfolio-search.js";
 import "./portfolio-rag.js";
-import { CreateWebWorkerMLCEngine } from "https://esm.run/@mlc-ai/web-llm@0.2.89";
+
 
 const MODEL_IDS = {
   mobile: "Qwen2.5-0.5B-Instruct-q4f16_1-MLC",
@@ -114,6 +114,7 @@ async function loadModel() {
   setStatus("初回はモデルのダウンロードが始まります。完了までページを閉じずにお待ちください。");
 
   try {
+    const { CreateWebWorkerMLCEngine } = await import("https://esm.run/@mlc-ai/web-llm@0.2.89");
     worker = new Worker("./portfolio-ai.worker.js", { type: "module" });
     engine = await CreateWebWorkerMLCEngine(worker, modelId, {
       logLevel: "WARN",
