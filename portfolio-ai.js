@@ -124,7 +124,7 @@ async function loadModel() {
 
   try {
     const { CreateWebWorkerMLCEngine } = await import("https://esm.run/@mlc-ai/web-llm@0.2.89");
-    worker = new Worker("./portfolio-ai.worker.js", { type: "module" });
+    worker = new Worker("./portfolio-ai.worker.js?v=10", { type: "module" });
     engine = await CreateWebWorkerMLCEngine(worker, modelId, {
       logLevel: "WARN",
       initProgressCallback: report => {
