@@ -82,10 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
         '.card .button': [
           '夢馬AIを使う <span aria-hidden="true">↗</span>',
           '研究の詳細を見る <span aria-hidden="true">↗</span>',
-          '取り組みの詳細を見る <span aria-hidden="true">↗</span>',
-          'Use Yuma AI <span aria-hidden="true">↗</span>',
-          'View research <span aria-hidden="true">↗</span>',
-          'View project <span aria-hidden="true">↗</span>'
+          '取り組みの詳細を見る <span aria-hidden="true">↗</span>'
         ],
         '.card p': [
           'Google ColabとHugging FaceでAIモデルを動かし、Hugging Face Spaces上の夢馬AIをWebサイトに埋め込んで公開しています。',
@@ -173,7 +170,9 @@ document.addEventListener('DOMContentLoaded', () => {
           'Troubleshooting and Root Cause Analysis'
         ],
         '.card .button': [
-          'Use Yumeuma AI <span aria-hidden="true">↗</span>'
+          'Use Yumeuma AI <span aria-hidden="true">↗</span>',
+          'View research <span aria-hidden="true">↗</span>',
+          'View project <span aria-hidden="true">↗</span>'
         ],
         '.card p': [
           'An AI project using Google Colab and Hugging Face. The Yuma AI demo is now embedded in this portfolio through Hugging Face Spaces.',
