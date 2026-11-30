@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080e1b">
+<meta name="author" content="Yuma Eto">
+<meta name="description" content="身近なデジタル機器の不具合をきっかけに、症状の観察、仮説の整理、ソフトウェアとハードウェアの切り分けを学ぶエンジニアリング探究。">
+<link rel="canonical" href="https://mysite-rho-azure.vercel.app/projects/troubleshooting.html">
+<title>故障診断と原因の切り分け | Yuma Eto</title>
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Yuma Eto | Portfolio">
+<meta property="og:title" content="故障診断と原因の切り分け | Yuma Eto">
+<meta property="og:description" content="身近なデジタル機器の不具合をきっかけに、症状の観察、仮説の整理、ソフトウェアとハードウェアの切り分けを学ぶエンジニアリング探究。">
+<meta property="og:url" content="https://mysite-rho-azure.vercel.app/projects/troubleshooting.html">
+<meta property="og:image" content="https://mysite-rho-azure.vercel.app/ogp.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="故障診断と原因の切り分け | Yuma Eto">
+<meta name="twitter:description" content="身近なデジタル機器の不具合をきっかけに、症状の観察、仮説の整理、ソフトウェアとハードウェアの切り分けを学ぶエンジニアリング探究。">
+<meta name="twitter:image" content="https://mysite-rho-azure.vercel.app/ogp.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"故障診断と原因の切り分け | Yuma Eto","name":"故障診断と原因の切り分け | Yuma Eto","description":"身近なデジタル機器の不具合をきっかけに、症状の観察、仮説の整理、ソフトウェアとハードウェアの切り分けを学ぶエンジニアリング探究。","url":"https://mysite-rho-azure.vercel.app/projects/troubleshooting.html","inLanguage":"ja","author":{"@type":"Person","name":"Yuma Eto","url":"https://mysite-rho-azure.vercel.app/about.html"},"isPartOf":{"@type":"WebSite","name":"Yuma Eto | Portfolio","url":"https://mysite-rho-azure.vercel.app/"}}</script>
+<link rel="icon" href="./favicon.png" type="image/png">
+<link rel="stylesheet" href="./style.min.css">
+<script src="./script.js" defer></script>
+</head><body data-page="projects" data-title-ja="故障診断と原因の切り分け | Yuma Eto" data-title-en="Troubleshooting and Root Cause Analysis | Yuma Eto">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="topbar" id="topbar">
+<nav class="container nav-wrap" aria-label="メインナビゲーション">
+<a class="brand" href="./" aria-label="ホーム">YE<span>.</span></a>
+<ul class="nav-links" id="navLinks">
+<li><a href="./" data-nav="home">ホーム</a></li><li><a href="./about.html" data-nav="about">About</a></li><li><a href="./projects.html" data-nav="projects">Projects</a></li><li><a href="./research.html" data-nav="research">Research</a></li><li><a href="./learning.html" data-nav="learning">Learning</a></li><li><a href="./journal.html" data-nav="journal">Journal</a></li><li><a href="./yumeuma-ai.html" data-nav="ai">夢馬AI</a></li>
+</ul>
+<div class="nav-actions">
+<button class="settings-toggle" id="settingsToggle" type="button" aria-label="設定を開く" aria-expanded="false" aria-controls="settingsPanel"><img src="settings-icon.png" width="24" height="24" alt="" aria-hidden="true"></button>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="navLinks">☰</button>
+</div>
+</nav>
+</header>
+<div class="settings-backdrop" id="settingsBackdrop" hidden></div>
+<aside class="settings-panel" id="settingsPanel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="settingsTitle" tabindex="-1">
+<div class="settings-header"><div><span class="settings-kicker mono">PREFERENCES</span><h2 id="settingsTitle">Settings</h2></div><button class="settings-close" id="settingsClose" type="button" aria-label="設定を閉じる">×</button></div>
+<div class="settings-content">
+<section class="setting-group" aria-labelledby="themeLabel"><h3 id="themeLabel">Theme</h3><div class="setting-options" role="group" aria-label="Theme">
+<button class="setting-option" type="button" data-theme-choice="light"><span class="option-icon">☼</span>Light<span class="option-check">✓</span></button>
+<button class="setting-option" type="button" data-theme-choice="dark"><span class="option-icon">☾</span>Dark<span class="option-check">✓</span></button>
+</div></section>
+<section class="setting-group" aria-labelledby="languageLabel"><h3 id="languageLabel">Language</h3><div class="setting-options" role="group" aria-label="Language">
+<button class="setting-option" type="button" data-language-choice="ja"><span class="option-icon language-icon">あ</span>日本語<span class="option-check">✓</span></button>
+<button class="setting-option" type="button" data-language-choice="en"><span class="option-icon language-icon">A</span>English<span class="option-check">✓</span></button>
+</div></section>
+</div><div class="settings-footer mono">YUMA ETO <span>·</span> SETTINGS</div>
+</aside>
+<main id="main">
+<div class="page-intro container"><div class="eyebrow">ENGINEERING STUDY / 02</div><h1>故障診断と<br>原因の切り分け<span>.</span></h1><p>症状から原因を推測し、根拠をもとに一つずつ確かめる。</p></div>
+<section><div class="container">
+<div class="section-heading reveal"><span class="section-index">01</span><h2>Overview</h2><div class="heading-line"></div></div>
+<p class="section-intro reveal">身近なタブレット端末の不具合をきっかけに、機器が正常に動かないとき、どのように原因を探ればよいのかに興味を持ちました。単に再起動や更新を試すだけでなく、症状を整理し、ソフトウェア・ハードウェア・電源・周辺環境などの可能性を分けて考えることを目指しています。</p>
+<div class="research-grid">
+<article class="research-main reveal"><span class="tag">CORE QUESTION</span><h3>目に見える症状から、原因の候補をどう絞り込めるか？</h3><p>同じ症状でも原因は一つとは限りません。観察できた事実と推測を分け、複数の仮説を立て、リスクの低い確認から進める診断の考え方を学びます。</p></article>
+<div class="research-side">
+<article class="reveal"><h3>きっかけ</h3><p>端末の起動に関する不具合を経験し、ソフトウェアだけでなく部品や電源状態も含めて原因を考える必要性を感じました。</p></article>
+<article class="reveal"><h3>関心</h3><p>ソフトウェアとハードウェアの境界、故障の再現条件、ログや表示から読み取れる情報。</p></article>
+<article class="reveal"><h3>目標</h3><p>症状を正確に説明し、根拠を示しながら原因候補を段階的に絞れるようになること。</p></article>
+</div></div>
+</div></section>
+<section><div class="container">
+<div class="section-heading reveal"><span class="section-index">02</span><h2>Diagnostic Framework</h2><div class="heading-line"></div></div>
+<div class="cards">
+<article class="card reveal"><div class="card-top"><span class="tag">01 / OBSERVE</span></div><h3>症状を記録する</h3><p>いつ・どの操作の後に・どのような表示や挙動が起きたかを記録します。発生頻度や直前の変化も整理し、事実と推測を混同しないようにします。</p></article>
+<article class="card reveal"><div class="card-top"><span class="tag">02 / HYPOTHESIZE</span></div><h3>原因候補を分類する</h3><p>OSや設定などのソフトウェア要因、部品や接続などのハードウェア要因、電源・充電・周辺環境などに分けて候補を考えます。</p></article>
+<article class="card reveal"><div class="card-top"><span class="tag">03 / VERIFY</span></div><h3>安全な範囲で確認する</h3><p>公式の診断情報やエラーメッセージを確認し、データを消さない・機器を傷めない方法を優先します。確認したことと結果を記録します。</p></article>
+<article class="card reveal"><div class="card-top"><span class="tag">04 / CONCLUDE</span></div><h3>根拠と不確実性を整理する</h3><p>可能性が高い原因と、まだ否定できない原因を区別します。自分で判断できない場合は、専門家や管理者に症状と確認結果を伝えます。</p></article>
+</div>
+</div></section>
+<section><div class="container">
+<div class="section-heading reveal"><span class="section-index">03</span><h2>Software or Hardware?</h2><div class="heading-line"></div></div>
+<p class="section-intro reveal">ソフトウェアとハードウェアは完全に独立しているわけではありません。たとえば起動時の問題でも、OS・ファームウェア・電源供給・物理部品など複数の層が関係することがあります。</p>
+<div class="research-grid">
+<article class="research-main reveal"><span class="tag">IMPORTANT PRINCIPLE</span><h3>一つの症状だけで、原因を断定しない。</h3><p>「更新で直らなかったからハードウェア故障」といった短絡的な判断は避けます。更新が正常に完了したか、同じ条件で再発するか、公式サポートが示す診断情報は何かなど、複数の根拠を合わせて考えます。</p></article>
+<div class="research-side">
+<article class="reveal"><h3>Software</h3><p>OS、アプリ、設定、ファイルシステム、ファームウェアなど。</p></article>
+<article class="reveal"><h3>Hardware</h3><p>電源、バッテリー、ボタン、基板、コネクタ、ディスプレイなど。</p></article>
+<article class="reveal"><h3>Environment</h3><p>充電器・ケーブル、温度、接続機器、ネットワーク、利用環境など。</p></article>
+</div></div>
+</div></section>
+<section><div class="container">
+<div class="section-heading reveal"><span class="section-index">04</span><h2>Safety & Next Steps</h2><div class="heading-line"></div></div>
+<div class="cards">
+<article class="card reveal"><h3>安全を優先する</h3><p>端末の分解、バッテリーへの接触、無理な充電や繰り返しの故障再現は行いません。異常な発熱・膨張・破損などがある場合は使用を中止し、保護者・管理者・メーカー窓口に相談します。</p></article>
+<article class="card reveal"><h3>データを守る</h3><p>初期化や復元などデータに影響する操作は、バックアップと管理者の確認なしに実行しません。学校などの管理端末では、管理者の案内に従います。</p></article>
+<article class="card reveal"><h3>これから学びたいこと</h3><p>エラーメッセージや診断ログの読み方、電源・起動シーケンスの基礎、ソフトウェアとハードウェアの境界を学び、簡単なケーススタディで仮説と検証の練習を進めます。</p></article>
+</div>
+</div></section>
+<div class="container" style="padding:24px 0 64px"><a class="button secondary" href="./projects.html">← Projects一覧へ戻る</a></div>
+</main>
+<footer><div class="container footer-inner"><span>© 2026 Yuma Eto</span><span>CURIOSITY → KNOWLEDGE → CREATION</span></div></footer>
+</body>
+</html>
