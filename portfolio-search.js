@@ -59,7 +59,7 @@
     return record[field] || '';
   }
 
-  function scoreField(queryVariants, grams, value) {
+  function scoreField(queryVariants, grams, latinTerms, value) {
     const normalized = normalize(value);
     if (!normalized) return 0;
     let best = 0;
@@ -67,6 +67,10 @@
       if (normalized.includes(variant)) {
         best = Math.max(best, variant.length <= 2 ? 1 : 1.25);
       }
+    }
+    if (latinTerms.length) {
+      const matchedTerms = latinTerms.filter(term => normalized.includes(term)).length;
+      best = Math.max(best, matchedTerms / latinTerms.length);
     }
     if (!grams.length) return best;
     const haystack = new Set(ngrams(normalized));
@@ -86,6 +90,8 @@
 
     const variants = expandQuery(trimmed);
     const grams = ngrams(trimmed);
+    // Preserve Latin abbreviations such as TTR, LLM, HTML, and SEO as whole searchable terms.
+    const latinTerms = [...new Set((normalize(trimmed).match(/[a-z0-9]+/g) || []))];
     const weights = {
       title: 5.0,
       tags: 4.2,
@@ -102,7 +108,7 @@
         let totalWeight = 0;
         const matchedFields = [];
         for (const [field, weight] of Object.entries(weights)) {
-          const score = scoreField(variants, grams, fieldText(record, field));
+          const score = scoreField(variants, grams, latinTerms, fieldText(record, field));
           weighted += Math.min(score, 1.25) * weight;
           totalWeight += weight;
           if (score >= 0.22) matchedFields.push(field);
