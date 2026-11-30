@@ -264,15 +264,13 @@ document.addEventListener('DOMContentLoaded', () => {
           button.classList.toggle('active', active);
           button.setAttribute('aria-pressed', String(active));
         });
-        const labels = english
-          ? ['About','Projects','Research','Learning','Journal','Yuma AI']
-          : ['プロフィール','制作','研究・関心','学習','ジャーナル','夢馬AI'];
-        navLinks.querySelectorAll('a').forEach((link,index) => { link.textContent = labels[index]; });
+        const labels = english ? ['Home','About','Projects','Research','Learning','Journal','Yuma AI'] : ['ホーム','プロフィール','制作','研究・関心','学習','ジャーナル','夢馬AI'];
+        navLinks.querySelectorAll('a').forEach((link,index) => { link.textContent = labels[index] || link.textContent; });
         applyTranslations(language);
         document.querySelector('.skip-link').textContent = english ? 'Skip to content' : '本文へスキップ';
         document.querySelector('nav').setAttribute('aria-label', english ? 'Main navigation' : 'メインナビゲーション');
         document.querySelector('.brand').setAttribute('aria-label', english ? 'Home' : 'ホーム');
-        document.querySelector('.topic-list').setAttribute('aria-label', english ? 'Learning topics' : '学習テーマ');
+        document.querySelector('.topic-list')?.setAttribute('aria-label', english ? 'Learning topics' : '学習テーマ');
         settingsToggle.setAttribute('aria-label', english ? 'Open settings' : '設定を開く');
         settingsClose.setAttribute('aria-label', english ? 'Close settings' : '設定を閉じる');
         menuButton.setAttribute('aria-label', english ? 'Open menu' : 'メニューを開く');
@@ -283,12 +281,11 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.setting-options')[0].setAttribute('aria-label', 'Theme');
         document.querySelectorAll('.setting-options')[1].setAttribute('aria-label', 'Language');
         document.querySelector('.settings-footer').innerHTML = 'YUMA ETO <span>·</span> SETTINGS';
-        document.querySelector('.hero-actions .button.secondary').innerHTML = 'GitHub <span aria-hidden="true">↗</span>';
-        document.querySelector('.contact-panel .button').textContent = 'GitHub Profile ↗';
-        document.querySelector('meta[name="description"]').setAttribute('content', english
-          ? 'Turn curiosity into knowledge and knowledge into creation. A portfolio exploring AI, programming, mathematics, and world affairs.'
-          : '興味を知識に、知識を制作へ。AI・プログラミング・数学・国際情勢について学び、考え、形にするポートフォリオ。');
-        document.title = english ? 'Yuma Eto — Curiosity to Creation' : 'Yuma Eto — Curiosity to Creation';
+        const heroGithub = document.querySelector('.hero-actions .button.secondary');
+        if (heroGithub) heroGithub.innerHTML = 'GitHub <span aria-hidden="true">↗</span>';
+        const contactGithub = document.querySelector('.contact-panel .button');
+        if (contactGithub) contactGithub.textContent = 'GitHub Profile ↗';
+        document.title = document.body.dataset[english ? 'titleEn' : 'titleJa'] || document.title;
       }
       // Keep keyboard focus inside the settings dialog and make the page behind it inert.
       let backgroundInertStates = new Map();
