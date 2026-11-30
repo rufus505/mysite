@@ -22,7 +22,10 @@ const elements = {
   chatForm: document.querySelector("#chatForm"),
   question: document.querySelector("#questionInput"),
   sendButton: document.querySelector("#sendButton"),
-  clearButton: document.querySelector("#clearChatButton")
+  clearButton: document.querySelector("#clearChatButton"),
+  diagnosticsButton: document.querySelector("#runDiagnosticsButton"),
+  diagnosticsOutput: document.querySelector("#diagnosticsOutput"),
+  copyDiagnosticsButton: document.querySelector("#copyDiagnosticsButton")
 };
 
 let engine = null;
@@ -31,6 +34,9 @@ let portfolioData = null;
 let chatHistory = [];
 let gpuAvailable = false;
 let isGenerating = false;
+let workerFault = null;
+let selectedModelId = null;
+let lastDiagnosticReport = "";
 
 function isLikelyMobile() {
   const userAgent = navigator.userAgent || "";
@@ -108,6 +114,7 @@ function setBusy(busy) {
   isGenerating = busy;
   elements.sendButton.disabled = busy || !engine;
   elements.loadButton.disabled = busy || !gpuAvailable || Boolean(engine);
+  elements.diagnosticsButton.disabled = busy || !engine;
   elements.question.disabled = busy;
 }
 
@@ -124,7 +131,15 @@ async function loadModel() {
 
   try {
     const { CreateWebWorkerMLCEngine } = await import("https://esm.run/@mlc-ai/web-llm@0.2.89");
-    worker = new Worker("./portfolio-ai.worker.js?v=10", { type: "module" });
+    worker = new Worker("./portfolio-ai.worker.js?v=11", { type: "module" });
+    worker.addEventListener("error", event => {
+      workerFault = { type: "error", message: event.message || "Worker error", filename: event.filename || "", line: event.lineno || 0, column: event.colno || 0 };
+      console.error("[Portfolio AI] Worker error:", workerFault);
+    });
+    worker.addEventListener("messageerror", () => {
+      workerFault = { type: "messageerror", message: "Worker message could not be deserialized" };
+    });
+    selectedModelId = modelId;
     engine = await CreateWebWorkerMLCEngine(worker, modelId, {
       logLevel: "WARN",
       initProgressCallback: report => {
@@ -140,16 +155,91 @@ async function loadModel() {
     elements.progressLabel.textContent = "準備完了";
     setStatus("モデルの準備が完了しました。質問できます。モデルはブラウザのキャッシュに保存されます。");
     elements.sendButton.disabled = false;
+    elements.diagnosticsButton.disabled = false;
     elements.question.focus();
   } catch (error) {
     engine = null;
     if (worker) worker.terminate();
     worker = null;
+    selectedModelId = null;
     elements.modelSelect.disabled = false;
     elements.loadButton.disabled = false;
     console.error("[Portfolio AI] Model initialization failed:", error);
     setStatus("モデルを読み込めませんでした。GPUメモリ不足やブラウザ非対応の可能性があります。詳細: " + describeError(error));
   }
+}
+
+
+function formatDiagnosticError(error) {
+  return { name: error?.name || typeof error, message: describeError(error), stack: error?.stack || null };
+}
+
+async function runDiagnostics() {
+  if (!engine || isGenerating) return;
+  elements.diagnosticsButton.disabled = true;
+  elements.diagnosticsOutput.hidden = false;
+  const report = { createdAt: new Date().toISOString(), model: selectedModelId, browser: navigator.userAgent, platform: navigator.platform, webgpu: gpuAvailable, stages: [] };
+  const stage = (name, status, detail, start) => {
+    report.stages.push({ name, status, durationMs: Date.now() - start, ...detail });
+    elements.diagnosticsOutput.value = JSON.stringify(report, null, 2);
+  };
+  let start = Date.now();
+  try {
+    const response = await engine.chat.completions.create({
+      messages: [{ role: "user", content: "「はい」とだけ答えてください。" }],
+      temperature: 0, max_tokens: 8, stream: false
+    });
+    const answer = response?.choices?.[0]?.message?.content || "";
+    stage("A: short-direct-generation", answer.trim() ? "PASS" : "EMPTY", { response: answer }, start);
+  } catch (error) {
+    stage("A: short-direct-generation", "FAIL", { error: formatDiagnosticError(error), workerFault }, start);
+    report.note = "短い直接生成で失敗したため、RAG付き生成は実行していません。ページを再読み込みしてから結果を共有してください。";
+    finishDiagnostic(report);
+    return;
+  }
+
+  let records = [];
+  start = Date.now();
+  try {
+    records = window.PortfolioRAG.retrieve(portfolioData, "人間の文章とAIの文章をどんな指標で比較したの？", { limit: 3, threshold: 0.12 });
+    stage("B: retrieval-only", records.length ? "PASS" : "NO_MATCH", {
+      recordCount: records.length,
+      records: records.map(x => ({ id: x.id, title: x.title, contentCharacters: (x.content || "").length }))
+    }, start);
+  } catch (error) {
+    stage("B: retrieval-only", "FAIL", { error: formatDiagnosticError(error) }, start);
+  }
+
+  if (records.length) {
+    start = Date.now();
+    try {
+      const messages = window.PortfolioRAG.buildMessages("人間の文章とAIの文章をどんな指標で比較したの？", records, []);
+      const promptCharacters = messages.reduce((sum, item) => sum + String(item.content || "").length, 0);
+      const response = await engine.chat.completions.create({
+        messages, temperature: 0.25, top_p: 0.9, max_tokens: 64, stream: false
+      });
+      const answer = response?.choices?.[0]?.message?.content || "";
+      stage("C: rag-augmented-generation", answer.trim() ? "PASS" : "EMPTY", { promptCharacters, messageCount: messages.length, response: answer, workerFault }, start);
+    } catch (error) {
+      const messages = window.PortfolioRAG.buildMessages("人間の文章とAIの文章をどんな指標で比較したの？", records, []);
+      stage("C: rag-augmented-generation", "FAIL", {
+        error: formatDiagnosticError(error),
+        promptCharacters: messages.reduce((sum, item) => sum + String(item.content || "").length, 0),
+        workerFault
+      }, start);
+      report.note = "Aが成功しCが失敗した場合、RAG入力長または生成時のGPU処理が疑われます。";
+    }
+  }
+  report.workerFault = workerFault;
+  finishDiagnostic(report);
+}
+
+function finishDiagnostic(report) {
+  lastDiagnosticReport = JSON.stringify(report, null, 2);
+  elements.diagnosticsOutput.value = lastDiagnosticReport;
+  elements.diagnosticsButton.disabled = !engine;
+  elements.copyDiagnosticsButton.disabled = false;
+  console.info("[Portfolio AI] Diagnostic report:", report);
 }
 
 async function answerQuestion(question) {
@@ -228,6 +318,18 @@ elements.chatForm.addEventListener("submit", event => {
   answerQuestion(question);
 });
 elements.clearButton.addEventListener("click", clearChat);
+elements.diagnosticsButton.addEventListener("click", runDiagnostics);
+elements.copyDiagnosticsButton.addEventListener("click", async () => {
+  if (!lastDiagnosticReport) return;
+  try {
+    await navigator.clipboard.writeText(lastDiagnosticReport);
+    elements.copyDiagnosticsButton.textContent = "コピーしました";
+  } catch (error) {
+    elements.diagnosticsOutput.focus();
+    elements.diagnosticsOutput.select();
+    setStatus("コピーできない場合は診断結果を長押ししてコピーしてください。");
+  }
+});
 window.addEventListener("beforeunload", () => {
   if (worker) worker.terminate();
 });
