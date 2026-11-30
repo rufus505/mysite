@@ -214,6 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
         Object.entries(translations).forEach(([selector, japaneseValues]) => {
           const values = english ? (englishTranslations[selector] || japaneseValues) : japaneseValues;
           document.querySelectorAll(selector).forEach((node, index) => {
+            if (node.closest('[data-no-translate]')) return;
             const value = values[index];
             if (value === undefined) return;
             if (selector === '.hero-lead' || selector === '.hero-actions .button.primary' || selector === '.about-copy p' || selector === '.card .button') {
