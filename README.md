@@ -15,6 +15,8 @@
 | Home | `/` | ポートフォリオの概要と各ページへの案内 |
 | About | `/about.html` | プロフィール、関心分野、制作への姿勢 |
 | Projects | `/projects.html` | AI実験、Web制作、探究活動、SF世界観など |
+| Human-like AI Research | `/projects/human-like-ai.html` | AIと人間の文章表現を比較する探究活動 |
+| Troubleshooting | `/projects/troubleshooting.html` | 故障診断と原因の切り分けに関する学習・探究 |
 | Research | `/research.html` | AIと人間の文章表現、AIと社会、国際情勢、数学・科学 |
 | Learning | `/learning.html` | 学習プロセスと学習テーマ |
 | Journal | `/journal.html` | 学びや制作を通じた気づき・考察 |
@@ -41,6 +43,9 @@ mysite/
 ├── index.html       # ホーム
 ├── about.html       # プロフィール
 ├── projects.html    # 制作・プロジェクト
+├── projects/
+│   ├── human-like-ai.html     # 人間っぽいAI、AIっぽい人間！？
+│   └── troubleshooting.html  # 故障診断と原因の切り分け
 ├── research.html    # 研究・関心
 ├── learning.html    # 学習
 ├── journal.html     # ジャーナル
