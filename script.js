@@ -23,6 +23,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const settingsPanel = document.getElementById('settingsPanel');
       const settingsBackdrop = document.getElementById('settingsBackdrop');
       const settingsClose = document.getElementById('settingsClose');
+      const currentPage = document.body.dataset.page || 'home';
+      navLinks.querySelectorAll('[data-nav]').forEach(link => {
+        if (link.dataset.nav === currentPage) link.setAttribute('aria-current', 'page');
+      });
   
       function setTheme(theme) {
         root.dataset.theme = theme;
