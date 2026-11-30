@@ -11,7 +11,7 @@
   <link rel="icon" href="./favicon.png" type="image/png">
   <link rel="stylesheet" href="./style.min.css">
   <link rel="stylesheet" href="./portfolio-ai.css">
-  <script type="module" src="./portfolio-ai.js?v=10"></script>
+  <script type="module" src="./portfolio-ai.js?v=11"></script>
 </head>
 <body class="portfolio-ai-page">
   <a class="skip-link" href="#main">本文へスキップ</a>
@@ -58,6 +58,12 @@
             <progress id="modelProgress" max="100" value="0"></progress>
           </div>
           <p class="pa-model-status" id="modelStatus" role="status" aria-live="polite">WebGPUの確認が完了するまでお待ちください。</p>
+          <div class="pa-diagnostics">
+            <button class="pa-diagnostics-button" id="runDiagnosticsButton" type="button" disabled>生成処理を診断する</button>
+            <button class="pa-copy-diagnostics" id="copyDiagnosticsButton" type="button" disabled>診断結果をコピー</button>
+            <p class="pa-help">短い生成・RAG検索・RAG付き生成を順番に検査します。診断結果はこの端末内に表示され、外部へ自動送信されません。</p>
+            <textarea id="diagnosticsOutput" class="pa-diagnostics-output" rows="12" readonly hidden aria-label="診断結果"></textarea>
+          </div>
           <div class="pa-cache-note"><strong>モデルの保存について</strong><p>モデルは初回のみダウンロードされ、ブラウザのCache APIに保存されます。次回以降は保存済みデータを再利用します。保存容量やブラウザの設定によっては、キャッシュが削除される場合があります。</p></div>
         </aside>
 
