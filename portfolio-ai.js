@@ -33,8 +33,12 @@ let gpuAvailable = false;
 let isGenerating = false;
 
 function isLikelyMobile() {
+  const userAgent = navigator.userAgent || "";
+  const iPadDesktopMode = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
   return Boolean(navigator.userAgentData?.mobile) ||
-    (navigator.maxTouchPoints > 1 && window.matchMedia("(max-width: 900px)").matches);
+    /Android|iPhone|iPad|iPod/i.test(userAgent) ||
+    iPadDesktopMode ||
+    (navigator.maxTouchPoints > 1 && window.matchMedia("(max-width: 760px)").matches);
 }
 
 async function detectWebGPU() {
