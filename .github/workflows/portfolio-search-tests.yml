@@ -6,11 +6,17 @@ on:
       - "portfolio-data.json"
       - "portfolio-search.js"
       - "tests/portfolio-search.test.js"
+      - "portfolio-rag.js"
+      - "tests/portfolio-rag.test.js"
+      - "portfolio-ai.js"
+      - "portfolio-ai.worker.js"
+      - "portfolio-ai.html"
       - ".github/workflows/portfolio-search-tests.yml"
   push:
     branches:
       - main
       - feature/portfolio-ai-search
+      - feature/portfolio-ai-webllm
     paths:
       - "portfolio-data.json"
       - "portfolio-search.js"
@@ -27,3 +33,5 @@ jobs:
           node-version: 22
       - name: Run Japanese retrieval relevance tests
         run: node tests/portfolio-search.test.js
+      - name: Run Portfolio AI RAG tests
+        run: node tests/portfolio-rag.test.js
