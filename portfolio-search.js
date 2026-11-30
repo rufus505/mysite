@@ -10,7 +10,7 @@
   const STOP_WORDS = new Set([
     'の', 'に', 'は', 'を', 'が', 'と', 'で', 'も', 'へ', 'や', 'から', 'まで',
     'について', 'として', 'など', 'こと', 'もの', 'これ', 'それ', 'ため', 'たい',
-    'です', 'ます', 'する', 'した', 'して', 'いる', 'ある', 'なる', '何'
+    'です', 'ます', 'する', 'した', 'して', 'いる', 'ある', 'なる', '何', 'って'
   ]);
   const SYNONYMS = [
     ['AI', '人工知能', '生成AI', 'AIモデル'],
@@ -37,7 +37,7 @@
     const normalized = normalize(value);
     const parts = normalized.match(/[a-z0-9]+|[\p{Script=Han}]+|[\p{Script=Hiragana}]+|[\p{Script=Katakana}]+/gu) || [];
     return [...new Set(parts
-      .map(term => term.replace(/(したい|たい|する|した|して|です|ます|こと|もの)$/u, ''))
+      .map(term => term.replace(/(したい|たい|する|した|して|です|ます|こと|もの|の|に|は|を|が|と|で|も|へ|や)$/u, ''))
       .filter(term => term.length > 1 && !STOP_WORDS.has(term)) )];
   }
 
