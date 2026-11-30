@@ -184,7 +184,7 @@ async function runDiagnostics() {
     browser: navigator.userAgent,
     platform: navigator.platform,
     webgpu: gpuAvailable,
-    testOrder: "RAG-first, then short-direct, then RAG-repeat",
+    testOrder: "RAG-first at production max_tokens=320, then short-direct, then RAG-repeat at max_tokens=320",
     stages: []
   };
   const stage = (name, status, detail, start) => {
@@ -219,10 +219,10 @@ async function runDiagnostics() {
   start = Date.now();
   try {
     const response = await engine.chat.completions.create({
-      messages, temperature: 0.25, top_p: 0.9, max_tokens: 64, stream: false
+      messages, temperature: 0.25, top_p: 0.9, max_tokens: 320, stream: false
     });
     const answer = response?.choices?.[0]?.message?.content || "";
-    stage("B: rag-first-generation", answer.trim() ? "PASS" : "EMPTY", {
+    stage("B: rag-first-generation-production-settings", answer.trim() ? "PASS" : "EMPTY", {
       response: answer,
       promptCharacters: messages.reduce((sum, item) => sum + String(item.content || "").length, 0),
       workerFault
@@ -255,7 +255,7 @@ async function runDiagnostics() {
       messages, temperature: 0.25, top_p: 0.9, max_tokens: 64, stream: false
     });
     const answer = response?.choices?.[0]?.message?.content || "";
-    stage("D: rag-repeat-generation", answer.trim() ? "PASS" : "EMPTY", { response: answer, workerFault }, start);
+    stage("D: rag-repeat-generation-production-settings", answer.trim() ? "PASS" : "EMPTY", { response: answer, workerFault }, start);
   } catch (error) {
     stage("D: rag-repeat-generation", "FAIL", { error: formatDiagnosticError(error), workerFault }, start);
     report.note = "初回RAG生成が成功し、後続生成が失敗した場合は、複数回推論時の状態管理が有力です。";
