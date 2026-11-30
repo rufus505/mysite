@@ -58,6 +58,15 @@ function setStatus(message) {
   elements.modelStatus.textContent = message;
 }
 
+function describeError(error) {
+  if (error instanceof Error) return error.message || error.name || "詳細不明のエラー";
+  if (typeof error === "string") return error;
+  if (error && typeof error === "object") {
+    try { return JSON.stringify(error); } catch (_) { return String(error); }
+  }
+  return String(error ?? "詳細不明のエラー");
+}
+
 function appendMessage(role, text, sources) {
   const article = document.createElement("article");
   article.className = "pa-message " + (role === "user" ? "pa-user" : "pa-assistant");
@@ -138,7 +147,8 @@ async function loadModel() {
     worker = null;
     elements.modelSelect.disabled = false;
     elements.loadButton.disabled = false;
-    setStatus("モデルを読み込めませんでした。GPUメモリ不足やブラウザ非対応の可能性があります。詳細: " + error.message);
+    console.error("[Portfolio AI] Model initialization failed:", error);
+    setStatus("モデルを読み込めませんでした。GPUメモリ不足やブラウザ非対応の可能性があります。詳細: " + describeError(error));
   }
 }
 
@@ -156,28 +166,22 @@ async function answerQuestion(question) {
 
   try {
     const messages = window.PortfolioRAG.buildMessages(question, records, chatHistory.slice(0, -1));
-    const stream = await engine.chat.completions.create({
+    // Use non-streaming completion first for maximum compatibility across mobile Safari and WebLLM workers.
+    const response = await engine.chat.completions.create({
       messages,
       temperature: 0.25,
       top_p: 0.9,
-      max_tokens: 420,
-      stream: true
+      max_tokens: 320,
+      stream: false
     });
-    let answer = "";
-    for await (const chunk of stream) {
-      const piece = chunk.choices?.[0]?.delta?.content || "";
-      if (piece) {
-        answer += piece;
-        answerParagraph.textContent = answer;
-        elements.messages.scrollTop = elements.messages.scrollHeight;
-      }
-    }
+    let answer = response?.choices?.[0]?.message?.content || "";
     if (!answer.trim()) answer = "回答を生成できませんでした。質問を少し変えて試してください。";
     answerParagraph.textContent = answer;
     chatHistory.push({ role: "assistant", content: answer });
     chatHistory = chatHistory.slice(-6);
   } catch (error) {
-    answerParagraph.textContent = "回答の生成中にエラーが発生しました: " + error.message;
+    console.error("[Portfolio AI] Answer generation failed:", error);
+    answerParagraph.textContent = "回答の生成中にエラーが発生しました: " + describeError(error);
   } finally {
     setBusy(false);
     elements.question.focus();
