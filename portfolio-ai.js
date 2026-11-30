@@ -178,58 +178,89 @@ async function runDiagnostics() {
   if (!engine || isGenerating) return;
   elements.diagnosticsButton.disabled = true;
   elements.diagnosticsOutput.hidden = false;
-  const report = { createdAt: new Date().toISOString(), model: selectedModelId, browser: navigator.userAgent, platform: navigator.platform, webgpu: gpuAvailable, stages: [] };
+  const report = {
+    createdAt: new Date().toISOString(),
+    model: selectedModelId,
+    browser: navigator.userAgent,
+    platform: navigator.platform,
+    webgpu: gpuAvailable,
+    testOrder: "RAG-first, then short-direct, then RAG-repeat",
+    stages: []
+  };
   const stage = (name, status, detail, start) => {
     report.stages.push({ name, status, durationMs: Date.now() - start, ...detail });
     elements.diagnosticsOutput.value = JSON.stringify(report, null, 2);
   };
+  const question = "人間の文章とAIの文章をどんな指標で比較したの？";
+  let records = [];
+  let messages = [];
   let start = Date.now();
+
+  try {
+    records = window.PortfolioRAG.retrieve(portfolioData, question, { limit: 3, threshold: 0.12 });
+    messages = window.PortfolioRAG.buildMessages(question, records, []);
+    stage("A: retrieval-only", records.length ? "PASS" : "NO_MATCH", {
+      recordCount: records.length,
+      promptCharacters: messages.reduce((sum, item) => sum + String(item.content || "").length, 0),
+      records: records.map(x => ({ id: x.id, title: x.title, contentCharacters: (x.content || "").length }))
+    }, start);
+  } catch (error) {
+    stage("A: retrieval-only", "FAIL", { error: formatDiagnosticError(error) }, start);
+    finishDiagnostic(report);
+    return;
+  }
+
+  if (!records.length) {
+    report.note = "関連資料が見つからないため生成テストを中止しました。";
+    finishDiagnostic(report);
+    return;
+  }
+
+  start = Date.now();
+  try {
+    const response = await engine.chat.completions.create({
+      messages, temperature: 0.25, top_p: 0.9, max_tokens: 64, stream: false
+    });
+    const answer = response?.choices?.[0]?.message?.content || "";
+    stage("B: rag-first-generation", answer.trim() ? "PASS" : "EMPTY", {
+      response: answer,
+      promptCharacters: messages.reduce((sum, item) => sum + String(item.content || "").length, 0),
+      workerFault
+    }, start);
+  } catch (error) {
+    stage("B: rag-first-generation", "FAIL", { error: formatDiagnosticError(error), workerFault }, start);
+    report.note = "RAG付き生成を最初の推論として実行して失敗しました。短い生成テストは実行せず、GPU/モデルの状態を保全しました。";
+    finishDiagnostic(report);
+    return;
+  }
+
+  start = Date.now();
   try {
     const response = await engine.chat.completions.create({
       messages: [{ role: "user", content: "「はい」とだけ答えてください。" }],
       temperature: 0, max_tokens: 8, stream: false
     });
     const answer = response?.choices?.[0]?.message?.content || "";
-    stage("A: short-direct-generation", answer.trim() ? "PASS" : "EMPTY", { response: answer }, start);
+    stage("C: short-generation-after-rag", answer.trim() ? "PASS" : "EMPTY", { response: answer, workerFault }, start);
   } catch (error) {
-    stage("A: short-direct-generation", "FAIL", { error: formatDiagnosticError(error), workerFault }, start);
-    report.note = "短い直接生成で失敗したため、RAG付き生成は実行していません。ページを再読み込みしてから結果を共有してください。";
+    stage("C: short-generation-after-rag", "FAIL", { error: formatDiagnosticError(error), workerFault }, start);
+    report.note = "最初のRAG生成後に短い生成が失敗しました。生成間のGPU状態またはエンジンのライフサイクルを疑います。";
     finishDiagnostic(report);
     return;
   }
 
-  let records = [];
   start = Date.now();
   try {
-    records = window.PortfolioRAG.retrieve(portfolioData, "人間の文章とAIの文章をどんな指標で比較したの？", { limit: 3, threshold: 0.12 });
-    stage("B: retrieval-only", records.length ? "PASS" : "NO_MATCH", {
-      recordCount: records.length,
-      records: records.map(x => ({ id: x.id, title: x.title, contentCharacters: (x.content || "").length }))
-    }, start);
+    const response = await engine.chat.completions.create({
+      messages, temperature: 0.25, top_p: 0.9, max_tokens: 64, stream: false
+    });
+    const answer = response?.choices?.[0]?.message?.content || "";
+    stage("D: rag-repeat-generation", answer.trim() ? "PASS" : "EMPTY", { response: answer, workerFault }, start);
   } catch (error) {
-    stage("B: retrieval-only", "FAIL", { error: formatDiagnosticError(error) }, start);
+    stage("D: rag-repeat-generation", "FAIL", { error: formatDiagnosticError(error), workerFault }, start);
+    report.note = "初回RAG生成が成功し、後続生成が失敗した場合は、複数回推論時の状態管理が有力です。";
   }
 
-  if (records.length) {
-    start = Date.now();
-    try {
-      const messages = window.PortfolioRAG.buildMessages("人間の文章とAIの文章をどんな指標で比較したの？", records, []);
-      const promptCharacters = messages.reduce((sum, item) => sum + String(item.content || "").length, 0);
-      const response = await engine.chat.completions.create({
-        messages, temperature: 0.25, top_p: 0.9, max_tokens: 64, stream: false
-      });
-      const answer = response?.choices?.[0]?.message?.content || "";
-      stage("C: rag-augmented-generation", answer.trim() ? "PASS" : "EMPTY", { promptCharacters, messageCount: messages.length, response: answer, workerFault }, start);
-    } catch (error) {
-      const messages = window.PortfolioRAG.buildMessages("人間の文章とAIの文章をどんな指標で比較したの？", records, []);
-      stage("C: rag-augmented-generation", "FAIL", {
-        error: formatDiagnosticError(error),
-        promptCharacters: messages.reduce((sum, item) => sum + String(item.content || "").length, 0),
-        workerFault
-      }, start);
-      report.note = "Aが成功しCが失敗した場合、RAG入力長または生成時のGPU処理が疑われます。";
-    }
-  }
   report.workerFault = workerFault;
   finishDiagnostic(report);
 }
