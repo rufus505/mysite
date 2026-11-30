@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080e1b">
+<meta name="author" content="Yuma Eto">
+<meta name="description" content="生成AIと人間の文章表現を比較し、文章の特徴やAIと人間の相互作用を探る探究活動。研究の問い、分析方法、指標、今後の課題を紹介します。">
+<link rel="canonical" href="https://mysite-rho-azure.vercel.app/projects/human-like-ai.html">
+<title>人間っぽいAI、AIっぽい人間！？ | Yuma Eto</title>
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Yuma Eto | Portfolio">
+<meta property="og:title" content="人間っぽいAI、AIっぽい人間！？ | Yuma Eto">
+<meta property="og:description" content="生成AIと人間の文章表現を比較し、文章の特徴やAIと人間の相互作用を探る探究活動。研究の問い、分析方法、指標、今後の課題を紹介します。">
+<meta property="og:url" content="https://mysite-rho-azure.vercel.app/projects/human-like-ai.html">
+<meta property="og:image" content="https://mysite-rho-azure.vercel.app/ogp.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="人間っぽいAI、AIっぽい人間！？ | Yuma Eto">
+<meta name="twitter:description" content="生成AIと人間の文章表現を比較し、文章の特徴やAIと人間の相互作用を探る探究活動。研究の問い、分析方法、指標、今後の課題を紹介します。">
+<meta name="twitter:image" content="https://mysite-rho-azure.vercel.app/ogp.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"人間っぽいAI、AIっぽい人間！？ | Yuma Eto","name":"人間っぽいAI、AIっぽい人間！？ | Yuma Eto","description":"生成AIと人間の文章表現を比較し、文章の特徴やAIと人間の相互作用を探る探究活動。研究の問い、分析方法、指標、今後の課題を紹介します。","url":"https://mysite-rho-azure.vercel.app/projects/human-like-ai.html","inLanguage":"ja","author":{"@type":"Person","name":"Yuma Eto","url":"https://mysite-rho-azure.vercel.app/about.html"},"isPartOf":{"@type":"WebSite","name":"Yuma Eto | Portfolio","url":"https://mysite-rho-azure.vercel.app/"}}</script>
+<link rel="icon" href="./favicon.png" type="image/png">
+<link rel="stylesheet" href="./style.min.css">
+<script src="./script.js" defer></script>
+</head><body data-page="projects" data-title-ja="人間っぽいAI、AIっぽい人間！？ | Yuma Eto" data-title-en="Human-like AI, AI-like Humans!? | Yuma Eto">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="topbar" id="topbar">
+<nav class="container nav-wrap" aria-label="メインナビゲーション">
+<a class="brand" href="./" aria-label="ホーム">YE<span>.</span></a>
+<ul class="nav-links" id="navLinks">
+<li><a href="./" data-nav="home">ホーム</a></li><li><a href="./about.html" data-nav="about">About</a></li><li><a href="./projects.html" data-nav="projects">Projects</a></li><li><a href="./research.html" data-nav="research">Research</a></li><li><a href="./learning.html" data-nav="learning">Learning</a></li><li><a href="./journal.html" data-nav="journal">Journal</a></li><li><a href="./yumeuma-ai.html" data-nav="ai">夢馬AI</a></li>
+</ul>
+<div class="nav-actions">
+<button class="settings-toggle" id="settingsToggle" type="button" aria-label="設定を開く" aria-expanded="false" aria-controls="settingsPanel"><img src="settings-icon.png" width="24" height="24" alt="" aria-hidden="true"></button>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="navLinks">☰</button>
+</div>
+</nav>
+</header>
+<div class="settings-backdrop" id="settingsBackdrop" hidden></div>
+<aside class="settings-panel" id="settingsPanel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="settingsTitle" tabindex="-1">
+<div class="settings-header"><div><span class="settings-kicker mono">PREFERENCES</span><h2 id="settingsTitle">Settings</h2></div><button class="settings-close" id="settingsClose" type="button" aria-label="設定を閉じる">×</button></div>
+<div class="settings-content">
+<section class="setting-group" aria-labelledby="themeLabel"><h3 id="themeLabel">Theme</h3><div class="setting-options" role="group" aria-label="Theme">
+<button class="setting-option" type="button" data-theme-choice="light"><span class="option-icon">☼</span>Light<span class="option-check">✓</span></button>
+<button class="setting-option" type="button" data-theme-choice="dark"><span class="option-icon">☾</span>Dark<span class="option-check">✓</span></button>
+</div></section>
+<section class="setting-group" aria-labelledby="languageLabel"><h3 id="languageLabel">Language</h3><div class="setting-options" role="group" aria-label="Language">
+<button class="setting-option" type="button" data-language-choice="ja"><span class="option-icon language-icon">あ</span>日本語<span class="option-check">✓</span></button>
+<button class="setting-option" type="button" data-language-choice="en"><span class="option-icon language-icon">A</span>English<span class="option-check">✓</span></button>
+</div></section>
+</div><div class="settings-footer mono">YUMA ETO <span>·</span> SETTINGS</div>
+</aside>
+<main id="main">
+<div class="page-intro container"><div class="eyebrow">RESEARCH PROJECT / 01</div><h1>人間っぽいAI、<br>AIっぽい人間！？<span>.</span></h1><p>文章表現の特徴から、AIと人間の境界を考える。</p></div>
+<section><div class="container">
+<div class="section-heading reveal"><span class="section-index">01</span><h2>Overview</h2><div class="heading-line"></div></div>
+<p class="section-intro reveal">生成AIが自然な文章を書くようになった今、人間の文章とAIが生成した文章は、どのような点で似ていて、どのような点で異なるのか。この問いを出発点に、文章の特徴を比較・分析する探究活動です。</p>
+<div class="research-grid">
+<article class="research-main reveal"><span class="tag">RESEARCH QUESTION</span><h3>文章だけを見て、書き手が人間かAIかを見分けられるのか？</h3><p>文章の印象だけで判断するのではなく、複数の特徴を観察し、どの特徴が比較に役立つのかを考えます。また、AIの文章に人間が慣れることや、人間の書き方がAIの普及によって変わる可能性にも目を向けます。</p></article>
+<div class="research-side">
+<article class="reveal"><h3>背景</h3><p>生成AIの普及によって、文章を作る・読む・評価する方法が変化しています。</p></article>
+<article class="reveal"><h3>目的</h3><p>「人間らしさ」を感覚だけで決めず、観察可能な特徴に分けて考えること。</p></article>
+<article class="reveal"><h3>位置づけ</h3><p>学校での探究・発表を起点とした分析であり、現時点では継続中の取り組みです。</p></article>
+</div></div>
+</div></section>
+<section><div class="container">
+<div class="section-heading reveal"><span class="section-index">02</span><h2>Methodology</h2><div class="heading-line"></div></div>
+<p class="section-intro reveal">文章を一つの印象で評価せず、複数の指標から特徴を確認します。指標は文章の一面を表すものであり、単独で書き手を断定するものではありません。</p>
+<div class="cards">
+<article class="card reveal"><div class="card-top"><span class="tag">01 / STRUCTURE</span></div><h3>文長の分散</h3><p>文の長さにどの程度ばらつきがあるかを確認します。短文と長文の組み合わせや、文章のリズムを考える手がかりです。</p></article>
+<article class="card reveal"><div class="card-top"><span class="tag">02 / VOCABULARY</span></div><h3>TTR（異なり語数比率）</h3><p>語彙の多様性を捉えるための指標です。文章の長さに影響されるため、比較条件をそろえて解釈する必要があります。</p></article>
+<article class="card reveal"><div class="card-top"><span class="tag">03 / EXPRESSION</span></div><h3>文字・記号比率</h3><p>文字種や記号の使われ方を比較し、表記上の特徴を観察します。内容や媒体による差にも注意します。</p></article>
+</div>
+</div></section>
+<section><div class="container">
+<div class="section-heading reveal"><span class="section-index">03</span><h2>Analysis Process</h2><div class="heading-line"></div></div>
+<div class="research-grid">
+<article class="research-main reveal"><span class="tag">COMPARATIVE ANALYSIS</span><h3>データを集め、同じ条件で測り、違いを読む。</h3><p>複数の文章サンプルを対象に、指標ごとの値を算出してグラフで比較します。集計結果だけで結論を出すのではなく、文章のジャンル、長さ、作成時期、編集の有無など、数値に影響する条件も確認します。</p></article>
+<div class="research-side">
+<article class="reveal"><h3>データの整理</h3><p>比較対象と出典、文章の条件を記録し、同じ基準で扱えるようにします。</p></article>
+<article class="reveal"><h3>可視化</h3><p>分散・比率などをグラフにし、サンプル間の傾向や外れた値を確認します。</p></article>
+<article class="reveal"><h3>解釈</h3><p>数値の差が何を意味するかを、文章そのものや背景情報と照らして検討します。</p></article>
+</div></div>
+</div></section>
+<section><div class="container">
+<div class="section-heading reveal"><span class="section-index">04</span><h2>Limitations & Next Steps</h2><div class="heading-line"></div></div>
+<div class="cards">
+<article class="card reveal"><h3>指標だけでは人間らしさを決められない</h3><p>文長や語彙、記号の特徴は、テーマ・媒体・書き手・文章量にも左右されます。数値は文章の特徴を捉える補助であり、AI生成かどうかを確定する判定器ではありません。</p></article>
+<article class="card reveal"><h3>比較条件をそろえる</h3><p>サンプルの長さやジャンル、生成・編集の条件が異なると、書き手以外の要因が結果に混ざります。比較の前提を明示し、必要に応じて分析方法を見直します。</p></article>
+<article class="card reveal"><h3>今後深めたいこと</h3><p>サンプルと指標の説明を明確にし、結果の再現性や別のデータでも同じ傾向が見られるかを確認します。AIと人間の文章が影響し合う可能性も、引き続き考察します。</p></article>
+</div>
+</div></section>
+<div class="container" style="padding:24px 0 64px"><a class="button secondary" href="./projects.html">← Projects一覧へ戻る</a></div>
+</main>
+<footer><div class="container footer-inner"><span>© 2026 Yuma Eto</span><span>CURIOSITY → KNOWLEDGE → CREATION</span></div></footer>
+</body>
+</html>
