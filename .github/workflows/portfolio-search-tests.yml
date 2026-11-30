@@ -1,0 +1,29 @@
+name: Portfolio search tests
+
+on:
+  pull_request:
+    paths:
+      - "portfolio-data.json"
+      - "portfolio-search.js"
+      - "tests/portfolio-search.test.js"
+      - ".github/workflows/portfolio-search-tests.yml"
+  push:
+    branches:
+      - main
+      - feature/portfolio-ai-search
+    paths:
+      - "portfolio-data.json"
+      - "portfolio-search.js"
+      - "tests/portfolio-search.test.js"
+      - ".github/workflows/portfolio-search-tests.yml"
+
+jobs:
+  japanese-retrieval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run Japanese retrieval relevance tests
+        run: node tests/portfolio-search.test.js
