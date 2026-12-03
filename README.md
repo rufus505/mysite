@@ -20,7 +20,8 @@
 | Research | `/research.html` | AIと人間の文章表現、AIと社会、国際情勢、数学・科学 |
 | Learning | `/learning.html` | 学習プロセスと学習テーマ |
 | Journal | `/journal.html` | 学びや制作を通じた気づき・考察 |
-| Yumeuma AI | `/yumeuma-ai.html` | Hugging Face Spaces上のAIデモ |\n| Portfolio Search | `/portfolio-search.html` | ポートフォリオ全体の日本語横断検索 |
+| Yumeuma AI | `/yumeuma-ai.html` | Hugging Face Spaces上のAIデモ |
+| Portfolio Search | `/portfolio-search.html` | ポートフォリオ全体の日本語横断検索 |
 
 ## Features
 
@@ -75,7 +76,11 @@ mysite/
 ├── research.html    # 研究・関心
 ├── learning.html    # 学習
 ├── journal.html     # ジャーナル
-├── yumeuma-ai.html  # 夢馬AI\n├── portfolio-search.html       # ポートフォリオ検索\n├── portfolio-search.js          # 日本語検索エンジン\n├── portfolio-search-page.js     # 検索UI制御\n├── portfolio-search.css         # 検索ページ専用スタイル
+├── yumeuma-ai.html  # 夢馬AI
+├── portfolio-search.html       # ポートフォリオ検索
+├── portfolio-search.js          # 日本語検索エンジン
+├── portfolio-search-page.js     # 検索UI制御
+├── portfolio-search.css         # 検索ページ専用スタイル
 ├── yumeuma-ai.css   # 夢馬AI専用スタイル
 ├── style.css        # 共通スタイル（編集用）
 ├── style.min.css    # 共通スタイル（本番用）
