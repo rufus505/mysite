@@ -20,3 +20,9 @@ assert.ok(script.includes('safeLocalUrl'), 'Result links must be restricted to t
 assert.ok(styles.includes('@media(max-width:600px)'), 'Search UI must include a mobile layout');
 
 console.log('Portfolio Search UI structure checks passed.');
+
+assert.ok(html.includes('id="settingsToggle"'), 'Theme settings must be available on Portfolio Search');
+assert.ok(html.includes('data-theme-choice="light"') && html.includes('data-theme-choice="dark"'), 'Both theme choices must be available');
+assert.ok(html.includes('./portfolio-search-theme.js'), 'Portfolio Search must load its theme controller');
+assert.ok(fs.existsSync(path.join(__dirname, '..', 'portfolio-search-theme.js')), 'Theme controller file must exist');
+assert.ok(styles.includes('var(--nav)') && styles.includes('var(--surface-2)'), 'Search colors must use shared theme tokens');
