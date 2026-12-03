@@ -272,7 +272,7 @@ document.addEventListener('DOMContentLoaded', () => {
           button.classList.toggle('active', active);
           button.setAttribute('aria-pressed', String(active));
         });
-        const labels = english ? ['Home','About','Projects','Research','Learning','Journal','Yuma AI','Portfolio Search'] : ['ホーム','プロフィール','制作','研究・関心','学習','ジャーナル','夢馬AI','Portfolio Search'];
+        const labels = english ? ['Home','About','Projects','Research','Learning','Journal','Yuma AI','Portfolio Search','Updates'] : ['ホーム','プロフィール','制作','研究・関心','学習','ジャーナル','夢馬AI','Portfolio Search','更新履歴'];
         navLinks.querySelectorAll('a').forEach((link,index) => { link.textContent = labels[index] || link.textContent; });
         applyTranslations(language);
         document.querySelector('.skip-link').textContent = english ? 'Skip to content' : '本文へスキップ';
