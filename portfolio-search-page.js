@@ -104,7 +104,7 @@
     const type = elements.filter.value;
     const results = window.PortfolioSearch.search(data, query, {
       limit: 12,
-      threshold: 0.075,
+      threshold: 0.12,
       ...(type ? { type } : {})
     });
     renderResults(results, query);
