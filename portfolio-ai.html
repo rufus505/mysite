@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e1b">
+  <meta name="author" content="Yuma Eto">
+  <meta name="description" content="WebLLMとRAGを使い、ポートフォリオの情報をローカルAIで検索・案内する実験的なAIナビゲーター。">
+  <link rel="canonical" href="https://mysite-rho-azure.vercel.app/portfolio-ai.html">
+  <title>Portfolio AI | Yuma Eto</title>
+  <link rel="icon" href="./favicon.png" type="image/png">
+  <link rel="stylesheet" href="./style.min.css">
+  <link rel="stylesheet" href="./portfolio-ai.css">
+  <script type="module" src="./portfolio-ai.js?v=11"></script>
+</head>
+<body class="portfolio-ai-page">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header class="pa-topbar">
+    <nav class="container pa-nav" aria-label="メインナビゲーション">
+      <a class="brand" href="./" aria-label="ホーム">YE<span>.</span></a>
+      <a class="pa-back" href="./">← ポートフォリオに戻る</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="pa-hero">
+      <div class="container">
+        <div class="eyebrow">PORTFOLIO / LOCAL AI EXPERIMENT</div>
+        <h1>Portfolio<span>AI.</span></h1>
+        <p class="pa-lead">ポートフォリオの記録を検索し、関連する情報を根拠に回答するローカルAIナビゲーター。</p>
+        <div class="pa-privacy"><span class="pa-dot"></span> 推論はこのブラウザ内で実行 · 質問内容はAIサーバーへ送信されません</div>
+      </div>
+    </section>
+
+    <section class="pa-workspace-section">
+      <div class="container pa-workspace">
+        <aside class="pa-control-panel">
+          <div class="pa-panel-heading">
+            <span class="pa-kicker">01 / DEVICE</span>
+            <h2>実行環境</h2>
+          </div>
+          <div class="pa-status-card">
+            <div class="pa-status-row"><span>WebGPU</span><strong id="gpuStatus" class="pa-status">確認中</strong></div>
+            <p id="gpuDetails">この端末でローカルAIを実行できるか確認しています。</p>
+          </div>
+
+          <label class="pa-label" for="modelSelect">使用モデル</label>
+          <select id="modelSelect" class="pa-select">
+            <option value="Qwen2.5-0.5B-Instruct-q4f16_1-MLC">Mobile / Qwen2.5 0.5B · 約0.9GB VRAM</option>
+            <option value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC">Standard / Qwen2.5 1.5B · 約1.6GB VRAM</option>
+            <option value="Qwen2.5-3B-Instruct-q4f16_1-MLC">High performance / Qwen2.5 3B · 約2.5GB VRAM</option>
+          </select>
+          <p class="pa-help">端末に合わせたモデルを初期選択します。必要に応じて変更できます。VRAM目安はモデルの実行時に必要なGPUメモリで、ダウンロード容量とは異なります。</p>
+
+          <button class="button primary pa-load-button" id="loadModelButton" type="button" disabled>モデルを読み込む</button>
+          <div class="pa-progress-wrap" id="progressWrap" hidden>
+            <div class="pa-progress-label"><span id="progressLabel">準備中</span><span id="progressPercent">0%</span></div>
+            <progress id="modelProgress" max="100" value="0"></progress>
+          </div>
+          <p class="pa-model-status" id="modelStatus" role="status" aria-live="polite">WebGPUの確認が完了するまでお待ちください。</p>
+          <div class="pa-diagnostics">
+            <button class="pa-diagnostics-button" id="runDiagnosticsButton" type="button" disabled>生成処理を診断する</button>
+            <button class="pa-copy-diagnostics" id="copyDiagnosticsButton" type="button" disabled>診断結果をコピー</button>
+            <p class="pa-help">短い生成・RAG検索・RAG付き生成を順番に検査します。診断結果はこの端末内に表示され、外部へ自動送信されません。</p>
+            <textarea id="diagnosticsOutput" class="pa-diagnostics-output" rows="12" readonly hidden aria-label="診断結果"></textarea>
+          </div>
+          <div class="pa-cache-note"><strong>モデルの保存について</strong><p>モデルは初回のみダウンロードされ、ブラウザのCache APIに保存されます。次回以降は保存済みデータを再利用します。保存容量やブラウザの設定によっては、キャッシュが削除される場合があります。</p></div>
+        </aside>
+
+        <section class="pa-chat-panel" aria-labelledby="chatTitle">
+          <div class="pa-chat-heading">
+            <div><span class="pa-kicker">02 / CONVERSATION</span><h2 id="chatTitle">ポートフォリオについて質問する</h2></div>
+            <button class="pa-clear-button" id="clearChatButton" type="button">会話をクリア</button>
+          </div>
+          <div class="pa-messages" id="messages" aria-live="polite" aria-relevant="additions text">
+            <article class="pa-message pa-assistant">
+              <span class="pa-message-label">PORTFOLIO AI</span>
+              <p>こんにちは。Projects、Research、Learning、Journalなどの内容について質問できます。まず左側からモデルを読み込んでください。</p>
+            </article>
+          </div>
+          <form class="pa-chat-form" id="chatForm">
+            <label class="visually-hidden" for="questionInput">質問</label>
+            <textarea id="questionInput" rows="2" maxlength="600" placeholder="例：人間の文章とAIの文章をどんな指標で比較したの？" required></textarea>
+            <button class="button primary" id="sendButton" type="submit" disabled>送信 ↗</button>
+          </form>
+          <p class="pa-chat-foot">回答はポートフォリオ内の検索結果に基づきます。出典リンクを確認してください。AIの回答には誤りが含まれる場合があります。</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="pa-how-section">
+      <div class="container">
+        <div class="pa-panel-heading"><span class="pa-kicker">03 / ARCHITECTURE</span><h2>処理の流れ</h2></div>
+        <div class="pa-flow">
+          <article><span>01</span><h3>RAG検索</h3><p>日本語検索エンジンが質問に関連する記録を抽出。</p></article>
+          <article><span>02</span><h3>コンテキスト構築</h3><p>上位の記録を短く整理し、出典情報と一緒にモデルへ渡す。</p></article>
+          <article><span>03</span><h3>WebLLM推論</h3><p>WebGPUを使い、Web Worker内でローカル生成。</p></article>
+          <article><span>04</span><h3>回答・出典表示</h3><p>生成された回答と、参照したページへのリンクを表示。</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container pa-footer"><span>© 2026 Yuma Eto</span><span>LOCAL INFERENCE · RETRIEVAL AUGMENTED GENERATION</span></div></footer>
+</body>
+</html>
