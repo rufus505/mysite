@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e1b">
+  <meta name="author" content="Yuma Eto">
+  <meta name="description" content="Yuma Etoのポートフォリオサイトにおける主要な更新、機能追加、構造変更の記録です。">
+  <link rel="canonical" href="https://mysite-rho-azure.vercel.app/updates.html">
+  <title>Updates | Yuma Eto — 更新履歴</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="Yuma Eto | Portfolio">
+  <meta property="og:title" content="Updates | Yuma Eto — 更新履歴">
+  <meta property="og:description" content="ポートフォリオの主要な更新と開発マイルストーン。">
+  <meta property="og:url" content="https://mysite-rho-azure.vercel.app/updates.html">
+  <meta property="og:image" content="https://mysite-rho-azure.vercel.app/ogp.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Updates | Yuma Eto">
+  <meta name="twitter:description" content="ポートフォリオの主要な更新と開発マイルストーン。">
+  <meta name="twitter:image" content="https://mysite-rho-azure.vercel.app/ogp.svg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Updates | Yuma Eto — 更新履歴","url":"https://mysite-rho-azure.vercel.app/updates.html","description":"Yuma Etoのポートフォリオサイトにおける主要な更新、機能追加、構造変更の記録です。","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"Yuma Eto | Portfolio","url":"https://mysite-rho-azure.vercel.app/"}}</script>
+  <link rel="icon" href="./favicon.png" type="image/png">
+  <link rel="stylesheet" href="./style.min.css">
+  <link rel="stylesheet" href="./updates.css?v=1">
+  <script src="./script.js" defer></script>
+</head>
+<body data-page="updates" data-title-ja="Updates | Yuma Eto — 更新履歴" data-title-en="Updates | Yuma Eto — Site History">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header class="topbar" id="topbar">
+    <nav class="container nav-wrap" aria-label="メインナビゲーション">
+      <a class="brand" href="./" aria-label="ホーム">YE<span>.</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="./" data-nav="home">ホーム</a></li>
+        <li><a href="./about.html" data-nav="about">About</a></li>
+        <li><a href="./projects.html" data-nav="projects">Projects</a></li>
+        <li><a href="./research.html" data-nav="research">Research</a></li>
+        <li><a href="./learning.html" data-nav="learning">Learning</a></li>
+        <li><a href="./journal.html" data-nav="journal">Journal</a></li>
+        <li><a href="./yumeuma-ai.html" data-nav="ai">夢馬AI</a></li>
+        <li><a href="./portfolio-search.html" data-nav="portfolio-search">Portfolio Search</a></li>
+        <li><a href="./updates.html" data-nav="updates">Updates</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="settings-toggle" id="settingsToggle" type="button" aria-label="設定を開く" aria-expanded="false" aria-controls="settingsPanel"><img src="settings-icon.png" width="24" height="24" alt="" aria-hidden="true"></button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="navLinks">☰</button>
+      </div>
+    </nav>
+  </header>
+  <div class="settings-backdrop" id="settingsBackdrop" hidden></div>
+  <aside class="settings-panel" id="settingsPanel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="settingsTitle" tabindex="-1">
+    <div class="settings-header">
+      <div><span class="settings-kicker mono">PREFERENCES</span><h2 id="settingsTitle">Settings</h2></div>
+      <button class="settings-close" id="settingsClose" type="button" aria-label="設定を閉じる">×</button>
+    </div>
+    <div class="settings-content">
+      <section class="setting-group" aria-labelledby="themeLabel">
+        <h3 id="themeLabel">Theme</h3>
+        <div class="setting-options" role="group" aria-label="Theme">
+          <button class="setting-option" type="button" data-theme-choice="light"><span class="option-icon">☼</span>Light<span class="option-check">✓</span></button>
+          <button class="setting-option" type="button" data-theme-choice="dark"><span class="option-icon">☾</span>Dark<span class="option-check">✓</span></button>
+        </div>
+      </section>
+      <section class="setting-group" aria-labelledby="languageLabel">
+        <h3 id="languageLabel">Language</h3>
+        <div class="setting-options" role="group" aria-label="Language">
+          <button class="setting-option" type="button" data-language-choice="ja"><span class="option-icon language-icon">あ</span>日本語<span class="option-check">✓</span></button>
+          <button class="setting-option" type="button" data-language-choice="en"><span class="option-icon language-icon">A</span>English<span class="option-check">✓</span></button>
+        </div>
+      </section>
+    </div>
+    <div class="settings-footer mono">YUMA ETO <span>·</span> SETTINGS</div>
+  </aside>
+  <main id="main">
+    <div class="page-intro container updates-page-intro">
+      <div class="eyebrow">SITE HISTORY / SELECTED MILESTONES</div>
+      <h1>Updates</h1>
+      <p>mysiteの歩みから、訪問者に伝えたい大きな変化を記録しています。</p>
+    </div>
+    <section class="updates-section" aria-label="主要な更新履歴">
+      <div class="container">
+        <ol class="updates-list">
+          <li class="update-entry">
+            <div class="update-meta"><time datetime="2026-12-03">2026.12.03</time><span class="update-category">SEARCH / FEATURE</span></div>
+            <div class="update-content"><h2 class="update-title"><span>Portfolio Searchを公開</span></h2><p class="update-description">Projects・Research・Learning・Journalなど、サイト内の情報を日本語で横断検索できるPortfolio Searchを公開。回答を生成するAIではなく、関連するページや情報を見つける検索機能として設計しました。</p><a class="update-link" href="./portfolio-search.html">関連ページを見る <span aria-hidden="true">↗</span></a></div>
+          </li>
+          <li class="update-entry">
+            <div class="update-meta"><time datetime="2026-11-30">2026.11.30</time><span class="update-category">SITE ARCHITECTURE</span></div>
+            <div class="update-content"><h2 class="update-title"><span>サイト構造を独立ページへ再設計</span></h2><p class="update-description">About・Projects・Research・Learning・Journalを独立したページに分割。制作物ごとの詳細ページも追加し、情報を探しやすく、内容を深く読める構成へ変更しました。</p><a class="update-link" href="./projects.html">関連ページを見る <span aria-hidden="true">↗</span></a></div>
+          </li>
+          <li class="update-entry">
+            <div class="update-meta"><time datetime="2026-11-29">2026.11.29</time><span class="update-category">PLATFORM</span></div>
+            <div class="update-content"><h2 class="update-title"><span>公開環境をVercelへ移行</span></h2><p class="update-description">公開環境をVercelに一本化。GitHubをソースコード管理に使いながら、サイトの公開とPreview確認を行える構成に移行しました。</p><a class="update-link" href="./">サイトを見る <span aria-hidden="true">↗</span></a></div>
+          </li>
+          <li class="update-entry">
+            <div class="update-meta"><time datetime="2026-11-29">2026.11.29</time><span class="update-category">AI / PROJECT</span></div>
+            <div class="update-content"><h2 class="update-title"><span>夢馬AIをポートフォリオに統合</span></h2><p class="update-description">Hugging Face Spaces上のチャットアプリを、ポートフォリオ内の独立した夢馬AIページに統合。サイトから実際にAIと会話できるようになりました。</p><a class="update-link" href="./yumeuma-ai.html">夢馬AIを見る <span aria-hidden="true">↗</span></a></div>
+          </li>
+          <li class="update-entry">
+            <div class="update-meta"><time datetime="2026-11-27">2026.11.27</time><span class="update-category">SEO / PERFORMANCE</span></div>
+            <div class="update-content"><h2 class="update-title"><span>SEOと表示速度の基盤を改善</span></h2><p class="update-description">サイトマップやrobots.txt、canonical、構造化データを整備。フォント読み込みの見直し、CSSの最適化、Service Workerによる静的ファイルのキャッシュも導入しました。</p><a class="update-link" href="./">サイトを見る <span aria-hidden="true">↗</span></a></div>
+          </li>
+          <li class="update-entry">
+            <div class="update-meta"><time datetime="2026-11-23">2026.11.23</time><span class="update-category">DESIGN / ACCESSIBILITY</span></div>
+            <div class="update-content"><h2 class="update-title"><span>日英対応と共通インターフェースを刷新</span></h2><p class="update-description">日本語・英語の切り替え、ライト・ダークテーマ、設定パネルを整備。共通CSS・JavaScriptの分離や、アクセシビリティとSNS共有用メタデータも改善しました。</p><a class="update-link" href="./about.html">サイトの設定を見る <span aria-hidden="true">↗</span></a></div>
+          </li>
+          <li class="update-entry">
+            <div class="update-meta"><time datetime="2026-11-15">2026.11.15</time><span class="update-category">CONTENT</span></div>
+            <div class="update-content"><h2 class="update-title"><span>ポートフォリオの内容を再構成</span></h2><p class="update-description">プロフィールや制作、研究、学習、ジャーナルの内容を整理。ポートフォリオを、学びと制作の過程を伝える構成へ更新しました。</p><a class="update-link" href="./projects.html">制作を見る <span aria-hidden="true">↗</span></a></div>
+          </li>
+        </ol>
+        <div class="updates-note">
+          <p>ここに掲載しているのは、サイトを訪れる人にとって意味のある節目だけです。日々の修正やコード単位の変更は掲載していません。</p>
+          <a class="updates-source-link" href="https://github.com/rufus505/mysite/commits/main/">コードレベルの変更履歴はGitHubで確認できます ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><span>© 2026 Yuma Eto</span><span>CURIOSITY → KNOWLEDGE → CREATION</span></div></footer>
+</body>
+</html>
