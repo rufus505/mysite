@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e1b">
+  <meta name="author" content="Yuma Eto">
+  <meta name="description" content="Projects、Research、Learning、Journalなど、Yuma Etoのポートフォリオを横断検索できます。">
+  <link rel="canonical" href="https://mysite-rho-azure.vercel.app/portfolio-search.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="Portfolio Search | Yuma Eto">
+  <meta property="og:description" content="ポートフォリオの制作物・研究・学習記録を横断検索。">
+  <meta property="og:url" content="https://mysite-rho-azure.vercel.app/portfolio-search.html">
+  <title>Portfolio Search | Yuma Eto</title>
+  <link rel="icon" href="./favicon.png" type="image/png">
+  <link rel="stylesheet" href="./style.min.css">
+  <link rel="stylesheet" href="./portfolio-search.css">
+  <script src="./portfolio-search.js?v=1" defer></script>
+  <script src="./portfolio-search-page.js?v=1" defer></script>
+</head>
+<body class="portfolio-search-page" data-page="portfolio-search">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header class="ps-topbar">
+    <nav class="container ps-nav" aria-label="メインナビゲーション">
+      <a class="brand" href="./" aria-label="ホーム">YE<span>.</span></a>
+      <a class="ps-back" href="./">← ポートフォリオに戻る</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="ps-hero">
+      <div class="container">
+        <div class="eyebrow">PORTFOLIO / KNOWLEDGE INDEX</div>
+        <h1>Portfolio<span>Search.</span></h1>
+        <p class="ps-lead">制作・研究・学習の記録を横断して探す。</p>
+        <p class="ps-description">キーワードや関連する言葉から、ポートフォリオ内の情報を検索できます。検索はこのブラウザ内で実行され、入力内容が外部のAIサービスへ送信されることはありません。</p>
+      </div>
+    </section>
+
+    <section class="ps-search-section" aria-labelledby="searchHeading">
+      <div class="container ps-layout">
+        <div class="ps-search-panel">
+          <div class="ps-section-label">01 / SEARCH</div>
+          <h2 id="searchHeading">何を探していますか？</h2>
+          <form id="searchForm" class="ps-search-form" role="search">
+            <label class="visually-hidden" for="searchInput">検索キーワード</label>
+            <div class="ps-input-wrap">
+              <span aria-hidden="true">⌕</span>
+              <input id="searchInput" name="q" type="search" maxlength="100" placeholder="例：AIと人間の文章の違い" autocomplete="off">
+              <button id="clearButton" class="ps-clear" type="button" aria-label="検索語をクリア" hidden>×</button>
+            </div>
+            <div class="ps-controls">
+              <label class="visually-hidden" for="typeFilter">検索カテゴリ</label>
+              <select id="typeFilter" name="type">
+                <option value="">すべてのカテゴリ</option>
+                <option value="project">Projects</option>
+                <option value="research">Research</option>
+                <option value="skill">Learning / Skills</option>
+                <option value="journal">Journal</option>
+                <option value="profile">Profile</option>
+              </select>
+              <button class="button primary ps-submit" type="submit">検索する <span aria-hidden="true">↗</span></button>
+            </div>
+          </form>
+          <div class="ps-suggestions">
+            <span>POPULAR SEARCHES</span>
+            <div class="ps-chips">
+              <button type="button" data-query="AIと社会">AIと社会</button>
+              <button type="button" data-query="人間の文章とAIの文章">人間の文章とAI</button>
+              <button type="button" data-query="WebサイトのSEO">Web制作・SEO</button>
+              <button type="button" data-query="数学の証明">数学・証明</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="ps-results-panel" aria-labelledby="resultsHeading">
+          <div class="ps-results-header">
+            <div>
+              <div class="ps-section-label">02 / RESULTS</div>
+              <h2 id="resultsHeading">検索結果</h2>
+            </div>
+            <span id="resultCount" class="ps-count">準備中</span>
+          </div>
+          <p id="searchStatus" class="ps-status" role="status" aria-live="polite">ポートフォリオの情報を読み込んでいます。</p>
+          <div id="resultsList" class="ps-results-list"></div>
+          <div id="emptyState" class="ps-empty" hidden>
+            <span class="ps-empty-mark">∅</span>
+            <h3>一致する情報が見つかりませんでした</h3>
+            <p>別のキーワードに言い換えるか、カテゴリを「すべて」にして検索してみてください。</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="ps-method-section">
+      <div class="container ps-method">
+        <div>
+          <div class="ps-section-label">03 / HOW IT WORKS</div>
+          <h2>検索の仕組み</h2>
+        </div>
+        <div class="ps-method-grid">
+          <article><span>01</span><h3>日本語に対応</h3><p>文字のまとまりや表記ゆれを考慮して、自然な日本語の検索語を処理します。</p></article>
+          <article><span>02</span><h3>関連度で並べ替え</h3><p>タイトル・タグ・概要・本文などを重み付けし、関連性の高い記録から表示します。</p></article>
+          <article><span>03</span><h3>出典ページへ移動</h3><p>検索結果から、元のProjects・Research・Learning・Journalページを直接確認できます。</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container ps-footer"><span>© 2026 Yuma Eto</span><span>PORTFOLIO KNOWLEDGE INDEX</span></div></footer>
+</body>
+</html>
