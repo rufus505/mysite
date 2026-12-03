@@ -98,7 +98,7 @@ mysite/
 
 ## SEO
 
-各ページに固有のtitle、meta description、canonical URL、OGP、WebPage構造化データを設定。サイトマップにはホーム、5つの独立ページ、夢馬AIを登録しています。Google Search Consoleでサイト所有権を確認しています。
+各ページに固有のtitle、meta description、canonical URL、OGP、WebPage構造化データを設定。サイトマップにはホーム、各コンテンツページ、夢馬AI、Portfolio Search、Updatesを登録しています。Google Search Consoleでサイト所有権を確認しています。
 
 ## Run Locally
 
