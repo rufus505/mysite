@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mysite-static-v8';
+const CACHE_NAME = 'mysite-static-v9';
 const APP_PREFIX = new URL('./', self.location.href).pathname;
 
 self.addEventListener('install', () => {
@@ -36,7 +36,7 @@ self.addEventListener('fetch', event => {
   }
 
   // Return static assets immediately from cache and refresh them in the background.
-  if (/\.(?:css|js|png|jpe?g|webp|svg|ico|woff2?)$/i.test(url.pathname)) {
+  if (/\.(?:css|js|json|png|jpe?g|webp|svg|ico|woff2?)$/i.test(url.pathname)) {
     const cachePromise = caches.open(CACHE_NAME);
     const cachedPromise = cachePromise.then(cache => cache.match(request));
     const refreshPromise = cachePromise.then(cache => fetch(request).then(response => {

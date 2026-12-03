@@ -30,6 +30,32 @@
 - ダーク／ライトテーマ、レスポンシブデザイン、アクセシビリティ対応
 - Service Workerによる静的アセットのキャッシュ
 
+## Portfolio AI — Data & Retrieval
+
+- `portfolio-data.json` stores profile information, skills, projects, research topics, and journal notes as structured records.
+- Each record is a small, independently retrievable content unit with an ID, type, category, title, summary, content, tags, technologies, status, and source URL.
+- `portfolio-search.js` exposes the browser/Node-compatible `PortfolioSearch.search(data, query, options)` API.
+- Japanese retrieval combines character bigram/trigram matching with field weighting, exact phrase matching, Latin acronym matching (e.g. TTR / LLM / SEO), and a small synonym dictionary.
+- Search results include a relevance score, matched fields, and the original page URL so a future AI layer can cite the portfolio source.
+
+### Search API
+
+```js
+const data = await PortfolioSearch.loadData('./portfolio-data.json');
+const results = PortfolioSearch.search(data, 'AIの文章と人間の文章の違い', {
+  limit: 3,
+  threshold: 0.12
+});
+```
+
+Run the Japanese retrieval relevance checks with Node.js:
+
+```bash
+node tests/portfolio-search.test.js
+```
+
+The search module is a retrieval layer only; it does not generate AI answers or send portfolio data to an external service.
+
 ## Tech Stack
 
 HTML5 / CSS3 / JavaScript / Vercel / GitHub / Hugging Face Spaces
