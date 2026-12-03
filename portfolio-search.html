@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080e1b">
+  <meta name="theme-color" content="#080e1b" id="themeColorMeta">
   <meta name="author" content="Yuma Eto">
   <meta name="description" content="Projects、Research、Learning、Journalなど、Yuma Etoのポートフォリオを横断検索できます。">
   <link rel="canonical" href="https://mysite-rho-azure.vercel.app/portfolio-search.html">
@@ -15,19 +15,40 @@
   <title>Portfolio Search | Yuma Eto</title>
   <link rel="icon" href="./favicon.png" type="image/png">
   <link rel="stylesheet" href="./style.min.css">
-  <link rel="stylesheet" href="./portfolio-search.css">
+  <link rel="stylesheet" href="./portfolio-search.css?v=2">
   <script src="./portfolio-search.js?v=1" defer></script>
   <script src="./portfolio-search-page.js?v=1" defer></script>
+  <script src="./portfolio-search-theme.js?v=1" defer></script>
 </head>
 <body class="portfolio-search-page" data-page="portfolio-search">
   <a class="skip-link" href="#main">本文へスキップ</a>
   <header class="ps-topbar">
     <nav class="container ps-nav" aria-label="メインナビゲーション">
       <a class="brand" href="./" aria-label="ホーム">YE<span>.</span></a>
-      <a class="ps-back" href="./">← ポートフォリオに戻る</a>
+      <div class="ps-nav-actions">
+        <button class="settings-toggle" id="settingsToggle" type="button" aria-label="設定を開く" aria-expanded="false" aria-controls="settingsPanel"><img src="settings-icon.png" width="24" height="24" alt="" aria-hidden="true"></button>
+        <a class="ps-back" href="./">← ポートフォリオに戻る</a>
+      </div>
     </nav>
   </header>
 
+  <div class="settings-backdrop" id="settingsBackdrop" hidden></div>
+  <aside class="settings-panel" id="settingsPanel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="settingsTitle" tabindex="-1">
+    <div class="settings-header">
+      <div><span class="settings-kicker mono">PREFERENCES</span><h2 id="settingsTitle">Settings</h2></div>
+      <button class="settings-close" id="settingsClose" type="button" aria-label="設定を閉じる">×</button>
+    </div>
+    <div class="settings-content">
+      <section class="setting-group" aria-labelledby="themeLabel">
+        <h3 id="themeLabel">Theme</h3>
+        <div class="setting-options" role="group" aria-label="Theme">
+          <button class="setting-option" type="button" data-theme-choice="light" aria-pressed="false"><span class="option-icon">☼</span>Light<span class="option-check">✓</span></button>
+          <button class="setting-option" type="button" data-theme-choice="dark" aria-pressed="false"><span class="option-icon">☾</span>Dark<span class="option-check">✓</span></button>
+        </div>
+      </section>
+    </div>
+    <div class="settings-footer mono">YUMA ETO <span>·</span> SETTINGS</div>
+  </aside>
   <main id="main">
     <section class="ps-hero">
       <div class="container">
