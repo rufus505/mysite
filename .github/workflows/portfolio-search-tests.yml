@@ -29,4 +29,6 @@ jobs:
         with:
           node-version: 22
       - name: Run Japanese retrieval relevance tests
-        run: node tests/portfolio-search.test.js
+        run: |
+          node tests/portfolio-search.test.js
+          node tests/portfolio-search-ui.test.js
