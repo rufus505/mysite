@@ -32,7 +32,7 @@ const searchPage = fs.readFileSync(path.join(__dirname, '..', 'portfolio-search.
 assert.match(searchPage, /href="\.\/updates\.html"/, 'Portfolio Search page must link to Updates');
 
 const script = fs.readFileSync(path.join(__dirname, '..', 'script.js'), 'utf8');
-assert.match(script, /'Yuma AI','Portfolio Search','Updates'/, 'English navigation labels must include Portfolio Search');
-assert.match(script, /'夢馬AI','Portfolio Search','更新履歴'/, 'Japanese navigation labels must include Portfolio Search');
+assert.match(script, /'Yuma AI','Portfolio Search','Updates'/, 'English navigation labels must include Updates');
+assert.match(script, /'夢馬AI','Portfolio Search','更新履歴'/, 'Japanese navigation labels must include Updates');
 
 console.log('Global navigation consistency checks passed.');
