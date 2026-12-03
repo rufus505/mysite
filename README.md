@@ -21,6 +21,7 @@
 | Learning | `/learning.html` | 学習プロセスと学習テーマ |
 | Journal | `/journal.html` | 学びや制作を通じた気づき・考察 |
 | Yumeuma AI | `/yumeuma-ai.html` | Hugging Face Spaces上のAIデモ |
+| Portfolio Search | `/portfolio-search.html` | ポートフォリオ全体の日本語横断検索 |
 
 ## Features
 
@@ -30,7 +31,7 @@
 - ダーク／ライトテーマ、レスポンシブデザイン、アクセシビリティ対応
 - Service Workerによる静的アセットのキャッシュ
 
-## Portfolio AI — Data & Retrieval
+## Portfolio Search — Data & Retrieval
 
 - `portfolio-data.json` stores profile information, skills, projects, research topics, and journal notes as structured records.
 - Each record is a small, independently retrievable content unit with an ID, type, category, title, summary, content, tags, technologies, status, and source URL.
@@ -54,7 +55,7 @@ Run the Japanese retrieval relevance checks with Node.js:
 node tests/portfolio-search.test.js
 ```
 
-The search module is a retrieval layer only; it does not generate AI answers or send portfolio data to an external service.
+Portfolio Search is retrieval-only: it does not load an LLM, use WebGPU, run inference workers, generate AI answers, or send search queries and portfolio data to an external service.
 
 ## Tech Stack
 
@@ -76,6 +77,10 @@ mysite/
 ├── learning.html    # 学習
 ├── journal.html     # ジャーナル
 ├── yumeuma-ai.html  # 夢馬AI
+├── portfolio-search.html       # ポートフォリオ検索
+├── portfolio-search.js          # 日本語検索エンジン
+├── portfolio-search-page.js     # 検索UI制御
+├── portfolio-search.css         # 検索ページ専用スタイル
 ├── yumeuma-ai.css   # 夢馬AI専用スタイル
 ├── style.css        # 共通スタイル（編集用）
 ├── style.min.css    # 共通スタイル（本番用）
