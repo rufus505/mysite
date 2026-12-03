@@ -26,5 +26,4 @@ assert.ok(html.includes('./portfolio-search-theme.js'), 'Portfolio Search must l
 assert.ok(fs.existsSync(path.join(__dirname, '..', 'portfolio-search-theme.js')), 'Theme controller file must exist');
 assert.ok(styles.includes('var(--nav)') && styles.includes('var(--surface-2)'), 'Search colors must use shared theme tokens');
 
-assert.ok(test.includes(''), '');
 console.log('Portfolio Search UI structure checks passed.');
