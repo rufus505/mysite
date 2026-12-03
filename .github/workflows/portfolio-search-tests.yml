@@ -10,6 +10,16 @@ on:
       - "portfolio-search-page.js"
       - "portfolio-search.css"
       - "tests/portfolio-search-ui.test.js"
+      - "tests/global-nav.test.js"
+      - "about.html"
+      - "projects.html"
+      - "research.html"
+      - "learning.html"
+      - "journal.html"
+      - "projects/human-like-ai.html"
+      - "projects/troubleshooting.html"
+      - "yumeuma-ai.html"
+      - "script.js"
       - ".github/workflows/portfolio-search-tests.yml"
   push:
     branches:
@@ -32,3 +42,4 @@ jobs:
         run: |
           node tests/portfolio-search.test.js
           node tests/portfolio-search-ui.test.js
+          node tests/global-nav.test.js
