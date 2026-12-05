@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-05",
   "language": "ja",
   "description": "Yuma Etoの公開ポートフォリオをPortfolio AIが検索・参照するための構造化データ。各recordは独立して検索できる小さな情報単位。",
   "profile": {
@@ -178,7 +178,7 @@
         "Python",
         "Google Colab",
         "Hugging Face Spaces",
-        "Qwen2.5-3B"
+        "Qwen3-4B-Instruct-2507"
       ],
       "date": null,
       "status": "exploring",
