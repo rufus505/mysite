@@ -143,7 +143,24 @@ document.addEventListener('DOMContentLoaded', () => {
         ],
         '.contact-panel h3': ["Let's keep exploring."],
         '.contact-panel p': ['制作物やコードはGitHubにまとめています。', 'My projects and code are collected on GitHub.'],
-        '.footer-inner span': ['© 2026 Yuma Eto', '© 2026 Yuma Eto']
+        '.footer-inner span': ['© 2026 Yuma Eto', '© 2026 Yuma Eto'],
+
+        '.updates-page-intro .eyebrow': ['SITE HISTORY / SELECTED MILESTONES'],
+        '.updates-page-intro h1': ['Updates'],
+        '.updates-page-intro p': ['mysiteの歩みから、訪問者に伝えたい大きな変化を記録しています。'],
+        '.update-title span': ['Portfolio Searchを公開','サイト構造を独立ページへ再設計','公開環境をVercelへ移行','夢馬AIをポートフォリオに統合','SEOと表示速度の基盤を改善','日英対応と共通インターフェースを刷新','ポートフォリオの内容を再構成'],
+        '.update-description': [
+          'Projects・Research・Learning・Journalなど、サイト内の情報を日本語で横断検索できるPortfolio Searchを公開。回答を生成するAIではなく、関連するページや情報を見つける検索機能として設計しました。',
+          'About・Projects・Research・Learning・Journalを独立したページに分割。制作物ごとの詳細ページも追加し、情報を探しやすく、内容を深く読める構成へ変更しました。',
+          '公開環境をVercelに一本化。GitHubをソースコード管理に使いながら、サイトの公開とPreview確認を行える構成に移行しました。',
+          'Hugging Face Spaces上のチャットアプリを、ポートフォリオ内の独立した夢馬AIページに統合。サイトから実際にAIと会話できるようになりました。',
+          'サイトマップやrobots.txt、canonical、構造化データを整備。フォント読み込みの見直し、CSSの最適化、Service Workerによる静的ファイルのキャッシュも導入しました。',
+          '日本語・英語の切り替え、ライト・ダークテーマ、設定パネルを整備。共通CSS・JavaScriptの分離や、アクセシビリティとSNS共有用メタデータも改善しました。',
+          'プロフィールや制作、研究、学習、ジャーナルの内容を整理。ポートフォリオを、学びと制作の過程を伝える構成へ更新しました。'
+        ],
+        '.update-link': ['関連ページを見る','関連ページを見る','サイトを見る','夢馬AIを見る','サイトを見る','サイトの設定を見る','制作を見る'],
+        '.updates-note p': ['ここに掲載しているのは、サイトを訪れる人にとって意味のある節目だけです。日々の修正やコード単位の変更は掲載していません。'],
+        '.updates-source-link': ['コードレベルの変更履歴はGitHubで確認できます ↗']
       };
   
       const englishTranslations = {
@@ -213,7 +230,24 @@ document.addEventListener('DOMContentLoaded', () => {
           'Rather than only memorizing formulas, I want to explore the problems people encountered and how mathematical ideas developed over time.'
         ],
         '.contact-panel h3': ['Let’s keep exploring.'],
-        '.contact-panel p': ['My projects and code are collected on GitHub.']
+        '.contact-panel p': ['My projects and code are collected on GitHub.'],
+
+        '.updates-page-intro .eyebrow': ['SITE HISTORY / SELECTED MILESTONES'],
+        '.updates-page-intro h1': ['Updates'],
+        '.updates-page-intro p': ['A curated record of the major changes that shape this portfolio.'],
+        '.update-title span': ['Portfolio Search launched','Portfolio reorganized into dedicated pages','Production hosting moved to Vercel','Yumeuma AI integrated into the portfolio','SEO and performance foundations improved','Bilingual experience and shared interface refreshed','Portfolio content and structure reorganized'],
+        '.update-description': [
+          'Launched Portfolio Search, a Japanese-language search experience spanning Projects, Research, Learning, Journal, and other site content. It is designed to find relevant pages and information rather than generate AI answers.',
+          'Separated About, Projects, Research, Learning, and Journal into dedicated pages. Added individual project detail pages to make information easier to navigate and explore in depth.',
+          'Consolidated production hosting on Vercel. GitHub remains the source-code home, while Vercel provides production deployment and Preview environments.',
+          'Integrated the chat application hosted on Hugging Face Spaces into a dedicated Yumeuma AI page, allowing visitors to interact with the model from the portfolio.',
+          'Improved the sitemap, robots.txt, canonical URLs, and structured data. Also refined font loading, optimized CSS, and introduced Service Worker caching for static assets.',
+          'Added Japanese and English language switching, light and dark themes, and a settings panel. Also separated shared CSS and JavaScript and improved accessibility and social-sharing metadata.',
+          'Reorganized the profile, projects, research, learning, and journal content to better communicate the process of learning, exploration, and creation.'
+        ],
+        '.update-link': ['Open related page','Open related page','Visit website','Explore Yumeuma AI','Visit website','Explore site settings','Explore projects'],
+        '.updates-note p': ['This page highlights only milestones that matter to visitors. Routine fixes and code-level changes are intentionally left out.'],
+        '.updates-source-link': ['View the code-level development history on GitHub ↗']
       };
   
       function applyTranslations(language) {
@@ -272,7 +306,7 @@ document.addEventListener('DOMContentLoaded', () => {
           button.classList.toggle('active', active);
           button.setAttribute('aria-pressed', String(active));
         });
-        const labels = english ? ['Home','About','Projects','Research','Learning','Journal','Yuma AI','Portfolio Search'] : ['ホーム','プロフィール','制作','研究・関心','学習','ジャーナル','夢馬AI','Portfolio Search'];
+        const labels = english ? ['Home','About','Projects','Research','Learning','Journal','Yuma AI','Portfolio Search','Updates'] : ['ホーム','プロフィール','制作','研究・関心','学習','ジャーナル','夢馬AI','Portfolio Search','更新履歴'];
         navLinks.querySelectorAll('a').forEach((link,index) => { link.textContent = labels[index] || link.textContent; });
         applyTranslations(language);
         document.querySelector('.skip-link').textContent = english ? 'Skip to content' : '本文へスキップ';

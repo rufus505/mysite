@@ -69,3 +69,5 @@ body.ai-demo-expanded{overflow:hidden}
 .ai-language-toggle{padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--text);font:11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;cursor:pointer;transition:border-color .2s,color .2s}
 .ai-language-toggle:hover{border-color:var(--accent);color:var(--accent)}
 @media(max-width:700px){.ai-nav-actions{gap:10px}.ai-language-toggle{padding:7px 9px}}
+
+@media(max-width:420px){.ai-nav-actions .ai-back-link[href="./"]{display:none}}

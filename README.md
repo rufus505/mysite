@@ -22,6 +22,7 @@
 | Journal | `/journal.html` | 学びや制作を通じた気づき・考察 |
 | Yumeuma AI | `/yumeuma-ai.html` | Hugging Face Spaces上のAIデモ |
 | Portfolio Search | `/portfolio-search.html` | ポートフォリオ全体の日本語横断検索 |
+| Updates | `/updates.html` | 訪問者向けに選定した主要な更新・開発マイルストーン |
 
 ## Features
 
@@ -29,6 +30,7 @@
 - ページごとのtitle、description、canonical、OGP、構造化データ
 - 共通ナビゲーション、テーマ・言語設定
 - ダーク／ライトテーマ、レスポンシブデザイン、アクセシビリティ対応
+- 主要な変更だけをまとめた独立Updatesページ
 - Service Workerによる静的アセットのキャッシュ
 
 ## Portfolio Search — Data & Retrieval
@@ -78,6 +80,8 @@ mysite/
 ├── journal.html     # ジャーナル
 ├── yumeuma-ai.html  # 夢馬AI
 ├── portfolio-search.html       # ポートフォリオ検索
+├── updates.html                 # 主要な更新履歴
+├── updates.css                  # 更新履歴ページ専用スタイル
 ├── portfolio-search.js          # 日本語検索エンジン
 ├── portfolio-search-page.js     # 検索UI制御
 ├── portfolio-search.css         # 検索ページ専用スタイル
@@ -94,7 +98,7 @@ mysite/
 
 ## SEO
 
-各ページに固有のtitle、meta description、canonical URL、OGP、WebPage構造化データを設定。サイトマップにはホーム、5つの独立ページ、夢馬AIを登録しています。Google Search Consoleでサイト所有権を確認しています。
+各ページに固有のtitle、meta description、canonical URL、OGP、WebPage構造化データを設定。サイトマップにはホーム、各コンテンツページ、夢馬AI、Portfolio Search、Updatesを登録しています。Google Search Consoleでサイト所有権を確認しています。
 
 ## Run Locally
 
