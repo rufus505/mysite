@@ -5,93 +5,230 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080e1b">
 <meta name="author" content="Yuma Eto">
-<meta name="description" content="生成AIと人間の文章表現を比較し、文章の特徴やAIと人間の相互作用を探る探究活動。研究の問い、分析方法、指標、今後の課題を紹介します。">
+<meta name="description" content="生成AIの普及前後で人間の文章は変化したのか。Wikipediaの過去・最新記事とLLM生成文を比較し、文長分散、TTR、文字種・記号比率からAIらしさと人間らしさを探る探究研究。">
 <link rel="canonical" href="https://mysite-rho-azure.vercel.app/projects/human-like-ai.html">
 <title>人間っぽいAI、AIっぽい人間！？ | Yuma Eto</title>
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:site_name" content="Yuma Eto | Portfolio">
 <meta property="og:title" content="人間っぽいAI、AIっぽい人間！？ | Yuma Eto">
-<meta property="og:description" content="生成AIと人間の文章表現を比較し、文章の特徴やAIと人間の相互作用を探る探究活動。研究の問い、分析方法、指標、今後の課題を紹介します。">
+<meta property="og:description" content="生成AI普及前後の文章特徴を比較し、AIと人間の相互接近と人間らしさの境界を探る探究研究。">
 <meta property="og:url" content="https://mysite-rho-azure.vercel.app/projects/human-like-ai.html">
 <meta property="og:image" content="https://mysite-rho-azure.vercel.app/ogp.svg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="人間っぽいAI、AIっぽい人間！？ | Yuma Eto">
-<meta name="twitter:description" content="生成AIと人間の文章表現を比較し、文章の特徴やAIと人間の相互作用を探る探究活動。研究の問い、分析方法、指標、今後の課題を紹介します。">
+<meta name="twitter:description" content="生成AI普及前後の文章特徴を比較し、AIと人間の相互接近と人間らしさの境界を探る探究研究。">
 <meta name="twitter:image" content="https://mysite-rho-azure.vercel.app/ogp.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"人間っぽいAI、AIっぽい人間！？ | Yuma Eto","name":"人間っぽいAI、AIっぽい人間！？ | Yuma Eto","description":"生成AIと人間の文章表現を比較し、文章の特徴やAIと人間の相互作用を探る探究活動。研究の問い、分析方法、指標、今後の課題を紹介します。","url":"https://mysite-rho-azure.vercel.app/projects/human-like-ai.html","inLanguage":"ja","author":{"@type":"Person","name":"Yuma Eto","url":"https://mysite-rho-azure.vercel.app/about.html"},"isPartOf":{"@type":"WebSite","name":"Yuma Eto | Portfolio","url":"https://mysite-rho-azure.vercel.app/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"人間っぽいAI、AIっぽい人間！？","description":"生成AI普及前後の文章特徴を比較し、AIと人間の相互接近と人間らしさの境界を探る探究研究。","url":"https://mysite-rho-azure.vercel.app/projects/human-like-ai.html","inLanguage":"ja","author":{"@type":"Person","name":"Yuma Eto","url":"https://mysite-rho-azure.vercel.app/about.html"},"isPartOf":{"@type":"WebSite","name":"Yuma Eto | Portfolio","url":"https://mysite-rho-azure.vercel.app/"}}</script>
 <link rel="icon" href="../favicon.png" type="image/png">
 <link rel="stylesheet" href="../style.min.css">
 <script src="../script.js" defer></script>
-</head><body data-page="projects" data-title-ja="人間っぽいAI、AIっぽい人間！？ | Yuma Eto" data-title-en="Human-like AI, AI-like Humans!? | Yuma Eto">
+<style>
+.research-hero{padding:44px 0 58px;border-bottom:1px solid var(--line)}
+.research-hero .kicker,.article-kicker{font:10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+.research-hero h1{max-width:950px;font-size:clamp(42px,7vw,78px);line-height:1.13;letter-spacing:-.065em;margin:22px 0}
+.research-hero h1 span{display:inline;color:var(--accent)}
+.research-deck{max-width:760px;color:var(--muted);font-size:clamp(16px,2vw,19px);line-height:2}
+.research-meta{display:flex;flex-wrap:wrap;gap:9px 22px;margin-top:28px;color:var(--subtle);font:10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em}
+.research-layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:54px;align-items:start}
+.research-toc{position:sticky;top:104px;border-top:1px solid var(--line);padding-top:16px}
+.research-toc b{display:block;margin-bottom:12px;font:10px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);letter-spacing:.13em}
+.research-toc a{display:block;padding:7px 0;color:var(--muted);font-size:11px;text-decoration:none;border-bottom:1px solid var(--line)}
+.research-toc a:hover{color:var(--accent)}
+.article-body{min-width:0}
+.article-section{padding:0 0 58px;margin:0 0 54px;border-bottom:1px solid var(--line);scroll-margin-top:110px}
+.article-section:last-child{border-bottom:0}
+.article-section h2{font-size:clamp(25px,3vw,34px);margin:9px 0 22px}
+.article-section h3{font-size:17px;margin:30px 0 10px}
+.article-section p{color:var(--muted);font-size:14px;line-height:2.05;margin:0 0 16px}
+.article-section strong{color:var(--text)}
+.article-lead{font-size:16px!important;color:var(--text)!important;line-height:2.05!important}
+.question-panel{padding:26px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--surface);margin:26px 0}
+.question-panel small{display:block;color:var(--accent);font:10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.13em;margin-bottom:10px}
+.question-panel p{font-size:19px;color:var(--text);line-height:1.8;margin:0}
+.direction-grid,.metric-grid,.finding-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px 0}
+.direction-card,.metric-card,.finding-card{padding:22px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.direction-card .num,.metric-card .num{font:10px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);letter-spacing:.12em}
+.direction-card h3,.metric-card h3,.finding-card h3{margin:10px 0 8px;font-size:16px}
+.direction-card p,.metric-card p,.finding-card p{font-size:12px;margin:0;line-height:1.9}
+.data-table{width:100%;border-collapse:collapse;margin:22px 0;font-size:12px}
+.data-table th,.data-table td{padding:13px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.data-table th{color:var(--accent-2);font-weight:700;background:var(--surface)}
+.data-table td{color:var(--muted);line-height:1.8}
+.method-note{padding:18px 20px;background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:12px;line-height:1.9;margin:22px 0}
+.result-label{display:inline-block;color:var(--accent);font:10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em}
+.caution{padding:22px;border:1px solid var(--line);border-radius:10px;margin:24px 0;background:var(--surface)}
+.caution h3{margin:0 0 8px}
+.caution p{font-size:12px;margin:0}
+.source-list{padding-left:20px}
+.source-list li{padding:0 0 12px;color:var(--muted);font-size:12px;line-height:1.8}
+.source-list a{color:var(--accent-2);overflow-wrap:anywhere}
+.next-vision{padding:28px;border:1px solid var(--line);background:linear-gradient(145deg,var(--surface-2),var(--surface));border-radius:12px}
+.next-vision h3{margin:0 0 12px}
+.next-vision p{margin:0}
+@media(max-width:800px){.research-layout{grid-template-columns:1fr;gap:24px}.research-toc{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.research-toc b{grid-column:1/-1}.research-hero{padding-top:28px}}
+@media(max-width:620px){.direction-grid,.metric-grid,.finding-grid{grid-template-columns:1fr}.research-toc{grid-template-columns:1fr 1fr}.data-table{font-size:10px}.data-table th,.data-table td{padding:10px 8px}}
+</style>
+</head>
+<body data-page="projects" data-title-ja="人間っぽいAI、AIっぽい人間！？ | Yuma Eto" data-title-en="Human-like AI, AI-like Humans!? | Yuma Eto">
 <a class="skip-link" href="#main">本文へスキップ</a>
 <header class="topbar" id="topbar">
 <nav class="container nav-wrap" aria-label="メインナビゲーション">
 <a class="brand" href="../" aria-label="ホーム">YE<span>.</span></a>
 <ul class="nav-links" id="navLinks">
-<li><a href="./" data-nav="home">ホーム</a></li><li><a href="../about.html" data-nav="about">About</a></li><li><a href="../projects.html" data-nav="projects">Projects</a></li><li><a href="../research.html" data-nav="research">Research</a></li><li><a href="../learning.html" data-nav="learning">Learning</a></li><li><a href="../journal.html" data-nav="journal">Journal</a></li><li><a href="../yumeuma-ai.html" data-nav="ai">夢馬AI</a></li>
-<li><a href="../portfolio-search.html" data-nav="portfolio-search">Portfolio Search</a></li></ul>
+<li><a href="../" data-nav="home">ホーム</a></li><li><a href="../about.html" data-nav="about">About</a></li><li><a href="../projects.html" data-nav="projects">Projects</a></li><li><a href="../research.html" data-nav="research">Research</a></li><li><a href="../learning.html" data-nav="learning">Learning</a></li><li><a href="../journal.html" data-nav="journal">Journal</a></li><li><a href="../yumeuma-ai.html" data-nav="ai">夢馬AI</a></li><li><a href="../portfolio-search.html" data-nav="portfolio-search">Portfolio Search</a></li>
+</ul>
 <div class="nav-actions">
 <button class="settings-toggle" id="settingsToggle" type="button" aria-label="設定を開く" aria-expanded="false" aria-controls="settingsPanel"><img src="../settings-icon.png" width="24" height="24" alt="" aria-hidden="true"></button>
 <button class="menu-toggle" id="menuToggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="navLinks">☰</button>
-</div>
-</nav>
-</header>
+</div></nav></header>
 <div class="settings-backdrop" id="settingsBackdrop" hidden></div>
 <aside class="settings-panel" id="settingsPanel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="settingsTitle" tabindex="-1">
 <div class="settings-header"><div><span class="settings-kicker mono">PREFERENCES</span><h2 id="settingsTitle">Settings</h2></div><button class="settings-close" id="settingsClose" type="button" aria-label="設定を閉じる">×</button></div>
 <div class="settings-content">
 <section class="setting-group" aria-labelledby="themeLabel"><h3 id="themeLabel">Theme</h3><div class="setting-options" role="group" aria-label="Theme">
-<button class="setting-option" type="button" data-theme-choice="light"><span class="option-icon">☼</span>Light<span class="option-check">✓</span></button>
-<button class="setting-option" type="button" data-theme-choice="dark"><span class="option-icon">☾</span>Dark<span class="option-check">✓</span></button>
+<button class="setting-option" type="button" data-theme-choice="light"><span class="option-icon">☼</span>Light<span class="option-check">✓</span></button><button class="setting-option" type="button" data-theme-choice="dark"><span class="option-icon">☾</span>Dark<span class="option-check">✓</span></button>
 </div></section>
 <section class="setting-group" aria-labelledby="languageLabel"><h3 id="languageLabel">Language</h3><div class="setting-options" role="group" aria-label="Language">
-<button class="setting-option" type="button" data-language-choice="ja"><span class="option-icon language-icon">あ</span>日本語<span class="option-check">✓</span></button>
-<button class="setting-option" type="button" data-language-choice="en"><span class="option-icon language-icon">A</span>English<span class="option-check">✓</span></button>
+<button class="setting-option" type="button" data-language-choice="ja"><span class="option-icon language-icon">あ</span>日本語<span class="option-check">✓</span></button><button class="setting-option" type="button" data-language-choice="en"><span class="option-icon language-icon">A</span>English<span class="option-check">✓</span></button>
 </div></section>
 </div><div class="settings-footer mono">YUMA ETO <span>·</span> SETTINGS</div>
 </aside>
 <main id="main" data-no-translate>
-<div class="page-intro container"><div class="eyebrow">RESEARCH PROJECT / 01</div><h1>人間っぽいAI、<br>AIっぽい人間！？<span>.</span></h1><p>文章表現の特徴から、AIと人間の境界を考える。</p></div>
-<section><div class="container">
-<div class="section-heading reveal"><span class="section-index">01</span><h2>Overview</h2><div class="heading-line"></div></div>
-<p class="section-intro reveal">生成AIが自然な文章を書くようになった今、人間の文章とAIが生成した文章は、どのような点で似ていて、どのような点で異なるのか。この問いを出発点に、文章の特徴を比較・分析する探究活動です。</p>
-<div class="research-grid">
-<article class="research-main reveal"><span class="tag">RESEARCH QUESTION</span><h3>文章だけを見て、書き手が人間かAIかを見分けられるのか？</h3><p>文章の印象だけで判断するのではなく、複数の特徴を観察し、どの特徴が比較に役立つのかを考えます。また、AIの文章に人間が慣れることや、人間の書き方がAIの普及によって変わる可能性にも目を向けます。</p></article>
-<div class="research-side">
-<article class="reveal"><h3>背景</h3><p>生成AIの普及によって、文章を作る・読む・評価する方法が変化しています。</p></article>
-<article class="reveal"><h3>目的</h3><p>「人間らしさ」を感覚だけで決めず、観察可能な特徴に分けて考えること。</p></article>
-<article class="reveal"><h3>位置づけ</h3><p>学校での探究・発表を起点とした分析であり、現時点では継続中の取り組みです。</p></article>
-</div></div>
-</div></section>
-<section><div class="container">
-<div class="section-heading reveal"><span class="section-index">02</span><h2>Methodology</h2><div class="heading-line"></div></div>
-<p class="section-intro reveal">文章を一つの印象で評価せず、複数の指標から特徴を確認します。指標は文章の一面を表すものであり、単独で書き手を断定するものではありません。</p>
-<div class="cards">
-<article class="card reveal"><div class="card-top"><span class="tag">01 / STRUCTURE</span></div><h3>文長の分散</h3><p>文の長さにどの程度ばらつきがあるかを確認します。短文と長文の組み合わせや、文章のリズムを考える手がかりです。</p></article>
-<article class="card reveal"><div class="card-top"><span class="tag">02 / VOCABULARY</span></div><h3>TTR（異なり語数比率）</h3><p>語彙の多様性を捉えるための指標です。文章の長さに影響されるため、比較条件をそろえて解釈する必要があります。</p></article>
-<article class="card reveal"><div class="card-top"><span class="tag">03 / EXPRESSION</span></div><h3>文字・記号比率</h3><p>文字種や記号の使われ方を比較し、表記上の特徴を観察します。内容や媒体による差にも注意します。</p></article>
+<div class="container research-hero">
+<div class="kicker">RESEARCH ARCHIVE / INQUIRY 01</div>
+<h1>人間っぽいAI、<br>AIっぽい人間<span>！？</span></h1>
+<p class="research-deck">生成AIが人間らしい文章を書くようになったとき、人間の文章もまたAIに近づいているのだろうか。文章の特徴を比較しながら、AIと人間の相互作用、そして「人間らしさ」の境界を探る。</p>
+<div class="research-meta"><span>INQUIRY PRESENTATION 2026</span><span>LANGUAGE / ARTIFICIAL INTELLIGENCE</span><span>YUMA ETO</span></div>
 </div>
-</div></section>
-<section><div class="container">
-<div class="section-heading reveal"><span class="section-index">03</span><h2>Analysis Process</h2><div class="heading-line"></div></div>
-<div class="research-grid">
-<article class="research-main reveal"><span class="tag">COMPARATIVE ANALYSIS</span><h3>データを集め、同じ条件で測り、違いを読む。</h3><p>複数の文章サンプルを対象に、指標ごとの値を算出してグラフで比較します。集計結果だけで結論を出すのではなく、文章のジャンル、長さ、作成時期、編集の有無など、数値に影響する条件も確認します。</p></article>
-<div class="research-side">
-<article class="reveal"><h3>データの整理</h3><p>比較対象と出典、文章の条件を記録し、同じ基準で扱えるようにします。</p></article>
-<article class="reveal"><h3>可視化</h3><p>分散・比率などをグラフにし、サンプル間の傾向や外れた値を確認します。</p></article>
-<article class="reveal"><h3>解釈</h3><p>数値の差が何を意味するかを、文章そのものや背景情報と照らして検討します。</p></article>
-</div></div>
-</div></section>
-<section><div class="container">
-<div class="section-heading reveal"><span class="section-index">04</span><h2>Limitations & Next Steps</h2><div class="heading-line"></div></div>
-<div class="cards">
-<article class="card reveal"><h3>指標だけでは人間らしさを決められない</h3><p>文長や語彙、記号の特徴は、テーマ・媒体・書き手・文章量にも左右されます。数値は文章の特徴を捉える補助であり、AI生成かどうかを確定する判定器ではありません。</p></article>
-<article class="card reveal"><h3>比較条件をそろえる</h3><p>サンプルの長さやジャンル、生成・編集の条件が異なると、書き手以外の要因が結果に混ざります。比較の前提を明示し、必要に応じて分析方法を見直します。</p></article>
-<article class="card reveal"><h3>今後深めたいこと</h3><p>サンプルと指標の説明を明確にし、結果の再現性や別のデータでも同じ傾向が見られるかを確認します。AIと人間の文章が影響し合う可能性も、引き続き考察します。</p></article>
+<section><div class="container research-layout">
+<aside class="research-toc" aria-label="ページ内目次"><b>CONTENTS / 目次</b>
+<a href="#overview">01　研究概要</a><a href="#background">02　背景と問題意識</a><a href="#hypothesis">03　研究仮説</a><a href="#prior">04　先行研究と課題</a><a href="#method">05　検証方法</a><a href="#metrics">06　分析指標</a><a href="#results">07　分析結果</a><a href="#discussion">08　考察と限界</a><a href="#future">09　今後の展望</a><a href="#references">10　参考文献</a>
+</aside>
+<div class="article-body">
+<article class="article-section" id="overview">
+<div class="article-kicker">01 / OVERVIEW</div><h2>研究概要</h2>
+<p class="article-lead">この研究では、生成AIの普及前後における人間の文章と、AIが生成した文章の特徴を比較し、文章表現が互いに近づいているのかを考察する。</p>
+<p>これまでAIと人間の文章をめぐる議論では、「AIが書いた文章をどう見分けるか」という問いが中心になりがちだった。しかし、生成AIが日常的に使われるようになった現在、AIだけでなく、人間の側の書き方も変化している可能性がある。</p>
+<p>そこで、文章の長さ、語彙の多様性、文字や記号の使い方を定量的に比較する。単純なAI判定を目的とするのではなく、文章に現れる特徴を手がかりに、人間らしさとAIらしさを考えることを目的とした。</p>
+<div class="question-panel"><small>CORE RESEARCH QUESTION</small><p>AIと人間の文章は、生成AIの普及を通じて互いに近づいているのか？</p></div>
+</article>
+<article class="article-section" id="background">
+<div class="article-kicker">02 / BACKGROUND</div><h2>背景と問題意識</h2>
+<h3>AI判定をめぐる誤判定問題</h3>
+<p>研究のきっかけの一つは、AI判定ツールの結果を根拠に、人間が書いた文章がAI生成だと疑われる問題である。発表では、テキサスA&M商科大学で、教授がChatGPTを盗作検出目的に誤用し、学生の課題を不正と判断した事例を取り上げた。その後、学生がGoogleドキュメントの編集履歴などを示し、大学側の調査で判断の誤りが明らかになったと紹介した。</p>
+<p>この事例から考えたのは、判定ツールの精度だけではない。人間の文章とAIの文章が似てきているなら、そもそも「人間らしい文章」とは何を指すのか、その基準自体を問い直す必要があるのではないかということだ。</p>
+<h3>従来の問いから一歩進める</h3>
+<p>本研究では「AIの文章を見分けられるか」だけでなく、「AIと人間がお互いの文章に影響を与え、書き方そのものが変化しているのではないか」という視点を設定した。文章の書き手を分類するだけでなく、文章表現の変化や相互作用に注目する。</p>
+</article>
+<article class="article-section" id="hypothesis">
+<div class="article-kicker">03 / HYPOTHESIS</div><h2>研究仮説：双方向の相互接近</h2>
+<p class="article-lead">仮説は、AIから人間への一方向ではなく、人間とAIの双方で文章表現が影響し合う「双方向の相互接近」である。</p>
+<div class="direction-grid">
+<div class="direction-card"><span class="num">DIRECTION 01 / AI → HUMAN-LIKE</span><h3>AIが人間に近づく</h3><p>モデルの進化や人間からの評価を取り入れた学習によって、AIはより自然で、人間にとって分かりやすい表現を生成できるようになる。</p></div>
+<div class="direction-card"><span class="num">DIRECTION 02 / HUMAN → AI-LIKE</span><h3>人間がAIに近づく</h3><p>人間がAIの文章に日常的に触れることで、その構文や語彙、説明の組み立て方などを意識せず取り入れ、人間自身の文章表現が変化する可能性がある。</p></div>
 </div>
-</div></section>
-<div class="container" style="padding:24px 0 64px"><a class="button secondary" href="../projects.html">← Projects一覧へ戻る</a></div>
+<h3>人間のフィードバックとAIの学習</h3>
+<p>AIが複数の返答候補を出し、人間が「より自然で分かりやすい」と感じる表現を選んだり評価したりする。その評価を学習に利用することで、AIの出力は人間の好みに近づいていく。発表では、人間の評価がAIの文章に影響する例として、人間のフィードバックを利用した学習を紹介した。</p>
+<h3>赤ちゃんの言語習得との類似</h3>
+<p>赤ちゃんが周囲の人の話す言葉を日常的に聞き、自然に言葉を覚えていくように、人間もAIと会話する中でAIの表現に近づいているのではないか。これは本研究の仮説を説明するための比喩であり、両者の学習過程が同じだと主張するものではない。</p>
+</article>
+<article class="article-section" id="prior">
+<div class="article-kicker">04 / PRIOR RESEARCH</div><h2>先行研究と残された課題</h2>
+<p>先行研究では、人間とAIの文章には、構文・語彙・文章のリズムなどに違いがあることが報告されている。一方で、AIの文章が人間の文章に近づいているという報告もあり、単純な特徴だけでは説明できない。</p>
+<div class="finding-grid">
+<div class="finding-card"><span class="result-label">STRUCTURE / VOCABULARY</span><h3>構文・語彙の特徴</h3><p>AIの文章では名詞化や整然とした論理構成が目立つという報告がある。また、日本語では助詞の頻度や読点の位置などにも傾向差が見られるとされる。</p></div>
+<div class="finding-card"><span class="result-label">VARIATION / DIVERSITY</span><h3>文章のばらつき</h3><p>人間の文章は文長やリズムのばらつきが大きく、LLMの文章は均一化しやすいという研究がある。一方、AI生成文が人間の文章に急速に接近しているという報告もある。</p></div>
+</div>
+<h3>本研究で注目した2つのGAP</h3>
+<p><strong>GAP 01：人間側の文章変容。</strong> AIの利用習慣に伴い、人間の文章スタイルがAIに近づいているのか。</p>
+<p><strong>GAP 02：「人間らしさ」の基準。</strong> 自然さ、分かりやすさ、オリジナリティなどを、どのような特徴から判断できるのか。</p>
+<p>この2つの課題を踏まえ、次の問いを設定した。①AI文章と人間の文章の言語的特徴にはどのような差があるか。②AI普及前後で、人間の文章スタイル自体がAIに接近しているか。</p>
+</article>
+<article class="article-section" id="method">
+<div class="article-kicker">05 / METHODOLOGY</div><h2>検証方法</h2>
+<p class="article-lead">同じテーマについて書かれた3種類の文章を集め、同じ指標で比較する。</p>
+<table class="data-table"><thead><tr><th>データセット</th><th>位置づけ</th><th>比較する意味</th></tr></thead><tbody>
+<tr><td>Wikipedia過去記事</td><td>2022年以前の文章</td><td>生成AIが広く普及する前の人間の文章の参考とする。</td></tr>
+<tr><td>Wikipedia最新記事</td><td>AI普及後の人間の文章</td><td>普及前の文章と比較し、人間側の変化を探る。</td></tr>
+<tr><td>LLM生成文章</td><td>最新の大規模言語モデルによる文章</td><td>現在のAI生成文の特徴を比較対象とする。</td></tr>
+</tbody></table>
+<h3>2つの分析テーマ</h3>
+<p>分析対象は<strong>「光合成」と「人工知能」</strong>の2テーマとした。光合成は生成AIそのものとは直接関係のないテーマであり、人工知能はAIに関するテーマである。異なるテーマを使うことで、題材によって結果が変わる可能性も確認する。</p>
+<h3>比較の考え方</h3>
+<p>AI普及後の人間の文章がAI生成文に近い特徴を示せば、人間の文章がAIの影響を受けて変化している可能性が考えられる。反対に、普及前後の人間の文章に大きな違いがなければ、人間の文章がAIに近づいているという仮説を支持する証拠は弱くなる。</p>
+<div class="method-note">この比較は、選んだWikipedia記事とLLM生成文のサンプルに基づく探索的な分析である。文章の類似が見られても、それだけでAI利用が原因だと証明できるわけではない。</div>
+</article>
+<article class="article-section" id="metrics">
+<div class="article-kicker">06 / MEASUREMENT</div><h2>分析に使用した3つの指標</h2>
+<div class="metric-grid">
+<div class="metric-card"><span class="num">METRIC 01</span><h3>文長分散（バースト性）</h3><p>文ごとの文字数や単語数のばらつきを測定する。短い文と長い文がどのように組み合わさっているか、文章のリズムを捉える手がかりとなる。</p></div>
+<div class="metric-card"><span class="num">METRIC 02</span><h3>語彙多様性（TTR）</h3><p>総トークン数に対する異なり語数（ユニーク単語数）の割合。異なる語がどの程度使われているかを数値化する。</p></div>
+<div class="metric-card"><span class="num">METRIC 03</span><h3>文字種・記号比率</h3><p>句読点、特殊記号、改行などの出現頻度や構成比を調べ、表記上の特徴を比較する。</p></div>
+</div>
+<h3>TTRの考え方</h3>
+<p>例えば「私は猫が好きです。なぜなら、猫は可愛いからです。」という例では、同じ「猫」が2回出ても、ユニーク単語としては1種類と数える。発表で用いた例では、ユニーク単語11個、トークン15個として、TTRは11÷15となる。</p>
+<div class="method-note">TTRは文章が長くなるほど値が変化しやすい指標である。また、日本語のトークン分割方法によって結果も変わる。異なる文章を比較するときは、分割方法や文章量などの条件をそろえることが重要になる。</div>
+</article>
+<article class="article-section" id="results">
+<div class="article-kicker">07 / RESULTS</div><h2>分析結果</h2>
+<p class="article-lead">2つのテーマで、すべての指標が同じ傾向を示したわけではなかった。題材や文章サンプルによって結果が異なることが分かった。</p>
+<h3>分析①：光合成</h3>
+<p><strong>文長分散：</strong>人間の文章では文の長さに比較的大きなばらつきが見られた。一方、AIの文章では文長が比較的均一になる傾向が見られ、先行研究と一致する部分があった。</p>
+<p><strong>TTR：</strong>3種類の文章で大きな差は見られなかった。このテーマでは、語彙の多様性だけで人間とAIの文章を明確に区別することは難しいと考えられる。</p>
+<p><strong>文字種・記号比率：</strong>AI生成文と人間の文章で、文字種や記号の使われ方に違いが見られた。文長や語彙以外にも、表記の仕方に特徴が表れる可能性がある。</p>
+<h3>追加分析：人工知能</h3>
+<p>光合成だけでは、生成AIに関係する文章でも同じ特徴が見られるか分からない。そこで、追加の分析テーマとして「人工知能」を選んだ。</p>
+<p>発表では、ChatGPT登場後のWikipedia記事の編集状況にも注目した。光合成の記事は約30回、人工知能の記事は594回編集されていたという確認結果を紹介し、AIに関する記事は編集状況が大きく異なることを踏まえて追加分析を行った。この編集回数は記事の更新状況を示すものであり、AIによる編集やAI利用の回数を意味するものではない。</p>
+<p><strong>文長分散：</strong>文章の種類によってばらつきに違いが見られた。ただし、人間の文章なら必ずばらつきが大きく、AIなら必ず均一になるという単純な結果ではなかった。</p>
+<p><strong>TTR：</strong>文章の種類によって一定の変化が見られた。光合成では大きな差が見られなかったため、テーマによって語彙多様性の結果が変わる可能性がある。</p>
+<p><strong>文字種・記号比率：</strong>こちらも文章の種類によって記号の使われ方に違いが見られた。ただし、テーマや文章の長さなどの影響も考えられる。</p>
+<h3>結果の整理</h3>
+<table class="data-table"><thead><tr><th>分析対象</th><th>文長分散</th><th>TTR</th><th>文字種・記号</th></tr></thead><tbody>
+<tr><td>光合成</td><td>人間文で比較的大きなばらつき</td><td>3種類で大差なし</td><td>人間文とAI文で違い</td></tr>
+<tr><td>人工知能</td><td>文章の種類によって変化</td><td>一定の変化が見られた</td><td>文章の種類によって違い</td></tr>
+</tbody></table>
+<p class="method-note">この表は発表資料に記載した結果の定性的な整理であり、数値データそのものを再掲したものではない。元データやグラフの数値が確認できない箇所について、数値を補ってはいない。</p>
+</article>
+<article class="article-section" id="discussion">
+<div class="article-kicker">08 / DISCUSSION</div><h2>考察と研究の限界</h2>
+<h3>当初の仮説を支持する証拠は得られたか</h3>
+<p>今回の分析では、<strong>人間の文章がAIに近づいていることを示す明確な証拠は見つからなかった。</strong>文長分散には変化が見られた一方、AIと人間の文章には依然として差があり、記事や年代によって結果も異なった。</p>
+<p>これは、最初に立てた仮説がそのまま正しいとは限らないことを示している。印象や予想だけで結論を出すのではなく、データを用いて客観的に検証することの重要性を学んだ。</p>
+<h3>今回の分析から言えること・言えないこと</h3>
+<div class="caution"><h3>言えること</h3><p>今回選んだ文章サンプルでは、文長分散・TTR・文字種や記号の使われ方に、テーマごとの違いや文章の種類による違いが見られた。</p></div>
+<div class="caution"><h3>まだ言えないこと</h3><p>人間全体の文章がAIの影響で変化した、あるいは変化していないと一般化することはできない。今回の比較だけで、文章の変化の原因をAI利用に特定することもできない。</p></div>
+<p>分析対象が2テーマであること、Wikipediaの記事は複数の編集者によって更新されること、文章の長さや編集履歴、生成条件が結果に影響することなどが課題として残る。また、3つの指標だけで「人間らしさ」全体を捉えることはできない。</p>
+</article>
+<article class="article-section" id="future">
+<div class="article-kicker">09 / FUTURE DIRECTIONS</div><h2>今後の展望</h2>
+<p class="article-lead">今回の分析を出発点として、文章の特徴を見つけることから、その特徴をどう評価し、AIの改善にどう生かせるかへ発展させたい。</p>
+<h3>01　人間らしさ・AIらしさの特徴を探る</h3>
+<p>文長分散、語彙多様性、記号比率に加えて、文章の自然さ、分かりやすさ、表現の独自性などをどのように捉えられるかを検討する。数値で測れる特徴と、人間が読んで感じる印象の両方から考える。</p>
+<h3>02　文章の特徴を捉えるAI判定技術</h3>
+<p>見つけた特徴を利用し、文章にどの程度人間らしい特徴があるかを分析する仕組みを考えたい。ただし、人間らしさのスコアは文章の作者を断定するものではなく、特徴を説明する補助情報として扱う必要がある。</p>
+<h3>03　人間らしさを評価に取り入れたAIの学習</h3>
+<p>将来的には、AIが生成した文章を分析し、人間にとって自然で分かりやすい特徴を学習に生かす方法も考えられる。例えば、人間による評価を取り入れながら、文章の品質を改善する仕組みである。</p>
+<div class="next-vision"><h3>最終的に目指すもの</h3><p>単に人間の文章を模倣するAIではなく、人間にとって自然で、使いやすく、実際に役立つAIを実現すること。今回の探究を、そのための第一歩にしたい。</p></div>
+</article>
+<article class="article-section" id="references">
+<div class="article-kicker">10 / REFERENCES</div><h2>参考文献・関連資料</h2>
+<p>以下は発表資料に記載した主な参考文献である。各研究の主張を参照する際は、原文の対象・条件・限界も合わせて確認する。</p>
+<ul class="source-list">
+<li>Brown, T. B., Mann, B., Ryder, N., et al. (2020). <em>Language Models are Few-Shot Learners.</em> NeurIPS 2020. <a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener noreferrer">arXiv:2005.14165</a></li>
+<li>Ouyang, L., Wu, J., Jiang, X., et al. (2022). <em>Training Language Models to Follow Instructions with Human Feedback.</em> NeurIPS 2022. <a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener noreferrer">arXiv:2203.02155</a></li>
+<li>Lambert, N. (2025). <em>Reinforcement Learning from Human Feedback.</em> <a href="https://arxiv.org/abs/2504.12501" target="_blank" rel="noopener noreferrer">arXiv:2504.12501</a></li>
+<li>Iyer, H., Seo, S., Diduch, L., Peterson, K., Awad, G., &amp; Lee, Y. (2025). <em>2024 NIST GenAI (Pilot Study): Text-to-Text Evaluation Overview and Results.</em> NIST. <a href="https://www.nist.gov/publications/2024-nist-genai-pilot-study-text-text-evaluation-overview-and-results" target="_blank" rel="noopener noreferrer">NIST</a></li>
+<li>Herbold, S., Hautli-Janisz, A., Heuer, U., Kikteva, Z., &amp; Trautsch, A. (2023). <em>A large-scale comparison of human-written versus ChatGPT-generated essays.</em> Scientific Reports, 13, 18617. <a href="https://doi.org/10.1038/s41598-023-45644-9" target="_blank" rel="noopener noreferrer">DOI</a></li>
+<li>Muñoz-Ortiz, A., Gómez-Rodríguez, C., &amp; Vilares, D. (2024). <em>Contrasting Linguistic Patterns in Human and LLM-Generated News Text.</em> Artificial Intelligence Review, 57, 265. <a href="https://doi.org/10.1007/s10462-024-10903-2" target="_blank" rel="noopener noreferrer">DOI</a></li>
+<li>SHIFT AI. 「AI判定ツールによる誤判定事例」. <a href="https://ai-keiei.shift-ai.co.jp/ai-trouble-case/" target="_blank" rel="noopener noreferrer">記事を読む</a></li>
+<li>AI Incident Database. <a href="https://incidentdatabase.ai/" target="_blank" rel="noopener noreferrer">incidentdatabase.ai</a></li>
+<li>Wikipedia contributors. 「光合成」. <a href="https://ja.wikipedia.org/wiki/光合成" target="_blank" rel="noopener noreferrer">Wikipedia</a></li>
+<li>Wikipedia contributors. 「人工知能」. <a href="https://ja.wikipedia.org/wiki/人工知能" target="_blank" rel="noopener noreferrer">Wikipedia</a></li>
+</ul>
+</article>
+<div style="padding:8px 0 64px"><a class="button secondary" href="../projects.html">← Projects一覧へ戻る</a></div>
+</div></div></section>
 </main>
 <footer><div class="container footer-inner"><span>© 2026 Yuma Eto</span><span>CURIOSITY → KNOWLEDGE → CREATION</span></div></footer>
 </body>
