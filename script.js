@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ],
         '.card p': [
           'Google ColabとHugging FaceでAIモデルを動かし、Hugging Face Spaces上の夢馬AIをWebサイトに埋め込んで公開しています。',
-          'GitHub Pagesで公開しているポートフォリオ。HTML/CSS/JavaScriptを使い、情報設計からデザイン、実装、改善まで自分で進めています。',
+          'Vercelで公開しているポートフォリオ。HTML/CSS/JavaScriptを使い、情報設計からデザイン、実装、改善まで自分で進めています。',
           'AIと人間の文章表現はどのように似ていくのか。文章の特徴や相互作用に注目し、問いを立てて調査・発表する探究活動です。',
           '超生命体Xerosと惑星Glaevaを中心に、独自の設定や歴史を組み立てるSF世界観プロジェクト。',
           '台湾海峡、朝鮮半島、日本の安全保障など、国際情勢に関する情報を集め、複数の視点から整理する個人学習。',
@@ -176,7 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ],
         '.card p': [
           'An AI project using Google Colab and Hugging Face. The Yuma AI demo is now embedded in this portfolio through Hugging Face Spaces.',
-          'A portfolio published with GitHub Pages. I work on its information architecture, design, implementation, and improvements using HTML, CSS, and JavaScript.',
+          'A portfolio hosted on Vercel. I work on its information architecture, design, implementation, and improvements using HTML, CSS, and JavaScript.',
           'How are AI-generated and human-written texts becoming similar? This research project explores writing characteristics and interaction through investigation and presentation.',
           'A science-fiction universe built around the super-organism Xeros and the planet Glaeva, with original settings and history.',
           'Independent study of international affairs, including the Taiwan Strait, the Korean Peninsula, and Japan’s security environment, organized from multiple perspectives.',
@@ -243,7 +243,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.card .card-meta').forEach((meta, index) => {
           const english = [
             ['Python', 'Hugging Face', 'LLM'],
-            ['HTML', 'CSS', 'JavaScript', 'GitHub Pages'],
+            ['HTML', 'CSS', 'JavaScript', 'Vercel'],
             ['Generative AI', 'Writing', 'Research'],
             ['Sci-Fi', 'Writing', 'Worldbuilding'],
             ['Geopolitics', 'History', 'Security'],
@@ -251,7 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ];
           const japanese = [
             ['Python', 'Hugging Face', 'LLM'],
-            ['HTML', 'CSS', 'JavaScript', 'GitHub Pages'],
+            ['HTML', 'CSS', 'JavaScript', 'Vercel'],
             ['Generative AI', 'Writing', 'Research'],
             ['Sci-Fi', 'Writing', 'Worldbuilding'],
             ['Geopolitics', 'History', 'Security'],
