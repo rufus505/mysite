@@ -275,6 +275,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const labels = english ? ['Home','About','Projects','Research','Learning','Journal','Yuma AI','Portfolio Search'] : ['ホーム','プロフィール','制作','研究・関心','学習','ジャーナル','夢馬AI','Portfolio Search'];
         navLinks.querySelectorAll('a').forEach((link,index) => { link.textContent = labels[index] || link.textContent; });
         applyTranslations(language);
+        const researchProjectLink = document.querySelector('[data-language-aware-project-link]');
+        if (researchProjectLink) {
+          researchProjectLink.href = english
+            ? './projects/human-like-ai-en.html'
+            : './projects/human-like-ai.html';
+        }
         document.querySelector('.skip-link').textContent = english ? 'Skip to content' : '本文へスキップ';
         document.querySelector('nav').setAttribute('aria-label', english ? 'Main navigation' : 'メインナビゲーション');
         document.querySelector('.brand').setAttribute('aria-label', english ? 'Home' : 'ホーム');

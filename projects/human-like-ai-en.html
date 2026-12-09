@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080e1b">
+<meta name="author" content="Yuma Eto">
+<meta name="description" content="An exploratory study of whether human writing has changed as generative AI has become widespread. Comparing Wikipedia articles from different periods with LLM-generated texts through sentence-length variation, type-token ratio, and character and symbol usage.">
+<link rel="canonical" href="https://mysite-rho-azure.vercel.app/projects/human-like-ai-en.html">
+<link rel="alternate" hreflang="ja" href="https://mysite-rho-azure.vercel.app/projects/human-like-ai.html">
+<link rel="alternate" hreflang="en" href="https://mysite-rho-azure.vercel.app/projects/human-like-ai-en.html">
+<link rel="alternate" hreflang="x-default" href="https://mysite-rho-azure.vercel.app/projects/human-like-ai.html">
+<title>Human-like AI, AI-like Humans!? | Yuma Eto</title>
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Yuma Eto | Portfolio">
+<meta property="og:title" content="Human-like AI, AI-like Humans!? | Yuma Eto">
+<meta property="og:description" content="An exploratory study of how AI and human writing may influence one another, and what makes writing seem human.">
+<meta property="og:url" content="https://mysite-rho-azure.vercel.app/projects/human-like-ai-en.html">
+<meta property="og:image" content="https://mysite-rho-azure.vercel.app/ogp.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Human-like AI, AI-like Humans!? | Yuma Eto">
+<meta name="twitter:description" content="An exploratory study of how AI and human writing may influence one another, and what makes writing seem human.">
+<meta name="twitter:image" content="https://mysite-rho-azure.vercel.app/ogp.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Human-like AI, AI-like Humans!?","description":"An exploratory study of how AI and human writing may influence one another, and what makes writing seem human.","url":"https://mysite-rho-azure.vercel.app/projects/human-like-ai-en.html","inLanguage":"en","author":{"@type":"Person","name":"Yuma Eto","url":"https://mysite-rho-azure.vercel.app/about.html"},"isPartOf":{"@type":"WebSite","name":"Yuma Eto | Portfolio","url":"https://mysite-rho-azure.vercel.app/"}}</script>
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="stylesheet" href="../style.min.css">
+<script>try { localStorage.setItem('language', 'en'); } catch (_) {}</script>
+<script src="../script.js" defer></script>
+<style>
+.research-hero{padding:44px 0 58px;border-bottom:1px solid var(--line)}
+.research-hero .kicker,.article-kicker{font:10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+.research-hero h1{max-width:950px;font-size:clamp(42px,7vw,78px);line-height:1.13;letter-spacing:-.065em;margin:22px 0}
+.research-hero h1 span{display:inline;color:var(--accent)}
+.research-deck{max-width:760px;color:var(--muted);font-size:clamp(16px,2vw,19px);line-height:2}
+.research-meta{display:flex;flex-wrap:wrap;gap:9px 22px;margin-top:28px;color:var(--subtle);font:10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em}
+.research-layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:54px;align-items:start}
+.research-toc{position:sticky;top:104px;border-top:1px solid var(--line);padding-top:16px}
+.research-toc b{display:block;margin-bottom:12px;font:10px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);letter-spacing:.13em}
+.research-toc a{display:block;padding:7px 0;color:var(--muted);font-size:11px;text-decoration:none;border-bottom:1px solid var(--line)}
+.research-toc a:hover{color:var(--accent)}
+.article-body{min-width:0}
+.article-section{padding:0 0 58px;margin:0 0 54px;border-bottom:1px solid var(--line);scroll-margin-top:110px}
+.article-section:last-child{border-bottom:0}
+.article-section h2{font-size:clamp(25px,3vw,34px);margin:9px 0 22px}
+.article-section h3{font-size:17px;margin:30px 0 10px}
+.article-section p{color:var(--muted);font-size:14px;line-height:2.05;margin:0 0 16px}
+.article-section strong{color:var(--text)}
+.article-lead{font-size:16px!important;color:var(--text)!important;line-height:2.05!important}
+.question-panel{padding:26px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--surface);margin:26px 0}
+.question-panel small{display:block;color:var(--accent);font:10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.13em;margin-bottom:10px}
+.question-panel p{font-size:19px;color:var(--text);line-height:1.8;margin:0}
+.direction-grid,.metric-grid,.finding-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px 0}
+.direction-card,.metric-card,.finding-card{padding:22px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.direction-card .num,.metric-card .num{font:10px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);letter-spacing:.12em}
+.direction-card h3,.metric-card h3,.finding-card h3{margin:10px 0 8px;font-size:16px}
+.direction-card p,.metric-card p,.finding-card p{font-size:12px;margin:0;line-height:1.9}
+.data-table{width:100%;border-collapse:collapse;margin:22px 0;font-size:12px}
+.data-table th,.data-table td{padding:13px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.data-table th{color:var(--accent-2);font-weight:700;background:var(--surface)}
+.data-table td{color:var(--muted);line-height:1.8}
+.method-note{padding:18px 20px;background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:12px;line-height:1.9;margin:22px 0}
+.result-label{display:inline-block;color:var(--accent);font:10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em}
+.caution{padding:22px;border:1px solid var(--line);border-radius:10px;margin:24px 0;background:var(--surface)}
+.caution h3{margin:0 0 8px}
+.caution p{font-size:12px;margin:0}
+.source-list{padding-left:20px}
+.source-list li{padding:0 0 12px;color:var(--muted);font-size:12px;line-height:1.8}
+.source-list a{color:var(--accent-2);overflow-wrap:anywhere}
+.next-vision{padding:28px;border:1px solid var(--line);background:linear-gradient(145deg,var(--surface-2),var(--surface));border-radius:12px}
+.next-vision h3{margin:0 0 12px}
+.next-vision p{margin:0}
+@media(max-width:800px){.research-layout{grid-template-columns:1fr;gap:24px}.research-toc{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.research-toc b{grid-column:1/-1}.research-hero{padding-top:28px}}
+@media(max-width:620px){.direction-grid,.metric-grid,.finding-grid{grid-template-columns:1fr}.research-toc{grid-template-columns:1fr 1fr}.data-table{font-size:10px}.data-table th,.data-table td{padding:10px 8px}}
+.language-switch{display:inline-flex;gap:8px;align-items:center;margin-top:22px;padding:8px 13px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:11px;text-decoration:none}
+.language-switch:hover{color:var(--accent);border-color:var(--accent)}
+</style>
+</head>
+<body data-page="projects" data-title-ja="人間っぽいAI、AIっぽい人間！？ | Yuma Eto" data-title-en="Human-like AI, AI-like Humans!? | Yuma Eto">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar" id="topbar">
+<nav class="container nav-wrap" aria-label="Main navigation">
+<a class="brand" href="../" aria-label="Home">YE<span>.</span></a>
+<ul class="nav-links" id="navLinks">
+<li><a href="../" data-nav="home">Home</a></li><li><a href="../about.html" data-nav="about">About</a></li><li><a href="../projects.html" data-nav="projects">Projects</a></li><li><a href="../research.html" data-nav="research">Research</a></li><li><a href="../learning.html" data-nav="learning">Learning</a></li><li><a href="../journal.html" data-nav="journal">Journal</a></li><li><a href="../yumeuma-ai.html" data-nav="ai">Yuma AI</a></li><li><a href="../portfolio-search.html" data-nav="portfolio-search">Portfolio Search</a></li>
+</ul>
+<div class="nav-actions">
+<button class="settings-toggle" id="settingsToggle" type="button" aria-label="Open settings" aria-expanded="false" aria-controls="settingsPanel"><img src="../settings-icon.png" width="24" height="24" alt="" aria-hidden="true"></button>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+</div></nav></header>
+<div class="settings-backdrop" id="settingsBackdrop" hidden></div>
+<aside class="settings-panel" id="settingsPanel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="settingsTitle" tabindex="-1">
+<div class="settings-header"><div><span class="settings-kicker mono">PREFERENCES</span><h2 id="settingsTitle">Settings</h2></div><button class="settings-close" id="settingsClose" type="button" aria-label="Close settings">×</button></div>
+<div class="settings-content">
+<section class="setting-group" aria-labelledby="themeLabel"><h3 id="themeLabel">Theme</h3><div class="setting-options" role="group" aria-label="Theme">
+<button class="setting-option" type="button" data-theme-choice="light"><span class="option-icon">☼</span>Light<span class="option-check">✓</span></button><button class="setting-option" type="button" data-theme-choice="dark"><span class="option-icon">☾</span>Dark<span class="option-check">✓</span></button>
+</div></section>
+<section class="setting-group" aria-labelledby="languageLabel"><h3 id="languageLabel">Language</h3><div class="setting-options" role="group" aria-label="Language">
+<button class="setting-option" type="button" data-language-choice="ja"><span class="option-icon language-icon">あ</span>日本語<span class="option-check">✓</span></button><button class="setting-option" type="button" data-language-choice="en"><span class="option-icon language-icon">A</span>English<span class="option-check">✓</span></button>
+</div></section>
+</div><div class="settings-footer mono">YUMA ETO <span>·</span> SETTINGS</div>
+</aside>
+
+<main id="main" data-no-translate>
+<div class="container research-hero">
+<div class="kicker">RESEARCH ARCHIVE / INQUIRY 01</div>
+<h1>Human-like AI,<br>AI-like Humans<span>!?</span></h1>
+<p class="research-deck">As generative AI becomes capable of writing in a human-like way, are human writing styles also moving closer to AI? By comparing features of written texts, this study explores the interaction between people and AI—and the boundaries of what we call “human-like” writing.</p>
+<div class="research-meta"><span>INQUIRY PRESENTATION 2026</span><span>LANGUAGE / ARTIFICIAL INTELLIGENCE</span><span>YUMA ETO</span></div>
+<a class="language-switch" href="human-like-ai.html" lang="ja">日本語版を見る ↗</a>
+</div>
+<section><div class="container research-layout">
+<aside class="research-toc" aria-label="Table of contents"><b>CONTENTS</b>
+<a href="#overview">01　Overview</a><a href="#background">02　Background</a><a href="#hypothesis">03　Hypothesis</a><a href="#prior">04　Previous Research</a><a href="#method">05　Methodology</a><a href="#metrics">06　Measures</a><a href="#results">07　Results</a><a href="#discussion">08　Discussion & Limitations</a><a href="#future">09　Future Directions</a><a href="#references">10　References</a>
+</aside>
+<div class="article-body">
+<article class="article-section" id="overview">
+<div class="article-kicker">01 / OVERVIEW</div><h2>Research Overview</h2>
+<p class="article-lead">This study compares the characteristics of human-written texts from before and after the widespread adoption of generative AI with texts generated by AI, asking whether their styles are becoming more similar.</p>
+<p>Discussions about AI and human writing have often focused on one question: “How can we identify text written by AI?” However, as generative AI becomes part of everyday life, it is worth considering whether not only AI writing but also human writing itself may be changing.</p>
+<p>To explore this possibility, I compare sentence length, vocabulary diversity, and the use of character types and symbols. Rather than simply trying to classify texts as human- or AI-written, the aim is to use observable textual features to think about what makes writing seem human or AI-like.</p>
+<div class="question-panel"><small>CORE RESEARCH QUESTION</small><p>Are human and AI writing styles moving closer to each other as generative AI becomes widespread?</p></div>
+</article>
+<article class="article-section" id="background">
+<div class="article-kicker">02 / BACKGROUND</div><h2>Background and Motivation</h2>
+<h3>The problem of false positives in AI detection</h3>
+<p>One motivation for this research was the problem of human-written work being suspected of being AI-generated based on the results of AI-detection tools. In the presentation, I introduced a case at Texas A&M University–Commerce in which a professor misused ChatGPT for plagiarism detection and judged students’ assignments to be dishonest. The presentation described how students later showed evidence such as Google Docs revision histories, and how the university’s investigation revealed that the judgment was mistaken.</p>
+<p>This case raised a question beyond the accuracy of detection tools. If human and AI writing are becoming similar, perhaps we need to reconsider what we mean by “human-like writing” in the first place.</p>
+<h3>Going beyond the conventional question</h3>
+<p>Instead of asking only whether AI-generated text can be detected, this study asks whether people and AI influence each other and gradually change the way they write. The focus is not merely on classifying authorship, but on changes in written expression and the interaction between people and AI.</p>
+</article>
+<article class="article-section" id="hypothesis">
+<div class="article-kicker">03 / HYPOTHESIS</div><h2>Hypothesis: Mutual Convergence</h2>
+<p class="article-lead">The hypothesis is not a one-way process from AI to people, but a two-way process in which human and AI writing styles influence one another.</p>
+<div class="direction-grid">
+<div class="direction-card"><span class="num">DIRECTION 01 / AI → HUMAN-LIKE</span><h3>AI becomes more human-like</h3><p>Through advances in models and learning from human evaluations, AI can generate expressions that sound more natural and are easier for people to understand.</p></div>
+<div class="direction-card"><span class="num">DIRECTION 02 / HUMAN → AI-LIKE</span><h3>People become more AI-like</h3><p>By regularly encountering AI-generated text, people may unconsciously adopt its sentence structures, vocabulary, and ways of organizing explanations, potentially changing their own writing styles.</p></div>
+</div>
+<h3>Human feedback and AI learning</h3>
+<p>An AI system may produce several candidate responses, after which people choose or evaluate the expressions they find more natural and understandable. When such evaluations are used for training, the system’s outputs can move closer to human preferences. The presentation introduced learning from human feedback as an example of how human evaluations can influence AI-generated text.</p>
+<h3>A comparison with how babies acquire language</h3>
+<p>Just as babies naturally acquire language by listening to the people around them, could people also be moving closer to AI’s expressions through conversations with AI? This is an analogy used to explain the hypothesis; it does not claim that human language acquisition and AI training work in the same way.</p>
+</article>
+<article class="article-section" id="prior">
+<div class="article-kicker">04 / PREVIOUS RESEARCH</div><h2>Previous Research and Open Questions</h2>
+<p>Previous studies have reported differences between human- and AI-generated writing in syntax, vocabulary, and textual rhythm. At the same time, other reports suggest that AI-generated text is becoming more similar to human writing. These findings indicate that the distinction cannot be explained by a single simple feature.</p>
+<div class="finding-grid">
+<div class="finding-card"><span class="result-label">STRUCTURE / VOCABULARY</span><h3>Syntactic and lexical features</h3><p>Some reports point to frequent nominalization and orderly logical structures in AI-generated text. In Japanese, differences have also been discussed in features such as particle frequency and comma placement.</p></div>
+<div class="finding-card"><span class="result-label">VARIATION / DIVERSITY</span><h3>Variation in writing</h3><p>Some studies suggest that human writing has greater variation in sentence length and rhythm, while LLM-generated writing tends to be more uniform. Other reports, however, describe rapid convergence between AI-generated and human writing.</p></div>
+</div>
+<h3>Two gaps addressed in this study</h3>
+<p><strong>GAP 01: Changes in human writing.</strong> Are people’s writing styles moving closer to AI as they adopt AI tools in everyday life?</p>
+<p><strong>GAP 02: The definition of “human-like” writing.</strong> Which features can help us evaluate naturalness, clarity, and originality?</p>
+<p>Based on these gaps, I set two questions: (1) What linguistic differences can be observed between AI-generated and human-written texts? (2) Have human writing styles themselves moved closer to AI since generative AI became widespread?</p>
+</article>
+<article class="article-section" id="method">
+<div class="article-kicker">05 / METHODOLOGY</div><h2>How the Texts Were Compared</h2>
+<p class="article-lead">I collected three types of text on the same topics and compared them using the same measures.</p>
+<table class="data-table"><thead><tr><th>Dataset</th><th>Role in the study</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>Earlier Wikipedia articles</td><td>Texts from before 2023</td><td>Serve as a reference for human writing before generative AI became widely used.</td></tr>
+<tr><td>Recent Wikipedia articles</td><td>Human-written texts from the period after AI became widespread</td><td>Are compared with earlier articles to explore possible changes in human writing.</td></tr>
+<tr><td>LLM-generated texts</td><td>Texts generated by a recent large language model</td><td>Provide a comparison with contemporary AI-generated writing.</td></tr>
+</tbody></table>
+<h3>Two topics</h3>
+<p>The two topics were <strong>photosynthesis and artificial intelligence</strong>. Photosynthesis is not directly related to generative AI, while artificial intelligence is an AI-related topic. Using different topics also makes it possible to consider whether the subject matter affects the results.</p>
+<h3>Logic of the comparison</h3>
+<p>If human writing after the spread of AI shows features closer to AI-generated text, this may suggest that human writing has changed. Conversely, if there are no substantial differences between earlier and more recent human-written texts, the evidence supporting the hypothesis that human writing is becoming more AI-like would be weak.</p>
+<div class="method-note">This is an exploratory analysis based on selected Wikipedia articles and LLM-generated samples. Even if similarities are found, that alone cannot prove that the use of AI caused the similarities.</div>
+</article>
+<article class="article-section" id="metrics">
+<div class="article-kicker">06 / MEASUREMENT</div><h2>Three Measures Used in the Analysis</h2>
+<div class="metric-grid">
+<div class="metric-card"><span class="num">METRIC 01</span><h3>Sentence-length variance (burstiness)</h3><p>Measures how much sentence length varies, using character or word counts. It provides a way to examine the rhythm created by combinations of short and long sentences.</p></div>
+<div class="metric-card"><span class="num">METRIC 02</span><h3>Vocabulary diversity (TTR)</h3><p>The ratio of the number of unique words to the total number of tokens. It quantifies how varied the vocabulary is within a text.</p></div>
+<div class="metric-card"><span class="num">METRIC 03</span><h3>Character-type and symbol ratio</h3><p>Examines the frequency and composition of punctuation, special symbols, line breaks, and other written forms to compare stylistic conventions.</p></div>
+</div>
+<h3>How TTR works</h3>
+<p>For example, in the sentence “I like cats. This is because cats are cute,” the word “cats” appears twice but is counted as one unique word. In the example used in the presentation, there were 11 unique words and 15 tokens, giving a TTR of 11 ÷ 15.</p>
+<div class="method-note">TTR is sensitive to text length: its value can change as a text becomes longer. Results also depend on how Japanese text is tokenized. Comparisons therefore require consistent tokenization and attention to text length and other conditions.</div>
+</article>
+<article class="article-section" id="results">
+<div class="article-kicker">07 / RESULTS</div><h2>Results</h2>
+<p class="article-lead">The three measures did not show the same pattern across both topics. The results varied depending on the topic and the text samples.</p>
+<h3>Analysis 1: Photosynthesis</h3>
+<p><strong>Sentence-length variance:</strong> Human-written texts showed relatively large variation in sentence length. AI-generated texts tended to have more uniform sentence lengths, partly matching patterns described in previous research.</p>
+<p><strong>TTR:</strong> No large differences were observed among the three types of text. For this topic, vocabulary diversity alone did not clearly distinguish human writing from AI-generated writing.</p>
+<p><strong>Character-type and symbol ratio:</strong> Differences were observed between AI-generated and human-written texts in the use of character types and symbols. This suggests that stylistic differences may also appear in written conventions, beyond sentence length and vocabulary.</p>
+<h3>Additional analysis: Artificial intelligence</h3>
+<p>The photosynthesis analysis alone could not show whether similar patterns would appear in a topic related to generative AI. I therefore added “artificial intelligence” as a second topic.</p>
+<p>The presentation also looked at Wikipedia editing activity after the launch of ChatGPT. It reported approximately 30 edits to the photosynthesis article and 594 edits to the artificial intelligence article in the checked data. This difference in editing activity was considered when adding the second topic. These edit counts indicate article update activity; they do not represent the number of AI-generated edits or instances of AI use.</p>
+<p><strong>Sentence-length variance:</strong> Variation differed depending on the type of text. However, the results did not support a simple rule that human writing is always more varied and AI writing is always more uniform.</p>
+<p><strong>TTR:</strong> Some variation was observed among the types of text. Since no large differences appeared in the photosynthesis analysis, vocabulary diversity may produce different results depending on the topic.</p>
+<p><strong>Character-type and symbol ratio:</strong> The use of symbols also differed by text type. However, topic, text length, and other factors may have influenced the results.</p>
+<h3>Summary of the findings</h3>
+<table class="data-table"><thead><tr><th>Topic</th><th>Sentence-length variance</th><th>TTR</th><th>Character types and symbols</th></tr></thead><tbody>
+<tr><td>Photosynthesis</td><td>Relatively greater variation in human-written text</td><td>No large differences among the three samples</td><td>Differences between human and AI text</td></tr>
+<tr><td>Artificial intelligence</td><td>Varied by text type</td><td>Some variation was observed</td><td>Differences by text type</td></tr>
+</tbody></table>
+<p class="method-note">This table is a qualitative summary of the findings described in the presentation; it does not reproduce the underlying numerical data. I have not filled in numerical values where the original data or graph values were unavailable.</p>
+</article>
+<article class="article-section" id="discussion">
+<div class="article-kicker">08 / DISCUSSION</div><h2>Discussion and Limitations</h2>
+<h3>Did the analysis support the original hypothesis?</h3>
+<p>The analysis did not find clear evidence that <strong>human writing has become more similar to AI-generated writing</strong>. Although differences in sentence-length variation were observed, differences between human and AI texts remained, and the results also varied by article and period.</p>
+<p>This shows that the initial hypothesis should not automatically be treated as correct. I learned the importance of testing ideas objectively with data rather than drawing conclusions from impressions or expectations alone.</p>
+<h3>What can—and cannot—be concluded</h3>
+<div class="caution"><h3>What the analysis can tell us</h3><p>In the selected text samples, sentence-length variance, TTR, and the use of character types and symbols differed depending on the topic and type of text.</p></div>
+<div class="caution"><h3>What cannot yet be concluded</h3><p>These results cannot be generalized to claim that human writing as a whole has or has not changed because of AI. This comparison also cannot identify AI use as the cause of any observed changes.</p></div>
+<p>Several limitations remain: only two topics were analyzed; Wikipedia articles are edited by multiple contributors; and text length, editing history, and generation conditions may affect the results. In addition, three measures cannot capture the full meaning of “human-like” writing.</p>
+</article>
+<article class="article-section" id="future">
+<div class="article-kicker">09 / FUTURE DIRECTIONS</div><h2>What Comes Next?</h2>
+<p class="article-lead">I would like to build on this analysis by moving from identifying textual features to considering how those features can be evaluated and used to improve AI.</p>
+<h3>01　Explore the characteristics of human-like and AI-like writing</h3>
+<p>In addition to sentence-length variance, vocabulary diversity, and symbol ratios, I want to investigate how to understand naturalness, clarity, and originality. This requires considering both measurable features and the impressions people form when reading a text.</p>
+<h3>02　Develop ways to analyze textual characteristics</h3>
+<p>I would like to explore a system that uses these features to analyze the extent to which a text exhibits characteristics often associated with human writing. Such a score should not be treated as definitive proof of who wrote the text, but as supplementary information for describing its features.</p>
+<h3>03　Incorporate human-like qualities into AI learning</h3>
+<p>In the future, it may be possible to analyze AI-generated text and use features that people find natural and understandable to improve the learning process. One possible approach is to improve text quality by incorporating human evaluations.</p>
+<div class="next-vision"><h3>The ultimate goal</h3><p>Not simply to create AI that imitates human writing, but to develop AI that feels natural to people, is easy to use, and is genuinely useful. I hope this research can become a first step toward that goal.</p></div>
+</article>
+<article class="article-section" id="references">
+<div class="article-kicker">10 / REFERENCES</div><h2>References and Related Resources</h2>
+<p>The following are the main references listed in the presentation. When referring to a study’s claims, it is important to check the original paper’s scope, conditions, and limitations as well.</p>
+<ul class="source-list">
+<li>Brown, T. B., Mann, B., Ryder, N., et al. (2020). <em>Language Models are Few-Shot Learners.</em> NeurIPS 2020. <a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener noreferrer">arXiv:2005.14165</a></li>
+<li>Ouyang, L., Wu, J., Jiang, X., et al. (2022). <em>Training Language Models to Follow Instructions with Human Feedback.</em> NeurIPS 2022. <a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener noreferrer">arXiv:2203.02155</a></li>
+<li>Lambert, N. (2025). <em>Reinforcement Learning from Human Feedback.</em> <a href="https://arxiv.org/abs/2504.12501" target="_blank" rel="noopener noreferrer">arXiv:2504.12501</a></li>
+<li>Iyer, H., Seo, S., Diduch, L., Peterson, K., Awad, G., &amp; Lee, Y. (2025). <em>2024 NIST GenAI (Pilot Study): Text-to-Text Evaluation Overview and Results.</em> NIST. <a href="https://www.nist.gov/publications/2024-nist-genai-pilot-study-text-text-evaluation-overview-and-results" target="_blank" rel="noopener noreferrer">NIST</a></li>
+<li>Herbold, S., Hautli-Janisz, A., Heuer, U., Kikteva, Z., &amp; Trautsch, A. (2023). <em>A large-scale comparison of human-written versus ChatGPT-generated essays.</em> Scientific Reports, 13, 18617. <a href="https://doi.org/10.1038/s41598-023-45644-9" target="_blank" rel="noopener noreferrer">DOI</a></li>
+<li>Muñoz-Ortiz, A., Gómez-Rodríguez, C., &amp; Vilares, D. (2024). <em>Contrasting Linguistic Patterns in Human and LLM-Generated News Text.</em> Artificial Intelligence Review, 57, 265. <a href="https://doi.org/10.1007/s10462-024-10903-2" target="_blank" rel="noopener noreferrer">DOI</a></li>
+<li>SHIFT AI. “Examples of false positives in AI detection tools.” <a href="https://ai-keiei.shift-ai.co.jp/ai-trouble-case/" target="_blank" rel="noopener noreferrer">Read the article</a></li>
+<li>AI Incident Database. <a href="https://incidentdatabase.ai/" target="_blank" rel="noopener noreferrer">incidentdatabase.ai</a></li>
+<li>Wikipedia contributors. “Photosynthesis.” <a href="https://en.wikipedia.org/wiki/Photosynthesis" target="_blank" rel="noopener noreferrer">Wikipedia</a></li>
+<li>Wikipedia contributors. “Artificial intelligence.” <a href="https://en.wikipedia.org/wiki/Artificial_intelligence" target="_blank" rel="noopener noreferrer">Wikipedia</a></li>
+</ul>
+</article>
+<div style="padding:8px 0 64px"><a class="button secondary" href="../projects.html">← Back to Projects</a></div>
+</div></div></section>
+</main>
+<footer><div class="container footer-inner"><span>© 2026 Yuma Eto</span><span>CURIOSITY → KNOWLEDGE → CREATION</span></div></footer>
+<script>
+try { localStorage.setItem('language', 'en'); } catch (_) {}
+document.addEventListener('DOMContentLoaded', () => {
+  const pageLanguage = 'en';
+  const destination = language => language === 'en' ? 'human-like-ai-en.html' : 'human-like-ai.html';
+  document.querySelector('.language-switch')?.addEventListener('click', () => {
+    try { localStorage.setItem('language', pageLanguage === 'ja' ? 'en' : 'ja'); } catch (_) {}
+  });
+  document.querySelectorAll('[data-language-choice]').forEach(button => {
+    button.addEventListener('click', () => {
+      const selected = button.dataset.languageChoice;
+      if (selected === pageLanguage) return;
+      try { localStorage.setItem('language', selected); } catch (_) {}
+      window.location.href = destination(selected);
+    });
+  });
+});
+</script>
+</body>
+</html>
