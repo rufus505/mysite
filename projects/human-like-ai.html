@@ -25,6 +25,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"人間っぽいAI、AIっぽい人間！？","description":"生成AI普及前後の文章特徴を比較し、AIと人間の相互接近と人間らしさの境界を探る探究研究。","url":"https://mysite-rho-azure.vercel.app/projects/human-like-ai.html","inLanguage":"ja","author":{"@type":"Person","name":"Yuma Eto","url":"https://mysite-rho-azure.vercel.app/about.html"},"isPartOf":{"@type":"WebSite","name":"Yuma Eto | Portfolio","url":"https://mysite-rho-azure.vercel.app/"}}</script>
 <link rel="icon" href="../favicon.png" type="image/png">
 <link rel="stylesheet" href="../style.min.css">
+<script>try { localStorage.setItem('language', 'ja'); } catch (_) {}</script>
 <script src="../script.js" defer></script>
 <style>
 .research-hero{padding:44px 0 58px;border-bottom:1px solid var(--line)}
@@ -236,5 +237,23 @@
 </div></div></section>
 </main>
 <footer><div class="container footer-inner"><span>© 2026 Yuma Eto</span><span>CURIOSITY → KNOWLEDGE → CREATION</span></div></footer>
+<script>
+try { localStorage.setItem('language', 'ja'); } catch (_) {}
+document.addEventListener('DOMContentLoaded', () => {
+  const pageLanguage = 'ja';
+  const destination = language => language === 'en' ? 'human-like-ai-en.html' : 'human-like-ai.html';
+  document.querySelector('.language-switch')?.addEventListener('click', () => {
+    try { localStorage.setItem('language', pageLanguage === 'ja' ? 'en' : 'ja'); } catch (_) {}
+  });
+  document.querySelectorAll('[data-language-choice]').forEach(button => {
+    button.addEventListener('click', () => {
+      const selected = button.dataset.languageChoice;
+      if (selected === pageLanguage) return;
+      try { localStorage.setItem('language', selected); } catch (_) {}
+      window.location.href = destination(selected);
+    });
+  });
+});
+</script>
 </body>
 </html>
