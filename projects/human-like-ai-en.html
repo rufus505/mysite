@@ -81,7 +81,7 @@
 <nav class="container nav-wrap" aria-label="Main navigation">
 <a class="brand" href="../" aria-label="Home">YE<span>.</span></a>
 <ul class="nav-links" id="navLinks">
-<li><a href="../" data-nav="home">ホーム</a></li><li><a href="../about.html" data-nav="about">About</a></li><li><a href="../projects.html" data-nav="projects">Projects</a></li><li><a href="../research.html" data-nav="research">Research</a></li><li><a href="../learning.html" data-nav="learning">Learning</a></li><li><a href="../journal.html" data-nav="journal">Journal</a></li><li><a href="../yumeuma-ai.html" data-nav="ai">Yuma AI</a></li><li><a href="../portfolio-search.html" data-nav="portfolio-search">Portfolio Search</a></li>
+<li><a href="../" data-nav="home">Home</a></li><li><a href="../about.html" data-nav="about">About</a></li><li><a href="../projects.html" data-nav="projects">Projects</a></li><li><a href="../research.html" data-nav="research">Research</a></li><li><a href="../learning.html" data-nav="learning">Learning</a></li><li><a href="../journal.html" data-nav="journal">Journal</a></li><li><a href="../yumeuma-ai.html" data-nav="ai">Yuma AI</a></li><li><a href="../portfolio-search.html" data-nav="portfolio-search">Portfolio Search</a></li>
 </ul>
 <div class="nav-actions">
 <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Open settings" aria-expanded="false" aria-controls="settingsPanel"><img src="../settings-icon.png" width="24" height="24" alt="" aria-hidden="true"></button>
@@ -238,5 +238,14 @@
 </div></div></section>
 </main>
 <footer><div class="container footer-inner"><span>© 2026 Yuma Eto</span><span>CURIOSITY → KNOWLEDGE → CREATION</span></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const labels = ['Home', 'About', 'Projects', 'Research', 'Learning', 'Journal', 'Yuma AI', 'Portfolio Search'];
+  document.querySelectorAll('#navLinks a').forEach((link, index) => { link.textContent = labels[index] || link.textContent; });
+  document.querySelector('[data-language-choice="ja"]')?.addEventListener('click', () => {
+    window.location.href = 'human-like-ai.html';
+  });
+});
+</script>
 </body>
 </html>
