@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mysite-static-v12';
+const CACHE_NAME = 'mysite-static-v13';
 const APP_PREFIX = new URL('./', self.location.href).pathname;
 
 self.addEventListener('install', () => {
@@ -20,12 +20,13 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || !url.pathname.startsWith(APP_PREFIX)) return;
 
-  // Keep HTML fresh; use the cached copy only when the network is unavailable.
+  // Always request HTML from the network without using the browser HTTP cache.
+  // Keep a copy only as an offline fallback.
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
       try {
-        const response = await fetch(request);
+        const response = await fetch(request, { cache: 'no-store' });
         if (response.ok) await cache.put(request, response.clone());
         return response;
       } catch (_) {
@@ -46,7 +47,6 @@ self.addEventListener('fetch', event => {
       return response;
     })).catch(() => null);
 
-    // Extend the service-worker event while the cached asset is refreshed.
     event.waitUntil(refreshPromise.then(() => undefined));
     event.respondWith(cachedPromise.then(cached => cached || refreshPromise).then(response => response || Response.error()));
   }
