@@ -25,6 +25,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Human-like AI, AI-like Humans!?","description":"An exploratory study of how AI and human writing may influence one another, and what makes writing seem human.","url":"https://mysite-rho-azure.vercel.app/projects/human-like-ai-en.html","inLanguage":"en","author":{"@type":"Person","name":"Yuma Eto","url":"https://mysite-rho-azure.vercel.app/about.html"},"isPartOf":{"@type":"WebSite","name":"Yuma Eto | Portfolio","url":"https://mysite-rho-azure.vercel.app/"}}</script>
 <link rel="icon" href="../favicon.png" type="image/png">
 <link rel="stylesheet" href="../style.min.css">
+<script>try { localStorage.setItem('language', 'en'); } catch (_) {}</script>
 <script src="../script.js" defer></script>
 <style>
 .research-hero{padding:44px 0 58px;border-bottom:1px solid var(--line)}
@@ -239,11 +240,20 @@
 </main>
 <footer><div class="container footer-inner"><span>© 2026 Yuma Eto</span><span>CURIOSITY → KNOWLEDGE → CREATION</span></div></footer>
 <script>
+try { localStorage.setItem('language', 'en'); } catch (_) {}
 document.addEventListener('DOMContentLoaded', () => {
-  const labels = ['Home', 'About', 'Projects', 'Research', 'Learning', 'Journal', 'Yuma AI', 'Portfolio Search'];
-  document.querySelectorAll('#navLinks a').forEach((link, index) => { link.textContent = labels[index] || link.textContent; });
-  document.querySelector('[data-language-choice="ja"]')?.addEventListener('click', () => {
-    window.location.href = 'human-like-ai.html';
+  const pageLanguage = 'en';
+  const destination = language => language === 'en' ? 'human-like-ai-en.html' : 'human-like-ai.html';
+  document.querySelector('.language-switch')?.addEventListener('click', () => {
+    try { localStorage.setItem('language', pageLanguage === 'ja' ? 'en' : 'ja'); } catch (_) {}
+  });
+  document.querySelectorAll('[data-language-choice]').forEach(button => {
+    button.addEventListener('click', () => {
+      const selected = button.dataset.languageChoice;
+      if (selected === pageLanguage) return;
+      try { localStorage.setItem('language', selected); } catch (_) {}
+      window.location.href = destination(selected);
+    });
   });
 });
 </script>
