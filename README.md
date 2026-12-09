@@ -16,6 +16,7 @@
 | About | `/about.html` | プロフィール、関心分野、制作への姿勢 |
 | Projects | `/projects.html` | AI実験、Web制作、探究活動、SF世界観など |
 | Human-like AI Research | `/projects/human-like-ai.html` | AIと人間の文章表現を比較する探究活動 |
+| Human-like AI Research (English) | `/projects/human-like-ai-en.html` | 英語版の研究ページ |
 | Troubleshooting | `/projects/troubleshooting.html` | 故障診断と原因の切り分けに関する学習・探究 |
 | Research | `/research.html` | AIと人間の文章表現、AIと社会、国際情勢、数学・科学 |
 | Learning | `/learning.html` | 学習プロセスと学習テーマ |
@@ -72,6 +73,7 @@ mysite/
 ├── projects.html    # 制作・プロジェクト
 ├── projects/
 │   ├── human-like-ai.html     # 人間っぽいAI、AIっぽい人間！？
+│   ├── human-like-ai-en.html  # Human-like AI research (English)
 │   └── troubleshooting.html  # 故障診断と原因の切り分け
 ├── research.html    # 研究・関心
 ├── learning.html    # 学習
@@ -92,9 +94,19 @@ mysite/
 └── ogp.svg
 ```
 
+## CSS Minification
+
+`style.css` を編集用のソースとして管理し、公開前に `style.min.css` を生成してHTMLから読み込みます。`style.css` を変更した場合は、次のコマンドで minified file を更新してからコミットしてください（Node.js / npm が必要です）。
+
+```bash
+npx --yes clean-css-cli -o style.min.css style.css
+```
+
+生成後は `style.min.css` の差分を確認し、ソースの変更が反映されていることを確かめます。
+
 ## SEO
 
-各ページに固有のtitle、meta description、canonical URL、OGP、WebPage構造化データを設定。サイトマップにはホーム、5つの独立ページ、夢馬AIを登録しています。Google Search Consoleでサイト所有権を確認しています。
+各ページに固有のtitle、meta description、canonical URL、OGP、WebPage構造化データを設定。サイトマップにはホーム、各独立ページ、英語版研究ページ、プロジェクト詳細、夢馬AI、Portfolio Searchを登録しています。Google Search Consoleでサイト所有権を確認しています。
 
 ## Run Locally
 
