@@ -1,0 +1,17 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.join(__dirname,'..');
+const script=fs.readFileSync(path.join(root,'command-palette.js'),'utf8');
+const styles=fs.readFileSync(path.join(root,'command-palette.css'),'utf8');
+const searchEngine=fs.readFileSync(path.join(root,'portfolio-search.js'),'utf8');
+for(const token of ['commandPaletteInput','commandPaletteResults','data-filter','ArrowDown','ArrowUp',"event.key==='Enter'",'event.metaKey','event.ctrlKey'])assert.ok(script.includes(token),'Missing Command Palette behavior: '+token);
+for(const category of ['project','research','journal'])assert.ok(script.includes("'"+category+"'"),'Missing search category: '+category);
+assert.ok(script.includes('limit:20'),'Expanded results list is missing');
+assert.ok(script.includes('PortfolioSearch.search'),'Existing retrieval engine must be reused');
+assert.ok(!script.includes('portfolio-search.html'),'Command Palette must not link to retired page');
+assert.ok(styles.includes('width:min(860px,100%)'),'Expanded desktop layout is missing');
+assert.ok(searchEngine.includes('function search(data, query, options)'),'Shared search engine must remain');
+assert.ok(fs.existsSync(path.join(root,'portfolio-data.json')),'Portfolio search data must remain');
+console.log('Command Palette integration checks passed.');

@@ -22,19 +22,17 @@
 | Learning | `/learning.html` | 学習プロセスと学習テーマ |
 | Journal | `/journal.html` | 学びや制作を通じた気づき・考察 |
 | Yumeuma AI | `/yumeuma-ai.html` | Hugging Face Spaces上のAIデモ |
-| Portfolio Search | `/portfolio-search.html` | ポートフォリオ全体の日本語横断検索 |
 
 ## Features
 
 - About / Projects / Research / Learning / Journalを独立したHTMLページとして構成
 - ページごとのtitle、description、canonical、OGP、構造化データ
 - 共通ナビゲーション、テーマ・言語設定
-- Command Palette（⌘ / Ctrl + K）によるProjects・Research・Journalの横断検索とキーボード操作
-- Command Palette（⌘ / Ctrl + K）によるProjects・Research・Journalの横断検索とキーボード操作
+- Command Palette（⌘ / Ctrl + K）によるProjects・Research・Journalの横断検索、カテゴリ絞り込み、キーボード操作
 - ダーク／ライトテーマ、レスポンシブデザイン、アクセシビリティ対応
 - Service Workerによる静的アセットのキャッシュ
 
-## Portfolio Search — Data & Retrieval
+## Search Engine — Data & Retrieval
 
 - `portfolio-data.json` stores profile information, skills, projects, research topics, and journal notes as structured records.
 - Each record is a small, independently retrievable content unit with an ID, type, category, title, summary, content, tags, technologies, status, and source URL.
@@ -58,7 +56,7 @@ Run the Japanese retrieval relevance checks with Node.js:
 node tests/portfolio-search.test.js
 ```
 
-Portfolio Search is retrieval-only: it does not load an LLM, use WebGPU, run inference workers, generate AI answers, or send search queries and portfolio data to an external service.
+The Command Palette uses this retrieval-only engine. It does not load an LLM, use WebGPU, run inference workers, generate AI answers, or send search queries and portfolio data to an external service.
 
 ## Tech Stack
 
@@ -81,12 +79,9 @@ mysite/
 ├── learning.html    # 学習
 ├── journal.html     # ジャーナル
 ├── yumeuma-ai.html  # 夢馬AI
-├── portfolio-search.html       # ポートフォリオ検索
 ├── portfolio-search.js          # 日本語検索エンジン
-├── portfolio-search-page.js     # 検索UI制御
-├── command-palette.js            # 全ページ共通の高速検索UI
+├── command-palette.js            # 全ページ共通の統合検索UI
 ├── command-palette.css           # Command Palette専用スタイル
-├── portfolio-search.css         # 検索ページ専用スタイル
 ├── yumeuma-ai.css   # 夢馬AI専用スタイル
 ├── style.css        # 共通スタイル（編集用）
 ├── style.min.css    # 共通スタイル（本番用）
@@ -110,7 +105,7 @@ npx --yes clean-css-cli -o style.min.css style.css
 
 ## SEO
 
-各ページに固有のtitle、meta description、canonical URL、OGP、WebPage構造化データを設定。サイトマップにはホーム、各独立ページ、英語版研究ページ、プロジェクト詳細、夢馬AI、Portfolio Searchを登録しています。Google Search Consoleでサイト所有権を確認しています。
+各ページに固有のtitle、meta description、canonical URL、OGP、WebPage構造化データを設定。サイトマップにはホーム、各独立ページ、英語版研究ページ、プロジェクト詳細、夢馬AIを登録しています。旧Portfolio Search URLはトップページへ転送します。Google Search Consoleでサイト所有権を確認しています。
 
 ## Run Locally
 

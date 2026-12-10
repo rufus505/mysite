@@ -1,4 +1,4 @@
-name: Portfolio search tests
+name: Search and Command Palette tests
 
 on:
   pull_request:
@@ -6,10 +6,9 @@ on:
       - "portfolio-data.json"
       - "portfolio-search.js"
       - "tests/portfolio-search.test.js"
-      - "portfolio-search.html"
-      - "portfolio-search-page.js"
-      - "portfolio-search.css"
-      - "tests/portfolio-search-ui.test.js"
+      - "command-palette.js"
+      - "command-palette.css"
+      - "tests/command-palette.test.js"
       - "tests/global-nav.test.js"
       - "about.html"
       - "projects.html"
@@ -20,6 +19,7 @@ on:
       - "projects/troubleshooting.html"
       - "yumeuma-ai.html"
       - "script.js"
+      - "index.html"
       - ".github/workflows/portfolio-search-tests.yml"
   push:
     branches:
@@ -41,5 +41,5 @@ jobs:
       - name: Run Japanese retrieval relevance tests
         run: |
           node tests/portfolio-search.test.js
-          node tests/portfolio-search-ui.test.js
+          node tests/command-palette.test.js
           node tests/global-nav.test.js
