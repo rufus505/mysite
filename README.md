@@ -28,11 +28,25 @@
 - About / Projects / Research / Learning / Journalを独立したHTMLページとして構成
 - ページごとのtitle、description、canonical、OGP、構造化データ
 - 共通ナビゲーション、テーマ・言語設定
-- Command Palette（⌘ / Ctrl + K）によるProjects・Research・Journalの横断検索、カテゴリ絞り込み、キーボード操作
+- Command PaletteによるProjects・Research・Journalの横断検索
 - ダーク／ライトテーマ、レスポンシブデザイン、アクセシビリティ対応
 - Service Workerによる静的アセットのキャッシュ
 
+### Command Paletteの使い方
+
+Command Paletteは、サイト内のProjects・Research・Journalをまとめて検索するための共通インターフェースです。独立した検索ページではなく、各ページから呼び出して利用します。
+
+- **開く:** `⌘ K`（Mac）または `Ctrl K`（Windows / Linux）、もしくはサイト内の検索ボタン
+- **検索:** キーワードを入力すると、関連するコンテンツが一覧表示されます
+- **絞り込み:** All / Projects / Research / Journalから検索対象を切り替えられます
+- **移動:** ↑ / ↓キーで結果を選び、Enterキーでページを開きます
+- **閉じる:** Escapeキー
+
+検索結果は最大20件表示されます。旧 `/portfolio-search.html` へのアクセスはトップページへ転送されます。
+
 ## Search Engine — Data & Retrieval
+
+Command Paletteの検索処理は、構造化データとブラウザ上で動作する検索エンジンで構成されています。
 
 - `portfolio-data.json` stores profile information, skills, projects, research topics, and journal notes as structured records.
 - Each record is a small, independently retrievable content unit with an ID, type, category, title, summary, content, tags, technologies, status, and source URL.
@@ -79,9 +93,10 @@ mysite/
 ├── learning.html    # 学習
 ├── journal.html     # ジャーナル
 ├── yumeuma-ai.html  # 夢馬AI
-├── portfolio-search.js          # 日本語検索エンジン
-├── command-palette.js            # 全ページ共通の統合検索UI
-├── command-palette.css           # Command Palette専用スタイル
+├── portfolio-data.json         # 検索対象データ
+├── portfolio-search.js         # 日本語検索エンジン
+├── command-palette.js          # 全ページ共通の検索UI
+├── command-palette.css         # Command Palette専用スタイル
 ├── yumeuma-ai.css   # 夢馬AI専用スタイル
 ├── style.css        # 共通スタイル（編集用）
 ├── style.min.css    # 共通スタイル（本番用）
