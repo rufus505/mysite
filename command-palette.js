@@ -85,8 +85,9 @@
       list.replaceChildren(); activeIndex = -1;
       if (!query) { results = []; status.textContent = 'Projects・Research・Journalを横断検索'; return; }
       if (!window.PortfolioSearch || !window.commandPaletteData) { status.textContent = '検索データを読み込み中...'; return; }
-      results = window.PortfolioSearch.search(window.commandPaletteData, query, { limit: 12, threshold: 0.12 })
-        .filter(item => ['project', 'research', 'journal'].includes(item.type)).slice(0, 8);
+      results = ['project', 'research', 'journal'].flatMap(type =>
+        window.PortfolioSearch.search(window.commandPaletteData, query, { limit: 8, threshold: 0.12, type })
+      ).sort((a, b) => b.score - a.score || a.title.localeCompare(b.title, 'ja')).slice(0, 8);
       if (!results.length) { status.textContent = '一致するページが見つかりませんでした'; return; }
       status.textContent = results.length + ' 件のページが見つかりました';
       const fragment = document.createDocumentFragment();
@@ -130,6 +131,12 @@
       }
       if (dialog.hidden) return;
       if (event.key === 'Escape') { event.preventDefault(); close(); }
+      else if (event.key === 'Tab') {
+        const focusable = [...dialog.querySelectorAll('button, input, a[href]')].filter(element => !element.disabled);
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
       else if (event.key === 'ArrowDown') { event.preventDefault(); setActive(activeIndex + 1); }
       else if (event.key === 'ArrowUp') { event.preventDefault(); setActive(activeIndex < 0 ? results.length - 1 : activeIndex - 1); }
       else if (event.key === 'Enter') { event.preventDefault(); if (activeIndex >= 0) navigate(results[activeIndex]); }
