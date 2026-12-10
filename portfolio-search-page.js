@@ -147,7 +147,13 @@
     try {
       data = await window.PortfolioSearch.loadData('./portfolio-data.json');
       elements.count.textContent = data.records.length + ' RECORDS';
-      elements.status.textContent = data.records.length + ' 件の記録を検索できます。キーワードを入力してください。';
+      const initialQuery = new URLSearchParams(window.location.search).get('q') || '';
+      if (initialQuery) {
+        elements.input.value = initialQuery;
+        runSearch();
+      } else {
+        elements.status.textContent = data.records.length + ' 件の記録を検索できます。キーワードを入力してください。';
+      }
     } catch (error) {
       elements.count.textContent = 'ERROR';
       elements.status.textContent = '検索データを読み込めませんでした。ページを再読み込みしてください。';

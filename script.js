@@ -429,3 +429,17 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
       }
 });
+
+// Load the global Command Palette on every page, including nested project pages.
+(() => {
+  const sharedScript = document.currentScript;
+  if (!sharedScript) return;
+  const paletteScript = document.createElement('script');
+  paletteScript.src = new URL('command-palette.js', sharedScript.src).href;
+  paletteScript.defer = true;
+  document.head.append(paletteScript);
+  const paletteStyle = document.createElement('link');
+  paletteStyle.rel = 'stylesheet';
+  paletteStyle.href = new URL('command-palette.css', sharedScript.src).href;
+  document.head.append(paletteStyle);
+})();
