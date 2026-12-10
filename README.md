@@ -30,6 +30,7 @@
 - ページごとのtitle、description、canonical、OGP、構造化データ
 - 共通ナビゲーション、テーマ・言語設定
 - Command Palette（⌘ / Ctrl + K）によるProjects・Research・Journalの横断検索とキーボード操作
+- Command Palette（⌘ / Ctrl + K）によるProjects・Research・Journalの横断検索とキーボード操作
 - ダーク／ライトテーマ、レスポンシブデザイン、アクセシビリティ対応
 - Service Workerによる静的アセットのキャッシュ
 
@@ -83,6 +84,8 @@ mysite/
 ├── portfolio-search.html       # ポートフォリオ検索
 ├── portfolio-search.js          # 日本語検索エンジン
 ├── portfolio-search-page.js     # 検索UI制御
+├── command-palette.js            # 全ページ共通の高速検索UI
+├── command-palette.css           # Command Palette専用スタイル
 ├── portfolio-search.css         # 検索ページ専用スタイル
 ├── yumeuma-ai.css   # 夢馬AI専用スタイル
 ├── style.css        # 共通スタイル（編集用）
