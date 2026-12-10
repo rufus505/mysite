@@ -19,5 +19,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/portfolio-search.html",
+      "destination": "/",
+      "permanent": true
+    }
   ]
 }
