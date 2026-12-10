@@ -29,6 +29,7 @@
 - About / Projects / Research / Learning / Journalを独立したHTMLページとして構成
 - ページごとのtitle、description、canonical、OGP、構造化データ
 - 共通ナビゲーション、テーマ・言語設定
+- Command Palette（⌘ / Ctrl + K）によるProjects・Research・Journalの横断検索とキーボード操作
 - ダーク／ライトテーマ、レスポンシブデザイン、アクセシビリティ対応
 - Service Workerによる静的アセットのキャッシュ
 
