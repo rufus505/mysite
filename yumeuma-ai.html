@@ -22,6 +22,7 @@
   <link rel="icon" href="./favicon.png" type="image/png">
   <link rel="stylesheet" href="./style.min.css">
   <link rel="stylesheet" href="./yumeuma-ai.css">
+  <link rel="stylesheet" href="./yumeuma-ai-notice.css">
   <link rel="stylesheet" href="./command-palette.css">
   <script src="./command-palette.js" defer></script>
   <script>
@@ -250,6 +251,27 @@
       });
     })();
   </script>
+  <dialog class="zerogpu-notice" id="zeroGpuNotice" aria-labelledby="zeroGpuNoticeTitle" aria-describedby="zeroGpuNoticeDescription">
+    <div class="zerogpu-notice__topline">
+      <span class="zerogpu-notice__eyebrow" data-notice-i18n="eyebrow">INFORMATION / ZERO-GPU</span>
+      <button class="zerogpu-notice__close" id="zeroGpuNoticeClose" type="button" aria-label="閉じる">×</button>
+    </div>
+    <div class="zerogpu-notice__rule" aria-hidden="true"></div>
+    <p class="zerogpu-notice__kicker" data-notice-i18n="kicker">ABOUT HUGGING FACE</p>
+    <h2 id="zeroGpuNoticeTitle" data-notice-i18n="title">夢馬AIを、もっと自由に。</h2>
+    <p id="zeroGpuNoticeDescription" data-notice-i18n="body">夢馬AIでは、Hugging FaceのZeroGPUを利用しています。Hugging Faceにログインせずに利用する場合、GPUの利用時間には制限があります。</p>
+    <div class="zerogpu-notice__callout">
+      <span class="zerogpu-notice__callout-label" data-notice-i18n="freeAccount">無料アカウントのご案内</span>
+      <p data-notice-i18n="detail">Hugging Faceの無料アカウントを登録・ログインすると、利用可能時間が増える場合があります。利用可能時間はアカウントやサービス側の条件によって異なります。</p>
+      <a class="zerogpu-notice__register" id="zeroGpuRegister" href="https://huggingface.co/join" target="_blank" rel="noopener noreferrer">
+        <span data-notice-i18n="register">Hugging Faceに無料登録する</span><span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <button class="zerogpu-notice__continue" id="zeroGpuNoticeContinue" type="button" data-notice-i18n="continue">今は登録せずに利用する</button>
+    <p class="zerogpu-notice__footnote" data-notice-i18n="footnote">閉じると、このブラウザでは次回以降自動表示されません。</p>
+  </dialog>
+  <script src="./yumeuma-ai-notice.js" defer></script>
+
   <footer class="ai-footer">
     <div class="container ai-footer-inner">
       <span>© 2026 Yuma Eto</span>
