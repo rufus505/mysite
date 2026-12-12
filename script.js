@@ -443,3 +443,19 @@ document.addEventListener('DOMContentLoaded', () => {
   paletteStyle.href = new URL('command-palette.css', sharedScript.src).href;
   document.head.append(paletteStyle);
 })();
+
+
+// Load Reading Settings on Projects, Research, Journal, and project detail pages.
+(() => {
+  const sharedScript = document.currentScript;
+  const page = document.body?.dataset.page || '';
+  if (!sharedScript || !['projects', 'research', 'journal'].includes(page)) return;
+  const settingsScript = document.createElement('script');
+  settingsScript.src = new URL('reading-settings.js', sharedScript.src).href;
+  settingsScript.defer = true;
+  document.head.append(settingsScript);
+  const settingsStyle = document.createElement('link');
+  settingsStyle.rel = 'stylesheet';
+  settingsStyle.href = new URL('reading-settings.css', sharedScript.src).href;
+  document.head.append(settingsStyle);
+})();
