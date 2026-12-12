@@ -13,11 +13,8 @@
   root.setAttribute('aria-valuemin', '0');
   root.setAttribute('aria-valuemax', '100');
   root.setAttribute('aria-valuenow', '0');
-  root.innerHTML = '<span class="reading-progress__fill"></span><span class="reading-progress__sr" aria-live="polite"></span>';
+  root.innerHTML = '<span class="reading-progress__fill"></span>';
   document.body.append(root);
-
-  const fill = root.querySelector('.reading-progress__fill');
-  const live = root.querySelector('.reading-progress__sr');
   let highestProgress = 0;
   let framePending = false;
 
@@ -43,7 +40,6 @@
     root.classList.toggle('is-complete', progress >= 100);
     const language = document.documentElement.lang === 'en' ? 'en' : 'ja';
     root.setAttribute('aria-label', language === 'en' ? 'Reading progress' : '読書の進捗');
-    live.textContent = language === 'en' ? progress + '% read' : '読書の進捗 ' + progress + '%';
   }
 
   function scheduleUpdate() {
