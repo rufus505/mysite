@@ -445,17 +445,28 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 
 
-// Load Reading Settings on Projects, Research, Journal, and project detail pages.
+// Load Reading Experience features on Projects, Research, Journal, and project detail pages.
 (() => {
   const sharedScript = document.currentScript;
   const page = document.body?.dataset.page || '';
   if (!sharedScript || !['projects', 'research', 'journal'].includes(page)) return;
-  const settingsScript = document.createElement('script');
-  settingsScript.src = new URL('reading-settings.js', sharedScript.src).href;
-  settingsScript.defer = true;
-  document.head.append(settingsScript);
-  const settingsStyle = document.createElement('link');
-  settingsStyle.rel = 'stylesheet';
-  settingsStyle.href = new URL('reading-settings.css', sharedScript.src).href;
-  document.head.append(settingsStyle);
+
+  [
+    { file: 'reading-settings.js', type: 'script' },
+    { file: 'reading-progress.js', type: 'script' },
+    { file: 'reading-settings.css', type: 'style' },
+    { file: 'reading-progress.css', type: 'style' }
+  ].forEach(asset => {
+    if (asset.type === 'script') {
+      const element = document.createElement('script');
+      element.src = new URL(asset.file, sharedScript.src).href;
+      element.defer = true;
+      document.head.append(element);
+    } else {
+      const element = document.createElement('link');
+      element.rel = 'stylesheet';
+      element.href = new URL(asset.file, sharedScript.src).href;
+      document.head.append(element);
+    }
+  });
 })();
