@@ -15,6 +15,8 @@
 | Home | `/` | ポートフォリオの概要と各ページへの案内 |
 | About | `/about.html` | プロフィール、関心分野、制作への姿勢 |
 | Projects | `/projects.html` | AI実験、Web制作、探究活動など |
+| Personal Website | `/projects/personal-website.html` | ポートフォリオの開発環境、使用ツール、開発ワークフロー |
+| Personal Website (English) | `/projects/personal-website-en.html` | Personal Website詳細ページの英語版 |
 | Human-like AI Research | `/projects/human-like-ai.html` | AIと人間の文章表現を比較する探究活動 |
 | Human-like AI Research (English) | `/projects/human-like-ai-en.html` | 上記研究ページの英語版 |
 | Troubleshooting | `/projects/troubleshooting.html` | 故障診断と原因の切り分けに関する学習・探究 |
@@ -29,6 +31,8 @@
 ### Site experience
 - About / Projects / Research / Learning / Journalを独立したページとして構成
 - 共通ナビゲーション、ライト／ダークのSite Theme、日本語／英語の表示切り替え
+- Settingsで選択した言語をLocalStorageに保存し、対応する日本語版・英語版ページへ移動
+- 対応する詳細ページを開いたときも、保存済みの言語設定に合わせて表示
 - レスポンシブデザインとキーボード操作・アクセシビリティへの配慮
 - Service Workerによる静的アセットのキャッシュと、オフライン時のHTMLフォールバック
 
@@ -100,14 +104,39 @@ node tests/portfolio-search.test.js
 
 Command Paletteは検索専用エンジンを使用します。LLMの読み込み、WebGPUによる推論、生成AIへの検索クエリ送信は行いません。検索データと検索処理はブラウザ内で利用されます。
 
-## Tech Stack
+## Tech Stack & Tools
 
+### Core technologies
 - **Frontend:** HTML5 / CSS3 / Vanilla JavaScript
+- **Data:** JSON
 - **Search:** JavaScriptによるクライアントサイド検索
-- **AI Demo:** Hugging Face Spaces
 - **Hosting:** Vercel
 - **Source Control:** GitHub
-- **Feedback:** Formspree
+
+### Development tools and workflow
+- **ChatGPT:** 機能の企画、要件整理、コード生成・修正、不具合調査、ドキュメント作成など、開発工程全体の支援
+- **GitHub:** ソースコード管理、ブランチ運用、Pull Requestによる変更確認・統合
+- **Vercel:** Webサイトのホスティング、本番・Previewデプロイ
+- **Firecrawl:** ChatGPTと連携したWebページの取得・調査
+- **OpenSEO:** ChatGPTと連携したキーワード・検索表示などのSEO分析
+- **GitHub Actions:** 内部リンクチェックなどの自動化
+
+### External services and AI integration
+- **Formspree:** フィードバックフォームの受付
+- **Hugging Face Spaces:** 夢馬AIの実行・公開環境
+- **Gradio:** 夢馬AIのチャットインターフェース
+- **Qwen3-4B-Instruct-2507:** 夢馬AIで使用している言語モデル
+- **Google Search Console:** サイト所有権の確認、サイトマップ送信、検索インデックス状況の確認
+- **Google Fonts:** Webフォント
+
+### Development workflow
+
+1. **Planning:** ChatGPTを活用して目的、要件、画面構成、実装方針を整理
+2. **Implementation:** HTML・CSS・JavaScriptでページや機能を実装
+3. **Version control:** GitHubで変更を管理し、Pull Requestで差分を確認
+4. **Preview:** Vercel Previewで変更内容を確認
+5. **Deployment:** mainブランチへの統合後、Vercelで本番環境へデプロイ
+6. **Maintenance:** 動作確認、SEO改善、機能追加を継続
 
 ビルドツールやフロントエンドフレームワークを使用しない静的サイトです。
 
@@ -119,6 +148,8 @@ mysite/
 ├── about.html
 ├── projects.html
 ├── projects/
+│   ├── personal-website.html
+│   ├── personal-website-en.html
 │   ├── human-like-ai.html
 │   ├── human-like-ai-en.html
 │   └── troubleshooting.html
@@ -150,7 +181,7 @@ mysite/
 
 ## CSS Minification
 
-`style.css` を編集用のソースとして管理し、公開用には `style.min.css` を読み込みます。`style.css` を変更した場合は、Node.js / npmを利用して次のコマンドで圧縮ファイルを更新してください。
+`style.css` を編集用のソースとして管理し、公開用には `style.min.css` を読み込みます。 `style.css` を変更した場合は、Node.js / npmを利用して次のコマンドで圧縮ファイルを更新してください。
 
 ```bash
 npx --yes clean-css-cli -o style.min.css style.css
@@ -160,7 +191,7 @@ npx --yes clean-css-cli -o style.min.css style.css
 
 ## SEO
 
-各ページに固有のtitle、meta description、canonical URL、OGPなどを設定しています。サイトマップにはホーム、独立ページ、英語版研究ページ、プロジェクト詳細、夢馬AIなどを登録しています。Google Search Consoleでサイト所有権を確認し、サイトマップを送信しています。
+各ページに固有のtitle、meta description、canonical URL、OGPなどを設定しています。日本語版・英語版の対応ページにはhreflangを設定しています。サイトマップにはホーム、独立ページ、言語別の詳細ページ、夢馬AIなどを登録しています。Google Search Consoleでサイト所有権を確認し、サイトマップを送信しています。
 
 ## Run Locally
 
