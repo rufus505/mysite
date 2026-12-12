@@ -264,6 +264,12 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       function setLanguage(language) {
         const english = language === 'en';
+        const targetPage = document.body.dataset[english ? 'languageEnPage' : 'languageJaPage'];
+        if (targetPage && location.pathname !== new URL(targetPage, location.href).pathname) {
+          try { localStorage.setItem('language', language); } catch (_) {}
+          location.replace(targetPage);
+          return;
+        }
         root.lang = english ? 'en' : 'ja';
         root.dataset.language = language;
         try { localStorage.setItem('language', language); } catch (_) {}
