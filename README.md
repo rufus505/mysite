@@ -23,6 +23,7 @@
 | Journal | `/journal.html` | 学びや制作を通じた気づき・考察 |
 | Yumeuma AI | `/yumeuma-ai.html` | Hugging Face Spaces上のAIデモ |
 | Feedback | `/feedback.html` | Formspreeを利用したご意見・不具合報告フォーム |
+| Feedback | `/feedback.html` | Formspreeを利用したご意見・不具合報告フォーム |
 
 ## Features
 
@@ -32,6 +33,7 @@
 - Command PaletteによるProjects・Research・Journalの横断検索
 - ダーク／ライトテーマ、レスポンシブデザイン、アクセシビリティ対応
 - Service Workerによる静的アセットのキャッシュ
+- Formspreeによるフィードバック受付（ブラウザ・OS・参照元ページURL・送信日時を自動付加）
 - Formspreeによるフィードバック受付（ブラウザ・OS・参照元ページURL・送信日時を自動付加）
 
 ### Command Paletteの使い方
@@ -80,6 +82,12 @@ The Command Palette uses this retrieval-only engine. It does not load an LLM, us
 
 送信時には、報告カテゴリー・タイトル・本文・任意の返信用メールアドレスに加え、ブラウザ名、OS名、参照元ページURL、送信日時を付加します。氏名や正確な位置情報は取得しません。ブラウザ・OSの判定はUser-Agent情報に基づく概略です。
 
+## Feedback Form Setup
+
+`feedback.html` はFormspreeを利用します。公開前に [Formspree](https://formspree.io/) でフォームを作成し、発行されたエンドポイントを `feedback.js` の `FORMSPREE_ENDPOINT` に設定してください。初期状態の `YOUR_FORM_ID` のままでは送信できません。Formspree側で通知先や迷惑送信対策も設定してください。
+
+送信時には報告カテゴリー・タイトル・本文・任意の返信用メールアドレスに加え、ブラウザ名、OS名、参照元ページURL、送信日時を付加します。氏名や正確な位置情報は取得しません。ブラウザ・OSの判定はUser-Agent情報に基づく概略です。
+
 ## Tech Stack
 
 HTML5 / CSS3 / JavaScript / Vercel / GitHub / Hugging Face Spaces
@@ -101,6 +109,9 @@ mysite/
 ├── learning.html    # 学習
 ├── journal.html     # ジャーナル
 ├── yumeuma-ai.html  # 夢馬AI
+├── feedback.html    # フィードバック受付
+├── feedback.css     # フィードバックページ専用スタイル
+├── feedback.js      # Formspree送信・環境情報取得
 ├── feedback.html    # フィードバック受付
 ├── feedback.css     # フィードバックページ専用スタイル
 ├── feedback.js      # Formspree送信・環境情報取得
