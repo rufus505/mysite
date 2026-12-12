@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080e1b">
+<meta name="author" content="Yuma Eto">
+<meta name="description" content="個人ポートフォリオの設計・開発・公開に使用しているツール、技術、開発ワークフローを紹介します。">
+<link rel="canonical" href="https://mysite-rho-azure.vercel.app/projects/personal-website.html">
+<title>Personal Website | Yuma Eto</title>
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Yuma Eto | Portfolio">
+<meta property="og:title" content="Personal Website | Yuma Eto">
+<meta property="og:description" content="個人ポートフォリオの設計・開発・公開に使用しているツール、技術、開発ワークフローを紹介します。">
+<meta property="og:url" content="https://mysite-rho-azure.vercel.app/projects/personal-website.html">
+<meta property="og:image" content="https://mysite-rho-azure.vercel.app/ogp.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Personal Website | Yuma Eto">
+<meta name="twitter:description" content="個人ポートフォリオの設計・開発・公開に使用しているツール、技術、開発ワークフローを紹介します。">
+<meta name="twitter:image" content="https://mysite-rho-azure.vercel.app/ogp.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Personal Website","description":"HTML、CSS、JavaScriptを用いて制作・運用している個人ポートフォリオ。","url":"https://mysite-rho-azure.vercel.app/projects/personal-website.html","programmingLanguage":["HTML","CSS","JavaScript"],"author":{"@type":"Person","name":"Yuma Eto","url":"https://mysite-rho-azure.vercel.app/about.html"}}</script>
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="stylesheet" href="../style.min.css">
+<script src="../script.js" defer></script>
+</head>
+<body data-page="projects" data-title-ja="Personal Website | Yuma Eto" data-title-en="Personal Website | Yuma Eto">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="topbar" id="topbar">
+<nav class="container nav-wrap" aria-label="メインナビゲーション">
+<a class="brand" href="../" aria-label="ホーム">YE<span>.</span></a>
+<ul class="nav-links" id="navLinks">
+<li><a href="../" data-nav="home">ホーム</a></li><li><a href="../about.html" data-nav="about">About</a></li><li><a href="../projects.html" data-nav="projects">Projects</a></li><li><a href="../research.html" data-nav="research">Research</a></li><li><a href="../learning.html" data-nav="learning">Learning</a></li><li><a href="../journal.html" data-nav="journal">Journal</a></li><li><a href="../yumeuma-ai.html" data-nav="ai">夢馬AI</a></li><li><a href="../feedback.html" data-nav="feedback">Feedback</a></li></ul>
+<div class="nav-actions">
+<button class="settings-toggle" id="settingsToggle" type="button" aria-label="設定を開く" aria-expanded="false" aria-controls="settingsPanel"><img src="../settings-icon.png" width="24" height="24" alt="" aria-hidden="true"></button>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="navLinks">☰</button>
+</div>
+</nav>
+</header>
+<div class="settings-backdrop" id="settingsBackdrop" hidden></div>
+<aside class="settings-panel" id="settingsPanel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="settingsTitle" tabindex="-1">
+<div class="settings-header"><div><span class="settings-kicker mono">PREFERENCES</span><h2 id="settingsTitle">Settings</h2></div><button class="settings-close" id="settingsClose" type="button" aria-label="設定を閉じる">×</button></div>
+<div class="settings-content">
+<section class="setting-group" aria-labelledby="themeLabel"><h3 id="themeLabel">Theme</h3><div class="setting-options" role="group" aria-label="Theme">
+<button class="setting-option" type="button" data-theme-choice="light"><span class="option-icon">☼</span>Light<span class="option-check">✓</span></button>
+<button class="setting-option" type="button" data-theme-choice="dark"><span class="option-icon">☾</span>Dark<span class="option-check">✓</span></button>
+</div></section>
+<section class="setting-group" aria-labelledby="languageLabel"><h3 id="languageLabel">Language</h3><div class="setting-options" role="group" aria-label="Language">
+<button class="setting-option" type="button" data-language-choice="ja"><span class="option-icon language-icon">あ</span>日本語<span class="option-check">✓</span></button>
+<button class="setting-option" type="button" data-language-choice="en"><span class="option-icon language-icon">A</span>English<span class="option-check">✓</span></button>
+</div></section>
+</div><div class="settings-footer mono">YUMA ETO <span>·</span> SETTINGS</div>
+</aside>
+<main id="main" data-no-translate>
+<div class="page-intro container"><div class="eyebrow">WEB DEVELOPMENT / PERSONAL PROJECT</div><h1>Personal Website<span>.</span></h1><p>企画・設計から実装、公開、継続的な改善まで。</p></div>
+<section><div class="container">
+<div class="section-heading reveal"><span class="section-index">01</span><h2>Overview</h2><div class="heading-line"></div></div>
+<p class="section-intro reveal">Vercelで公開している個人ポートフォリオです。HTML・CSS・JavaScriptを用いて、情報設計、デザイン、実装、公開後の改善まで一貫して取り組んでいます。制作物や研究、学習の記録を整理し、継続的に更新しています。</p>
+<div class="research-grid">
+<article class="research-main reveal"><span class="tag">PROJECT GOAL</span><h3>学び、制作し、改善していく過程を記録する。</h3><p>完成した成果だけでなく、試行錯誤や更新の過程も含めて公開することを目指しています。</p></article>
+<div class="research-side">
+<article class="reveal"><h3>Frontend</h3><p>HTML、CSS、Vanilla JavaScriptを中心に構築。</p></article>
+<article class="reveal"><h3>Hosting</h3><p>GitHubでソースコードを管理し、Vercelで公開。</p></article>
+<article class="reveal"><h3>AI-assisted workflow</h3><p>ChatGPTを設計・実装・調査・改善の支援に活用。</p></article>
+</div></div>
+</div></section>
+<section><div class="container">
+<div class="section-heading reveal"><span class="section-index">02</span><h2>Tools & Technologies</h2><div class="heading-line"></div></div>
+<p class="section-intro reveal">制作・運用で使用している主なツールとサービスです。用途に応じて複数のサービスを組み合わせています。</p>
+<div class="cards">
+<article class="card reveal"><div class="card-top"><span class="tag">AI ASSISTANCE</span></div><h3>ChatGPT</h3><p>機能の企画、仕様の整理、コードの生成・修正、不具合調査、ドキュメント作成など、開発工程全体を支援。</p></article>
+<article class="card reveal"><div class="card-top"><span class="tag">VERSION CONTROL</span></div><h3>GitHub</h3><p>ソースコードの管理、ブランチ運用、Pull Requestによる変更確認、GitHub Actionsによるチェック。</p></article>
+<article class="card reveal"><div class="card-top"><span class="tag">DEPLOYMENT</span></div><h3>Vercel</h3><p>Webサイトのホスティング、本番・Previewデプロイ、ビルド状況の確認。</p></article>
+<article class="card reveal"><div class="card-top"><span class="tag">WEB RESEARCH & SEO</span></div><h3>Firecrawl / OpenSEO</h3><p>ChatGPTと連携したWeb情報の取得・調査や、キーワード・検索表示などのSEO分析に活用。</p></article>
+<article class="card reveal"><div class="card-top"><span class="tag">AI INTEGRATION</span></div><h3>Hugging Face / Gradio</h3><p>夢馬AIのモデル実行環境とチャットインターフェースの公開に使用。</p></article>
+<article class="card reveal"><div class="card-top"><span class="tag">EXTERNAL SERVICES</span></div><h3>Formspree / Google Search Console</h3><p>フィードバックフォームの受付と、検索エンジンへの登録・インデックス状況の確認。</p></article>
+</div>
+</div></section>
+<section><div class="container">
+<div class="section-heading reveal"><span class="section-index">03</span><h2>Development Workflow</h2><div class="heading-line"></div></div>
+<div class="cards">
+<article class="card reveal"><div class="card-top"><span class="tag">01 / PLAN</span></div><h3>Planning & Design</h3><p>ChatGPTを活用し、目的・要件・画面構成・実装方針を整理します。</p></article>
+<article class="card reveal"><div class="card-top"><span class="tag">02 / BUILD</span></div><h3>Implementation</h3><p>HTML・CSS・JavaScriptで機能やページを実装し、ブラウザで確認します。</p></article>
+<article class="card reveal"><div class="card-top"><span class="tag">03 / REVIEW</span></div><h3>Version Control</h3><p>GitHubで変更を管理し、Pull Requestで差分を確認してから取り込みます。</p></article>
+<article class="card reveal"><div class="card-top"><span class="tag">04 / DEPLOY</span></div><h3>Deployment & Improvement</h3><p>VercelのPreviewで確認した後に公開し、利用状況や問題に応じて改善を続けます。</p></article>
+</div>
+</div></section>
+<section><div class="container">
+<div class="section-heading reveal"><span class="section-index">04</span><h2>Core Technologies</h2><div class="heading-line"></div></div>
+<div class="research-grid">
+<article class="research-main reveal"><span class="tag">FRONTEND</span><h3>HTML / CSS / JavaScript</h3><p>ページの構造、視覚的なデザイン、ユーザー操作や動的な機能を実装するために使用しています。</p></article>
+<div class="research-side">
+<article class="reveal"><h3>Data</h3><p>JSONを用いたデータの整理・管理。</p></article>
+<article class="reveal"><h3>Web standards</h3><p>SVG、Fetch API、構造化データ、XML Sitemapなど。</p></article>
+</div></div>
+</div></section>
+<div class="container" style="padding:24px 0 64px"><a class="button secondary" href="../projects.html">← Projects一覧へ戻る</a></div>
+</main>
+<footer><div class="container footer-inner"><span>© 2026 Yuma Eto</span><span>CURIOSITY → KNOWLEDGE → CREATION</span></div></footer>
+</body>
+</html>
