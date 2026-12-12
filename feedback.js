@@ -47,6 +47,9 @@
   document.getElementById('feedbackSubmittedAt').value=new Date().toISOString();
  };
  fillMetadata();
+ // Pre-fill the issue URL with the page currently being viewed; visitors can edit it.
+ const issueURLField=document.getElementById('feedbackIssueURL');
+ if(issueURLField)issueURLField.value=location.href;
 
  form.addEventListener('submit',async event=>{
   event.preventDefault();
@@ -76,6 +79,7 @@
    }
 
    form.reset();
+   if(issueURLField)issueURLField.value=location.href;
    status.classList.add('is-success');
    status.textContent='送信ありがとうございました。フィードバックを受け付けました。';
   }catch(error){
