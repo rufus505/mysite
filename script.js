@@ -239,6 +239,47 @@ document.addEventListener('DOMContentLoaded', () => {
             }
           });
         });
+        // The home Explore section is intentionally excluded from the generic translation
+        // pass because its cards share selectors with project cards. Translate it explicitly.
+        const exploreSection = document.querySelector('#explore');
+        if (exploreSection) {
+          const exploreCopy = language === 'en'
+            ? {
+                intro: 'Explore areas of interest and activities in more detail on their dedicated pages.',
+                descriptions: [
+                  'An overview of my interests and approach to learning and creating.',
+                  'A record of projects involving AI experiments, web development, and independent research.',
+                  'Questions about AI and society, world affairs, mathematics, and science.',
+                  'Learning topics and the process of turning questions into understanding.',
+                  'Insights and reflections from projects and learning.'
+                ],
+                buttons: ['View profile ↗', 'View projects ↗', 'Explore research ↗', 'View learning notes ↗', 'Read journal ↗']
+              }
+            : {
+                intro: '関心のある分野や活動を、それぞれのページで詳しく紹介しています。',
+                descriptions: [
+                  '関心分野や、学び・制作に向き合う姿勢。',
+                  'AI実験、Web制作、探究活動などの制作記録。',
+                  'AIと社会、国際情勢、数学・科学などの問い。',
+                  '学習テーマと、問いから理解へ進むプロセス。',
+                  '制作や学習の中で生まれた気づきと考察。'
+                ],
+                buttons: ['プロフィールを見る ↗', '制作を見る ↗', '研究テーマを見る ↗', '学習記録を見る ↗', 'ジャーナルを読む ↗']
+              };
+          const intro = exploreSection.querySelector('.section-intro');
+          if (intro) intro.textContent = exploreCopy.intro;
+          exploreSection.querySelectorAll('.card').forEach((card, index) => {
+            const description = card.querySelector('p');
+            const button = card.querySelector('.button');
+            if (description && exploreCopy.descriptions[index]) {
+              description.textContent = exploreCopy.descriptions[index];
+            }
+            if (button && exploreCopy.buttons[index]) {
+              button.textContent = exploreCopy.buttons[index];
+            }
+          });
+        }
+
         // Content that is intentionally identical in both languages remains unchanged.
         document.querySelectorAll('.fact span').forEach((node, index) => {
           node.textContent = ['TECHNOLOGY', 'LOGIC & PROOFS', 'PAST & SOCIETY', 'IMAGINATION'][index];
