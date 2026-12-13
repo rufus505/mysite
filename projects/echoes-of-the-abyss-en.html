@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080e1b">
+<meta name="author" content="Yuma Eto">
+<meta name="description" content="ECHOES OF THE ABYSS is an in-development 2D pixel-art exploration RPG blending dark fantasy, ancient civilizations, and science-fiction.">
+<link rel="canonical" href="https://mysite-rho-azure.vercel.app/projects/echoes-of-the-abyss-en.html">
+<link rel="alternate" hreflang="ja" href="https://mysite-rho-azure.vercel.app/projects/echoes-of-the-abyss.html"><link rel="alternate" hreflang="en" href="https://mysite-rho-azure.vercel.app/projects/echoes-of-the-abyss-en.html"><link rel="alternate" hreflang="x-default" href="https://mysite-rho-azure.vercel.app/projects/echoes-of-the-abyss.html">
+<title>ECHOES OF THE ABYSS | Yuma Eto</title>
+<meta property="og:type" content="article"><meta property="og:site_name" content="Yuma Eto | Portfolio"><meta property="og:title" content="ECHOES OF THE ABYSS | Yuma Eto"><meta property="og:description" content="An endless adventure in search of memories sleeping in the abyss. An exploration RPG in development."><meta property="og:url" content="https://mysite-rho-azure.vercel.app/projects/echoes-of-the-abyss-en.html"><meta property="og:image" content="https://mysite-rho-azure.vercel.app/ogp.svg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"ECHOES OF THE ABYSS","description":"A 2D pixel-art exploration RPG about uncovering memories hidden in the abyss.","genre":["Role-playing game","Adventure","Dark fantasy"],"gamePlatform":"Web browser","playMode":"SinglePlayer","author":{"@type":"Person","name":"Yuma Eto"},"url":"https://mysite-rho-azure.vercel.app/projects/echoes-of-the-abyss-en.html"}</script>
+<link rel="icon" href="../favicon.png" type="image/png"><link rel="stylesheet" href="../style.min.css">
+<script src="../script.js" defer></script>
+<style>
+.game-hero{position:relative;isolation:isolate;overflow:hidden;padding:76px 0 68px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 76% 40%,rgba(36,92,148,.28),transparent 42%),linear-gradient(135deg,var(--bg),var(--surface) 72%)}
+.game-hero:before,.game-hero:after{content:"";position:absolute;z-index:-1;pointer-events:none;opacity:.18}
+.game-hero:before{inset:0;background-image:linear-gradient(rgba(125,177,230,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(125,177,230,.12) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(90deg,transparent,#000)}
+.game-hero:after{width:280px;height:280px;right:9%;top:8%;border:1px solid var(--accent);box-shadow:0 0 0 18px rgba(104,170,255,.05),0 0 0 42px rgba(104,170,255,.035);transform:rotate(45deg)}
+.game-kicker{font:10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2em;color:var(--accent)}
+.game-title{font-size:clamp(42px,8vw,88px);line-height:1.02;letter-spacing:-.07em;max-width:900px;margin:25px 0 20px;overflow-wrap:anywhere}
+.game-title span{color:var(--accent)}
+.game-tagline{font-size:clamp(16px,2.2vw,22px);color:var(--muted);line-height:1.9;max-width:700px}
+.game-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.game-meta span,.genre-list span{padding:7px 11px;border:1px solid var(--line);border-radius:3px;color:var(--muted);font:10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em}
+.game-status{display:inline-flex;align-items:center;gap:9px;margin-top:28px;color:var(--accent-2);font:10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em}
+.game-status:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.game-content{padding:56px 0 24px}
+.game-section{padding:0 0 48px;margin-bottom:45px;border-bottom:1px solid var(--line);scroll-margin-top:110px}
+.game-section h2{font-size:clamp(24px,3vw,34px);margin:9px 0 18px;letter-spacing:-.035em}
+.game-section p{max-width:780px;color:var(--muted);font-size:14px;line-height:2.05}
+.game-section .lead{font-size:16px;color:var(--text)}
+.game-index{font:10px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);letter-spacing:.16em}
+.genre-list{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0}
+.game-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.game-feature{padding:22px;border:1px solid var(--line);background:var(--surface);border-radius:8px}
+.game-feature h3{font-size:15px;margin:0 0 8px}.game-feature p{font-size:12px;margin:0;line-height:1.9}
+.game-note{padding:22px;border-left:2px solid var(--accent);background:var(--accent-soft);color:var(--muted);font-size:13px;line-height:1.9;margin-top:24px}
+.game-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+@media(max-width:620px){.game-hero{padding:52px 0}.game-feature-grid{grid-template-columns:1fr}.game-hero:after{right:-110px;top:25%}}
+</style>
+</head>
+<body data-page="projects" data-language-ja-page="./echoes-of-the-abyss.html" data-language-en-page="./echoes-of-the-abyss-en.html" data-title-ja="ECHOES OF THE ABYSS | Yuma Eto" data-title-en="ECHOES OF THE ABYSS | Yuma Eto">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar" id="topbar"><nav class="container nav-wrap" aria-label="Main navigation">
+<a class="brand" href="../" aria-label="Home">YE<span>.</span></a>
+<ul class="nav-links" id="navLinks">
+<li><a href="../" data-nav="home">Home</a></li><li><a href="../about.html" data-nav="about">About</a></li><li><a href="../projects.html" data-nav="projects">Projects</a></li><li><a href="../research.html" data-nav="research">Research</a></li><li><a href="../learning.html" data-nav="learning">Learning</a></li><li><a href="../journal.html" data-nav="journal">Journal</a></li><li><a href="../yumeuma-ai.html" data-nav="ai">夢馬AI</a></li><li><a href="../feedback.html" data-nav="feedback">Feedback</a></li></ul>
+<div class="nav-actions"><button class="settings-toggle" id="settingsToggle" type="button" aria-label="Settings" aria-expanded="false" aria-controls="settingsPanel"><img src="../settings-icon.png" width="24" height="24" alt=""></button><button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button></div>
+</nav></header>
+<div class="settings-backdrop" id="settingsBackdrop" hidden></div>
+<aside class="settings-panel" id="settingsPanel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="settingsTitle" tabindex="-1">
+<div class="settings-header"><div><span class="settings-kicker mono">PREFERENCES</span><h2 id="settingsTitle">Settings</h2></div><button class="settings-close" id="settingsClose" type="button" aria-label="Close settings">×</button></div>
+<div class="settings-content">
+<section class="setting-group" aria-labelledby="themeLabel"><h3 id="themeLabel">Theme</h3><div class="setting-options" role="group" aria-label="Theme"><button class="setting-option" type="button" data-theme-choice="light"><span class="option-icon">☼</span>Light<span class="option-check">✓</span></button><button class="setting-option" type="button" data-theme-choice="dark"><span class="option-icon">☾</span>Dark<span class="option-check">✓</span></button></div></section>
+<section class="setting-group" aria-labelledby="languageLabel"><h3 id="languageLabel">Language</h3><div class="setting-options" role="group" aria-label="Language"><button class="setting-option" type="button" data-language-choice="ja"><span class="option-icon language-icon">あ</span>日本語<span class="option-check">✓</span></button><button class="setting-option" type="button" data-language-choice="en"><span class="option-icon language-icon">A</span>English<span class="option-check">✓</span></button></div></section>
+</div><div class="settings-footer mono">YUMA ETO <span>·</span> SETTINGS</div></aside>
+<main id="main">
+<section class="game-hero"><div class="container">
+<div class="game-kicker">INDEPENDENT GAME PROJECT / 001</div>
+<h1 class="game-title">ECHOES OF<br><span>THE ABYSS</span></h1>
+<p class="game-tagline">“An endless adventure in search of memories sleeping in the abyss.”</p>
+<div class="game-status">DEVELOPMENT IN PROGRESS</div>
+<div class="game-meta"><span>2D PIXEL ART</span><span>EXPLORATION RPG</span><span>DARK FANTASY</span><span>ANCIENT CIVILIZATION × SF</span></div>
+</div></section>
+<div class="container game-content">
+<section class="game-section"><div class="game-index">01 / OVERVIEW</div><h2>About the Game</h2>
+<p class="lead">ECHOES OF THE ABYSS is a 2D pixel-art exploration RPG. Explore a mysterious world, encounter its inhabitants, and uncover the memories and secrets left behind.</p>
+<p>Through conversations with NPCs and investigations of ancient ruins, players gradually approach the hidden past of the world. The project combines dark fantasy with elements of ancient civilizations and science fiction.</p></section>
+<section class="game-section"><div class="game-index">02 / GENRE</div><h2>Genres</h2><div class="genre-list"><span>2D PIXEL ART</span><span>EXPLORATION RPG</span><span>DARK FANTASY</span><span>ANCIENT CIVILIZATION</span><span>SCIENCE FICTION</span></div></section>
+<section class="game-section"><div class="game-index">03 / DIRECTION</div><h2>Creative Direction</h2>
+<p class="lead">A game where exploration itself becomes a way to piece together the story.</p>
+<div class="game-feature-grid">
+<article class="game-feature"><h3>Explore the World</h3><p>Travel through the world and discover distinct places, details, and clues.</p></article>
+<article class="game-feature"><h3>Talk to NPCs</h3><p>Gather information about the world's history and events through conversations with its inhabitants.</p></article>
+<article class="game-feature"><h3>Investigate Ruins</h3><p>Investigate the ruins of an ancient civilization and follow traces of lost technology and memories.</p></article>
+<article class="game-feature"><h3>Uncover the Past</h3><p>Connect the clues you find and gradually reveal the mysteries hidden in the world.</p></article>
+</div></section>
+<section class="game-section"><div class="game-index">04 / DEVELOPMENT</div><h2>Development</h2>
+<p>The game is currently in early development. Core exploration features, including player movement and NPC conversations, are being implemented step by step. This page will be updated as development progresses.</p>
+<div class="game-meta"><span>PHASER 3</span><span>TYPESCRIPT</span><span>VITE</span></div>
+<div class="game-note">Release goal: a free-to-play browser game. The project is still in development, so a public playable build is not available yet.</div>
+<div class="game-links"><a class="button secondary" href="https://github.com/rufus505/echoes-of-the-abyss" target="_blank" rel="noopener noreferrer">View Development Repository <span aria-hidden="true">↗</span></a></div>
+</section>
+<div style="padding:8px 0 42px"><a class="button secondary" href="../projects.html">← Back to Projects</a></div>
+</div></main>
+<footer><div class="container footer-inner"><span>© 2026 Yuma Eto</span><span>CURIOSITY → KNOWLEDGE → CREATION</span></div></footer>
+</body></html>
