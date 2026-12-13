@@ -82,8 +82,9 @@ document.addEventListener('DOMContentLoaded', () => {
         ],
         '.card .button': [
           '夢馬AIを使う <span aria-hidden="true">↗</span>',
-          'ゲームの詳細を見る <span aria-hidden="true">↗</span>',
+          'Personal Websiteの詳細を見る <span aria-hidden="true">↗</span>',
           '研究の詳細を見る <span aria-hidden="true">↗</span>',
+          'ゲームの詳細を見る <span aria-hidden="true">↗</span>',
           '取り組みの詳細を見る <span aria-hidden="true">↗</span>'
         ],
         '.card p': [
@@ -91,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
           'Vercelで公開しているポートフォリオ。HTML/CSS/JavaScriptを使い、情報設計からデザイン、実装、改善まで自分で進めています。',
           'AIと人間の文章表現はどのように似ていくのか。文章の特徴や相互作用に注目し、問いを立てて調査・発表する探究活動です。',
           '「深淵に眠る記憶を探す、終わりなき冒険。」古代文明とSF要素が交差する2Dドット絵の探索型RPGを制作しています。',
-          '超生命体Xerosと惑星Glaevaを中心に、独自の設定や歴史を組み立てるSF世界観プロジェクト。
+          '超生命体Xerosと惑星Glaevaを中心に、独自の設定や歴史を組み立てるSF世界観プロジェクト。',
           '台湾海峡、朝鮮半島、日本の安全保障など、国際情勢に関する情報を集め、複数の視点から整理する個人学習。',
           '身近なデジタル機器の不具合をきっかけに、ソフトウェアとハードウェアの違い、仮説の立て方、検証の進め方に関心を持ちました。'
         ],
