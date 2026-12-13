@@ -302,6 +302,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ['Python', 'Hugging Face', 'LLM'],
             ['HTML', 'CSS', 'JavaScript', 'Vercel'],
             ['Generative AI', 'Writing', 'Research'],
+            ['Phaser 3', 'TypeScript', 'Vite', '2D RPG'],
             ['Sci-Fi', 'Writing', 'Worldbuilding'],
             ['Geopolitics', 'History', 'Security'],
             ['Troubleshooting', 'Systems', 'Engineering']
@@ -310,6 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ['Python', 'Hugging Face', 'LLM'],
             ['HTML', 'CSS', 'JavaScript', 'Vercel'],
             ['Generative AI', 'Writing', 'Research'],
+            ['Phaser 3', 'TypeScript', 'Vite', '2D RPG'],
             ['Sci-Fi', 'Writing', 'Worldbuilding'],
             ['Geopolitics', 'History', 'Security'],
             ['Troubleshooting', 'Systems', 'Engineering']
