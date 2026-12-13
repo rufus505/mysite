@@ -69,11 +69,12 @@ Projects・Research・Journalおよび各詳細ページで利用できる読書
 - ページを再訪したときも、そのページで記録した進捗を反映します。
 - 画面サイズや本文の高さの変化にも追従します。
 
-### Feedback
+### Contact
 
-`/feedback.html` から、ご意見・機能提案・不具合報告を送信できます。Formspreeを利用しています。
+- **Feedback:** [Feedbackページ](https://mysite-rho-azure.vercel.app/feedback.html) から、サイトへのご意見・ご感想、機能提案、不具合報告を送信できます。Formspreeを利用しています。
+- **GitHub:** [GitHub Profile](https://github.com/rufus505) で制作物やソースコードを公開しています。
 
-不具合報告では、問題が起きたページのURLや、操作・発生状況を詳しく記入できます。ブラウザ名、OS名、参照元ページURL、送信日時は送信時に自動付加されます。氏名や正確な位置情報は取得しません。返信用メールアドレスの入力は任意です。
+Feedbackページでは、不具合が起きたページのURLや、操作・発生状況を詳しく記入できます。ブラウザ名、OS名、参照元ページURL、送信日時は送信時に自動付加されます。氏名や正確な位置情報は取得しません。返信用メールアドレスの入力は任意です。
 
 ## Search Engine — Data & Retrieval
 
