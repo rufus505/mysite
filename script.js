@@ -166,25 +166,29 @@ document.addEventListener('DOMContentLoaded', () => {
         ],
         '.principle': ['Go beyond knowing: explore, experiment, create, and reflect.'],
         '#projects .section-intro': ['This portfolio features works in progress as well as completed projects. I update each entry as it develops.'],
-        '.card .tag': ['AI EXPERIMENT', 'WEB DEVELOPMENT', 'RESEARCH', 'WORLDBUILDING', 'RESEARCH NOTES', 'ENGINEERING INTEREST'],
-        '.card .status': ['EXPLORING', 'IN PROGRESS', 'IN PROGRESS', 'ONGOING IDEA', 'LEARNING', 'LEARNING THE BASICS'],
+        '.card .tag': ['AI EXPERIMENT', 'WEB DEVELOPMENT', 'RESEARCH', 'GAME DEVELOPMENT', 'WORLDBUILDING', 'RESEARCH NOTES', 'ENGINEERING INTEREST'],
+        '.card .status': ['EXPLORING', 'IN PROGRESS', 'IN PROGRESS', 'IN DEVELOPMENT', 'ONGOING IDEA', 'LEARNING', 'LEARNING THE BASICS'],
         '.card h3': [
           'Yuma AI — Personal AI Experiment',
           'Personal Website',
           'Human-like AI, AI-like Humans!?',
+          'ECHOES OF THE ABYSS',
           'Xeros — Worldbuilding Universe',
           'Geopolitics Research Notes',
           'Troubleshooting and Root Cause Analysis'
         ],
         '.card .button': [
           'Use Yumeuma AI <span aria-hidden="true">↗</span>',
+          'View project details <span aria-hidden="true">↗</span>',
           'View research <span aria-hidden="true">↗</span>',
+          'View game details <span aria-hidden="true">↗</span>',
           'View project <span aria-hidden="true">↗</span>'
         ],
         '.card p': [
           'An AI project using Google Colab and Hugging Face. The Yuma AI demo is now embedded in this portfolio through Hugging Face Spaces.',
           'A portfolio hosted on Vercel. I work on its information architecture, design, implementation, and improvements using HTML, CSS, and JavaScript.',
           'How are AI-generated and human-written texts becoming similar? This research project explores writing characteristics and interaction through investigation and presentation.',
+          'An endless adventure in search of memories sleeping in the abyss. A 2D pixel-art exploration RPG blending dark fantasy, ancient civilizations, and science fiction.',
           'A science-fiction universe built around the super-organism Xeros and the planet Glaeva, with original settings and history.',
           'Independent study of international affairs, including the Taiwan Strait, the Korean Peninsula, and Japan’s security environment, organized from multiple perspectives.',
           'A malfunction in a familiar digital device sparked my interest in the differences between software and hardware, forming hypotheses, and testing possible causes.'
