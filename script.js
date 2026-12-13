@@ -66,28 +66,32 @@ document.addEventListener('DOMContentLoaded', () => {
           'This portfolio features works in progress as well as completed projects. I update each entry as it develops.'
         ],
         '.card .tag': [
-          'AI EXPERIMENT', 'WEB DEVELOPMENT', 'RESEARCH', 'WORLD BUILDING', 'RESEARCH NOTES', 'ENGINEERING INTEREST'
+          'AI EXPERIMENT', 'WEB DEVELOPMENT', 'RESEARCH', 'GAME DEVELOPMENT', 'WORLD BUILDING', 'RESEARCH NOTES', 'ENGINEERING INTEREST'
         ],
         '.card .status': [
-          'EXPLORING', 'IN PROGRESS', 'IN PROGRESS', 'ONGOING IDEA', 'LEARNING', 'LEARNING THE BASICS'
+          'EXPLORING', 'IN PROGRESS', 'IN PROGRESS', 'IN DEVELOPMENT', 'ONGOING IDEA', 'LEARNING', 'LEARNING THE BASICS'
         ],
         '.card h3': [
           'Yuma AI — Personal AI Experiment',
           'Personal Website',
           '人間っぽいAI、AIっぽい人間！？',
+          'ECHOES OF THE ABYSS',
           'Xeros — Worldbuilding Universe',
           'Geopolitics Research Notes',
           '故障診断と原因の切り分け'
         ],
         '.card .button': [
           '夢馬AIを使う <span aria-hidden="true">↗</span>',
+          'Personal Websiteの詳細を見る <span aria-hidden="true">↗</span>',
           '研究の詳細を見る <span aria-hidden="true">↗</span>',
+          'ゲームの詳細を見る <span aria-hidden="true">↗</span>',
           '取り組みの詳細を見る <span aria-hidden="true">↗</span>'
         ],
         '.card p': [
           'Google ColabとHugging FaceでAIモデルを動かし、Hugging Face Spaces上の夢馬AIをWebサイトに埋め込んで公開しています。',
           'Vercelで公開しているポートフォリオ。HTML/CSS/JavaScriptを使い、情報設計からデザイン、実装、改善まで自分で進めています。',
           'AIと人間の文章表現はどのように似ていくのか。文章の特徴や相互作用に注目し、問いを立てて調査・発表する探究活動です。',
+          '「深淵に眠る記憶を探す、終わりなき冒険。」古代文明とSF要素が交差する2Dドット絵の探索型RPGを制作しています。',
           '超生命体Xerosと惑星Glaevaを中心に、独自の設定や歴史を組み立てるSF世界観プロジェクト。',
           '台湾海峡、朝鮮半島、日本の安全保障など、国際情勢に関する情報を集め、複数の視点から整理する個人学習。',
           '身近なデジタル機器の不具合をきっかけに、ソフトウェアとハードウェアの違い、仮説の立て方、検証の進め方に関心を持ちました。'
@@ -163,25 +167,29 @@ document.addEventListener('DOMContentLoaded', () => {
         ],
         '.principle': ['Go beyond knowing: explore, experiment, create, and reflect.'],
         '#projects .section-intro': ['This portfolio features works in progress as well as completed projects. I update each entry as it develops.'],
-        '.card .tag': ['AI EXPERIMENT', 'WEB DEVELOPMENT', 'RESEARCH', 'WORLDBUILDING', 'RESEARCH NOTES', 'ENGINEERING INTEREST'],
-        '.card .status': ['EXPLORING', 'IN PROGRESS', 'IN PROGRESS', 'ONGOING IDEA', 'LEARNING', 'LEARNING THE BASICS'],
+        '.card .tag': ['AI EXPERIMENT', 'WEB DEVELOPMENT', 'RESEARCH', 'GAME DEVELOPMENT', 'WORLDBUILDING', 'RESEARCH NOTES', 'ENGINEERING INTEREST'],
+        '.card .status': ['EXPLORING', 'IN PROGRESS', 'IN PROGRESS', 'IN DEVELOPMENT', 'ONGOING IDEA', 'LEARNING', 'LEARNING THE BASICS'],
         '.card h3': [
           'Yuma AI — Personal AI Experiment',
           'Personal Website',
           'Human-like AI, AI-like Humans!?',
+          'ECHOES OF THE ABYSS',
           'Xeros — Worldbuilding Universe',
           'Geopolitics Research Notes',
           'Troubleshooting and Root Cause Analysis'
         ],
         '.card .button': [
           'Use Yumeuma AI <span aria-hidden="true">↗</span>',
+          'View project details <span aria-hidden="true">↗</span>',
           'View research <span aria-hidden="true">↗</span>',
+          'View game details <span aria-hidden="true">↗</span>',
           'View project <span aria-hidden="true">↗</span>'
         ],
         '.card p': [
           'An AI project using Google Colab and Hugging Face. The Yuma AI demo is now embedded in this portfolio through Hugging Face Spaces.',
           'A portfolio hosted on Vercel. I work on its information architecture, design, implementation, and improvements using HTML, CSS, and JavaScript.',
           'How are AI-generated and human-written texts becoming similar? This research project explores writing characteristics and interaction through investigation and presentation.',
+          'An endless adventure in search of memories sleeping in the abyss. A 2D pixel-art exploration RPG blending dark fantasy, ancient civilizations, and science fiction.',
           'A science-fiction universe built around the super-organism Xeros and the planet Glaeva, with original settings and history.',
           'Independent study of international affairs, including the Taiwan Strait, the Korean Peninsula, and Japan’s security environment, organized from multiple perspectives.',
           'A malfunction in a familiar digital device sparked my interest in the differences between software and hardware, forming hypotheses, and testing possible causes.'
@@ -294,6 +302,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ['Python', 'Hugging Face', 'LLM'],
             ['HTML', 'CSS', 'JavaScript', 'Vercel'],
             ['Generative AI', 'Writing', 'Research'],
+            ['Phaser 3', 'TypeScript', 'Vite', '2D RPG'],
             ['Sci-Fi', 'Writing', 'Worldbuilding'],
             ['Geopolitics', 'History', 'Security'],
             ['Troubleshooting', 'Systems', 'Engineering']
@@ -302,6 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ['Python', 'Hugging Face', 'LLM'],
             ['HTML', 'CSS', 'JavaScript', 'Vercel'],
             ['Generative AI', 'Writing', 'Research'],
+            ['Phaser 3', 'TypeScript', 'Vite', '2D RPG'],
             ['Sci-Fi', 'Writing', 'Worldbuilding'],
             ['Geopolitics', 'History', 'Security'],
             ['Troubleshooting', 'Systems', 'Engineering']
@@ -330,6 +340,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const labels = english ? ['Home','About','Projects','Research','Learning','Journal','Yuma AI'] : ['ホーム','プロフィール','制作','研究・関心','学習','ジャーナル','夢馬AI'];
         navLinks.querySelectorAll('a').forEach((link,index) => { link.textContent = labels[index] || link.textContent; });
         applyTranslations(language);
+        document.querySelectorAll('[data-language-ja-href][data-language-en-href]').forEach(link => {
+          link.href = english ? link.dataset.languageEnHref : link.dataset.languageJaHref;
+        });
         const researchProjectLink = document.querySelector('[data-language-aware-project-link]');
         if (researchProjectLink) {
           researchProjectLink.href = english
