@@ -330,6 +330,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const labels = english ? ['Home','About','Projects','Research','Learning','Journal','Yuma AI'] : ['ホーム','プロフィール','制作','研究・関心','学習','ジャーナル','夢馬AI'];
         navLinks.querySelectorAll('a').forEach((link,index) => { link.textContent = labels[index] || link.textContent; });
         applyTranslations(language);
+        document.querySelectorAll('[data-language-ja-href][data-language-en-href]').forEach(link => {
+          link.href = english ? link.dataset.languageEnHref : link.dataset.languageJaHref;
+        });
         const researchProjectLink = document.querySelector('[data-language-aware-project-link]');
         if (researchProjectLink) {
           researchProjectLink.href = english
