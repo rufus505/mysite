@@ -37,6 +37,24 @@
 .game-note{padding:22px;border-left:2px solid var(--accent);background:var(--accent-soft);color:var(--muted);font-size:13px;line-height:1.9;margin-top:24px}
 .game-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 @media(max-width:620px){.game-hero{padding:52px 0}.game-feature-grid{grid-template-columns:1fr}.game-hero:after{right:-110px;top:25%}}
+
+.game-gallery{margin:0 0 48px;padding:0 0 42px;border-bottom:1px solid var(--line)}
+.game-gallery-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.game-gallery-title{font-size:clamp(22px,3vw,30px);margin:8px 0 0;letter-spacing:-.035em}
+.game-gallery-count{font:11px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.game-gallery-frame{position:relative;overflow:hidden;aspect-ratio:4/3;max-height:650px;background:#0b1220;border:1px solid var(--line);border-radius:9px;touch-action:pan-y}
+.game-gallery-frame img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.game-gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(5,10,20,.72);color:#fff;font-size:25px;cursor:pointer;transition:background .2s,opacity .2s}
+.game-gallery-arrow:hover{background:rgba(40,105,180,.9)}
+.game-gallery-arrow:disabled{opacity:.3;cursor:default}
+.game-gallery-arrow.prev{left:14px}.game-gallery-arrow.next{right:14px}
+.game-gallery-caption{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:13px;color:var(--muted);font-size:12px;line-height:1.7}
+.game-gallery-caption strong{color:var(--text);font-weight:600}
+.game-gallery-dots{display:flex;justify-content:center;gap:9px;margin-top:18px}
+.game-gallery-dot{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:var(--line);cursor:pointer;transition:transform .2s,background .2s}
+.game-gallery-dot[aria-current="true"]{background:var(--accent);transform:scale(1.35)}
+.game-gallery-arrow:focus-visible,.game-gallery-dot:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:620px){.game-gallery-frame{border-radius:6px}.game-gallery-arrow{width:36px;height:36px;font-size:21px}.game-gallery-arrow.prev{left:8px}.game-gallery-arrow.next{right:8px}.game-gallery-caption{align-items:flex-start}}
 </style>
 </head>
 <body data-page="projects" data-language-ja-page="./echoes-of-the-abyss.html" data-language-en-page="./echoes-of-the-abyss-en.html" data-title-ja="ECHOES OF THE ABYSS | Yuma Eto" data-title-en="ECHOES OF THE ABYSS | Yuma Eto">
@@ -66,6 +84,19 @@
 <section class="game-section"><div class="game-index">01 / OVERVIEW</div><h2>About the Game</h2>
 <p class="lead">ECHOES OF THE ABYSS is a 2D pixel-art exploration RPG. Explore a mysterious world, encounter its inhabitants, and uncover the memories and secrets left behind.</p>
 <p>Through conversations with NPCs and investigations of ancient ruins, players gradually approach the hidden past of the world. The project combines dark fantasy with elements of ancient civilizations and science fiction.</p></section>
+
+<section class="game-gallery" aria-label="Game screenshots" data-game-gallery>
+<div class="game-gallery-head"><div><div class="game-index">SCREENSHOTS / 02</div><h2 class="game-gallery-title">In-game Screenshots</h2></div><span class="game-gallery-count" data-gallery-count aria-live="polite">01 / 02</span></div>
+<div class="game-gallery-frame" data-gallery-frame>
+<img src="../assets/echoes/field.webp" alt="ECHOES OF THE ABYSS field with grass, paths, buildings, and NPCs." width="420" height="315" fetchpriority="high" data-gallery-image>
+<button class="game-gallery-arrow prev" type="button" data-gallery-prev aria-label="Previous image">‹</button><button class="game-gallery-arrow next" type="button" data-gallery-next aria-label="Next image">›</button>
+</div>
+<div class="game-gallery-caption"><span data-gallery-caption><strong>Field Exploration</strong> — Explore the world and discover NPCs and buildings.</span><span>SWIPE / DRAG</span></div>
+<div class="game-gallery-dots" role="group" aria-label="Select image"><button class="game-gallery-dot" type="button" data-gallery-dot="0" aria-label="Image 1" aria-current="true"></button><button class="game-gallery-dot" type="button" data-gallery-dot="1" aria-label="Image 2" aria-current="false"></button></div>
+</section>
+<script>
+(()=>{const root=document.querySelector('[data-game-gallery]');if(!root)return;const slides=[{src:'../assets/echoes/field.webp',alt:'ECHOES OF THE ABYSS field with grass, paths, buildings, and NPCs.',caption:'<strong>Field Exploration</strong> — Explore the world and discover NPCs and buildings.'},{src:'../assets/echoes/dialogue.webp',alt:'ECHOES OF THE ABYSS dialogue scene where a scholar explains words written on a stone tablet.',caption:'<strong>Dialogue System</strong> — Discover clues about the world through NPCs and stone tablets.'}];const img=root.querySelector('[data-gallery-image]'),count=root.querySelector('[data-gallery-count]'),caption=root.querySelector('[data-gallery-caption]'),prev=root.querySelector('[data-gallery-prev]'),next=root.querySelector('[data-gallery-next]'),dots=[...root.querySelectorAll('[data-gallery-dot]')];let index=0,startX=0;function show(n){index=(n+slides.length)%slides.length;const s=slides[index];img.src=s.src;img.alt=s.alt;caption.innerHTML=s.caption;count.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');prev.disabled=index===0;next.disabled=index===slides.length-1;dots.forEach((d,i)=>d.setAttribute('aria-current',String(i===index)));}prev.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));dots.forEach((d,i)=>d.addEventListener('click',()=>show(i)));const frame=root.querySelector('[data-gallery-frame]');frame.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX},{passive:true});frame.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45)show(index+(dx<0?1:-1))},{passive:true});show(0)})();
+</script>
 <section class="game-section"><div class="game-index">02 / GENRE</div><h2>Genres</h2><div class="genre-list"><span>2D PIXEL ART</span><span>EXPLORATION RPG</span><span>DARK FANTASY</span><span>ANCIENT CIVILIZATION</span><span>SCIENCE FICTION</span></div></section>
 <section class="game-section"><div class="game-index">03 / DIRECTION</div><h2>Creative Direction</h2>
 <p class="lead">A game where exploration itself becomes a way to piece together the story.</p>
