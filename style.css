@@ -167,3 +167,17 @@
 /* Phase 2: independent page headings and active navigation */
 .page-intro{padding-top:154px;padding-bottom:30px}.page-intro .eyebrow{margin-bottom:18px}.page-intro h1{font-size:clamp(48px,8vw,82px);margin:0 0 18px}.page-intro h1 span{display:inline;color:var(--accent)}.page-intro p{max-width:650px;margin:0;color:var(--muted);font-size:15px;line-height:1.9}.nav-links a[aria-current="page"]{color:var(--accent)}@media(max-width:800px){.page-intro{padding-top:132px;padding-bottom:22px}}@media(max-width:620px){.page-intro{padding-top:112px;padding-bottom:16px}}
 
+/* Contact panel: two clearly separated destinations */
+.contact-panel{display:block;padding:30px 34px}
+.contact-row{display:flex;justify-content:space-between;align-items:center;gap:28px;padding:14px 6px}
+.contact-row+.contact-row{margin-top:14px;padding-top:30px;border-top:1px solid var(--line)}
+.contact-row>div{min-width:0}
+.contact-row h3{font-size:22px;line-height:1.4;margin:0 0 8px}
+.contact-row p{font-size:13px;color:var(--muted);margin:0}
+.contact-row .button{flex-shrink:0;white-space:nowrap}
+@media(max-width:620px){
+  .contact-panel{padding:22px}
+  .contact-row{align-items:flex-start;flex-direction:column;gap:16px;padding:8px 0 18px}
+  .contact-row+.contact-row{margin-top:18px;padding-top:24px}
+  .contact-row h3{font-size:18px}
+}

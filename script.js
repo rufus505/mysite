@@ -141,8 +141,12 @@ document.addEventListener('DOMContentLoaded', () => {
           'モデルを実際に動かすことで、AIを使う側から、仕組みを理解して作る側へ関心が広がった。',
           '公式を覚えるだけでなく、人類がどのような問題に出会い、考え方を発展させてきたのかを追って学びたい。'
         ],
-        '.contact-panel h3': ["Let's keep exploring."],
-        '.contact-panel p': ['制作物やコードはGitHubにまとめています。', 'My projects and code are collected on GitHub.'],
+        '.contact-feedback h3': ['ご意見・不具合の報告'],
+        '.contact-feedback p': ['サイトに関するご意見や不具合の報告はこちらから。'],
+        '.contact-feedback .button': ['Feedback ↗'],
+        '.contact-github h3': ['制作物やコードはGitHubにまとめています。'],
+        '.contact-github p': ['制作物やコードの詳細はGitHubでご覧いただけます。'],
+        '.contact-github .button': ['GitHub Profile ↗'],
         '.footer-inner span': ['© 2026 Yuma Eto', '© 2026 Yuma Eto']
       };
   
@@ -212,8 +216,12 @@ document.addEventListener('DOMContentLoaded', () => {
           'Running a model myself expanded my interest from using AI to understanding how it works and learning how to build with it.',
           'Rather than only memorizing formulas, I want to explore the problems people encountered and how mathematical ideas developed over time.'
         ],
-        '.contact-panel h3': ['Let’s keep exploring.'],
-        '.contact-panel p': ['My projects and code are collected on GitHub.']
+        '.contact-feedback h3': ['Feedback & issue reports'],
+        '.contact-feedback p': ['Share your thoughts about the site or report a problem here.'],
+        '.contact-feedback .button': ['Feedback ↗'],
+        '.contact-github h3': ['My projects and code are collected on GitHub.'],
+        '.contact-github p': ['Explore my projects and source code on GitHub.'],
+        '.contact-github .button': ['GitHub Profile ↗']
       };
   
       function applyTranslations(language) {
@@ -303,7 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelector('.settings-footer').innerHTML = 'YUMA ETO <span>·</span> SETTINGS';
         const heroGithub = document.querySelector('.hero-actions .button.secondary');
         if (heroGithub) heroGithub.innerHTML = 'GitHub <span aria-hidden="true">↗</span>';
-        const contactGithub = document.querySelector('.contact-panel .button');
+        const contactGithub = document.querySelector('.contact-github .button');
         if (contactGithub) contactGithub.textContent = 'GitHub Profile ↗';
         document.title = document.body.dataset[english ? 'titleEn' : 'titleJa'] || document.title;
       }
