@@ -20,6 +20,8 @@
 | Human-like AI Research | `/projects/human-like-ai.html` | AIと人間の文章表現を比較する探究活動 |
 | Human-like AI Research (English) | `/projects/human-like-ai-en.html` | 上記研究ページの英語版 |
 | Troubleshooting | `/projects/troubleshooting.html` | 故障診断と原因の切り分けに関する学習・探究 |
+| ECHOES OF THE ABYSS | `/projects/echoes-of-the-abyss.html` | 2Dドット絵の探索型RPGの企画・開発記録 |
+| ECHOES OF THE ABYSS (English) | `/projects/echoes-of-the-abyss-en.html` | ECHOES OF THE ABYSS詳細ページの英語版 |
 | Research | `/research.html` | AIと社会、国際情勢、数学・科学など |
 | Learning | `/learning.html` | 学習プロセスと学習テーマ |
 | Journal | `/journal.html` | 学びや制作を通じた気づき・考察 |
@@ -46,6 +48,16 @@ Projects・Research・Journalを横断検索する、サイト共通の検索イ
 - **表示件数:** 最大20件
 
 旧 `/portfolio-search.html` へのアクセスはトップページへ転送されます。
+
+### ECHOES OF THE ABYSS
+
+2Dドット絵の探索型RPG「ECHOES OF THE ABYSS」の紹介ページです。
+
+- 日本語版・英語版の2ページを用意しています。
+- ゲームの概要、ジャンル、制作方針、開発状況、使用技術を掲載しています。
+- ゲーム画面は大きなスクリーンショットギャラリーで表示し、矢印・ドットナビゲーション・スワイプ操作で切り替えられます。
+- スクリーンショットは `assets/echoes/` に配置しています。
+- ゲーム本体は別リポジトリで開発しており、このサイトでは作品紹介を掲載しています。
 
 ### Reading Experience
 
