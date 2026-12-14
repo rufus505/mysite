@@ -49,11 +49,13 @@ document.addEventListener('DOMContentLoaded', () => {
           'Explore Projects <span aria-hidden="true">↘</span>'
         ],
         '.hero-foot': ['PORTFOLIO / 2026 — KEEP EXPLORING'],
-        '.about-copy p': [
+        '.about-copy>p': [
           '兵庫県の高校に通う学生です。数学や世界史が好きで、物事を一つの見方だけで決めつけず、背景や仕組みを考えることに関心があります。',
           '最近は<strong>AI・プログラミング・情報技術</strong>への興味が強くなり、HTML/CSS/JavaScriptでのWeb制作や、Google ColabとHugging Faceを使ったAIモデルの実験に取り組んでいます。',
           'また、国際情勢や安全保障、数学・科学の歴史、SFの世界観づくりにも関心があります。文房具、とくに筆記具を集めることも好きです。'
         ],
+        '.profile-identity h3': ['江藤 夢馬', 'Yuma Eto'],
+        '.profile-identity p': ['Yuma Eto', '江藤 夢馬'],
         '.principle': [
           '知るだけで終わらせず、調べる・試す・作る・振り返る。',
           'Go beyond knowing: explore, experiment, create, and reflect.'
@@ -160,7 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
         '.hero-lead': ['<strong>Turn curiosity into knowledge, and knowledge into creation.</strong><br>A portfolio documenting how I explore AI, programming, mathematics, and world affairs — learning how things work and turning ideas into something real.'],
         '.hero-actions .button.primary': ['Explore Projects <span aria-hidden="true">↘</span>'],
         '.hero-foot': ['PORTFOLIO / 2026 — KEEP EXPLORING'],
-        '.about-copy p': [
+        '.about-copy>p': [
           'I am a high school student in Hyogo, Japan. I enjoy mathematics and world history, and I like exploring the backgrounds and systems behind things rather than looking at them from just one perspective.',
           'Recently, I have become especially interested in <strong>AI, programming, and information technology</strong>. I build websites with HTML, CSS, and JavaScript, and experiment with AI models using Google Colab and Hugging Face.',
           'I am also interested in international affairs, security, the history of mathematics and science, and science-fiction worldbuilding. I enjoy collecting stationery, especially writing instruments.'
@@ -240,7 +242,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (node.closest('[data-no-translate]')) return;
             const value = values[index];
             if (value === undefined) return;
-            if (selector === '.hero-lead' || selector === '.hero-actions .button.primary' || selector === '.about-copy p' || selector === '.card .button') {
+            if (selector === '.hero-lead' || selector === '.hero-actions .button.primary' || selector === '.about-copy>p' || selector === '.card .button') {
               node.innerHTML = value;
             } else {
               node.textContent = value;
