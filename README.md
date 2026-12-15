@@ -22,6 +22,8 @@
 | Troubleshooting | `/projects/troubleshooting.html` | 故障診断と原因の切り分けに関する学習・探究 |
 | ECHOES OF THE ABYSS | `/projects/echoes-of-the-abyss.html` | 2Dドット絵の探索型RPGの企画・開発記録 |
 | ECHOES OF THE ABYSS (English) | `/projects/echoes-of-the-abyss-en.html` | ECHOES OF THE ABYSS詳細ページの英語版 |
+| CRYSTAL FACTORY | `/projects/crystal-factory.html` | クリスタル採掘・自動生産・進化・バッジ収集を備えたブラウザゲーム |
+| CRYSTAL FACTORY (English) | `/projects/crystal-factory-en.html` | CRYSTAL FACTORY詳細ページの英語版 |
 | Research | `/research.html` | AIと社会、国際情勢、数学・科学など |
 | Learning | `/learning.html` | 学習プロセスと学習テーマ |
 | Journal | `/journal.html` | 学びや制作を通じた気づき・考察 |
@@ -58,6 +60,18 @@ Projects・Research・Journalを横断検索する、サイト共通の検索イ
 - ゲーム画面は大きなスクリーンショットギャラリーで表示し、矢印・ドットナビゲーション・スワイプ操作で切り替えられます。
 - スクリーンショットは `assets/echoes/` に配置しています。
 - ゲーム本体は別リポジトリで開発しており、このサイトでは作品紹介を掲載しています。
+
+### CRYSTAL FACTORY
+
+Phaser 3・JavaScript・Viteで開発した、ピクセルアートのブラウザ向けインクリメンタル・クリッカーゲームです。
+
+- 日本語版・英語版の詳細ページを用意しています。
+- クリスタルの手動採掘、自動生産施設、アップグレード、セーブ・ロード、最大24時間のオフライン報酬を実装しています。
+- 累計獲得クリスタル数に応じて結晶の外観が5段階に進化します。
+- 累計獲得数のマイルストーンで5種類の実績バッジを獲得できます。未獲得バッジは黒いシルエット、獲得済みバッジは本来の色で表示します。
+- バッジは累計獲得数を基準に解除され、クリスタルを消費しても獲得状態は失われません。
+- ゲームの進行状況はブラウザの `localStorage` に保存され、現在クラウド同期には対応していません。
+- [ゲームをプレイ](https://crystal-factory.vercel.app/) / [GitHubリポジトリ](https://github.com/rufus505/crystal-factory)
 
 ### Reading Experience
 
@@ -165,6 +179,8 @@ mysite/
 │   ├── personal-website-en.html
 │   ├── human-like-ai.html
 │   ├── human-like-ai-en.html
+│   ├── crystal-factory.html
+│   ├── crystal-factory-en.html
 │   └── troubleshooting.html
 ├── research.html
 ├── learning.html
