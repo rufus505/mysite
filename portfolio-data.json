@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-15",
   "language": "ja",
   "description": "Yuma Etoの公開ポートフォリオをPortfolio AIが検索・参照するための構造化データ。各recordは独立して検索できる小さな情報単位。",
   "profile": {
@@ -458,6 +458,38 @@
       "date": null,
       "status": "in-progress",
       "url": "/projects/echoes-of-the-abyss.html"
+    },
+    {
+      "id": "project-crystal-factory",
+      "type": "project",
+      "category": "game-development",
+      "title": "CRYSTAL FACTORY",
+      "summary": "クリスタルを採掘し、施設を増設して生産を自動化するピクセルアートのクリッカーゲーム。",
+      "content": "CRYSTAL FACTORYは、クリスタルをクリックして採掘し、集めた資源で自動採掘機やクリスタルドリルを購入して工場を拡張するブラウザ向けのインクリメンタルゲーム。Phaser 3、JavaScript、Viteで開発。自動セーブ、最大24時間のオフライン報酬、施設・アップグレード、効果音、アニメーション、統計画面、日本語・英語切り替え、累計獲得数に応じた5段階のクリスタル進化を実装。進化は現在の所持数ではなく累計獲得数を基準にする。プレイデータはブラウザのlocalStorageに保存され、アカウント同期には対応していない。",
+      "tags": [
+        "CRYSTAL FACTORY",
+        "ゲーム開発",
+        "クリッカーゲーム",
+        "インクリメンタルゲーム",
+        "ピクセルアート",
+        "Phaser 3",
+        "JavaScript",
+        "Vite",
+        "オフライン報酬",
+        "クリスタル進化"
+      ],
+      "technologies": [
+        "Phaser 3",
+        "JavaScript",
+        "Vite",
+        "HTML",
+        "CSS",
+        "Web Audio API",
+        "localStorage"
+      ],
+      "date": null,
+      "status": "in-progress",
+      "url": "/projects/crystal-factory.html"
     }
   ]
 }
