@@ -311,6 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ['HTML', 'CSS', 'JavaScript', 'Vercel'],
             ['Generative AI', 'Writing', 'Research'],
             ['Phaser 3', 'TypeScript', 'Vite', '2D RPG'],
+            ['Phaser 3', 'JavaScript', 'Vite', 'Incremental Game'],
             ['Sci-Fi', 'Writing', 'Worldbuilding'],
             ['Geopolitics', 'History', 'Security'],
             ['Troubleshooting', 'Systems', 'Engineering']
@@ -320,12 +321,14 @@ document.addEventListener('DOMContentLoaded', () => {
             ['HTML', 'CSS', 'JavaScript', 'Vercel'],
             ['Generative AI', 'Writing', 'Research'],
             ['Phaser 3', 'TypeScript', 'Vite', '2D RPG'],
+            ['Phaser 3', 'JavaScript', 'Vite', 'Incremental Game'],
             ['Sci-Fi', 'Writing', 'Worldbuilding'],
             ['Geopolitics', 'History', 'Security'],
             ['Troubleshooting', 'Systems', 'Engineering']
           ];
           meta.querySelectorAll('span').forEach((span, i) => {
-            span.textContent = (language === 'en' ? english : japanese)[index][i] || span.textContent;
+            const technologies = (language === 'en' ? english : japanese)[index] || [];
+            if (technologies[i]) span.textContent = technologies[i];
           });
         });
       }
