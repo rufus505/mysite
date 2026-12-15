@@ -179,6 +179,8 @@ mysite/
 │   ├── personal-website-en.html
 │   ├── human-like-ai.html
 │   ├── human-like-ai-en.html
+│   ├── crystal-factory.html
+│   ├── crystal-factory-en.html
 │   └── troubleshooting.html
 ├── research.html
 ├── learning.html
