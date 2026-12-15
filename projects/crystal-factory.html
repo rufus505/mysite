@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080e1b">
+<meta name="author" content="Yuma Eto"><meta name="description" content="CRYSTAL FACTORYは、クリスタルを採掘し、工場を拡張していくピクセルアートのブラウザ向けクリッカーゲームです。">
+<link rel="canonical" href="https://mysite-rho-azure.vercel.app/projects/crystal-factory.html">
+<link rel="alternate" hreflang="ja" href="https://mysite-rho-azure.vercel.app/projects/crystal-factory.html"><link rel="alternate" hreflang="en" href="https://mysite-rho-azure.vercel.app/projects/crystal-factory-en.html"><link rel="alternate" hreflang="x-default" href="https://mysite-rho-azure.vercel.app/projects/crystal-factory.html">
+<title>CRYSTAL FACTORY | Yuma Eto</title>
+<meta property="og:type" content="article"><meta property="og:site_name" content="Yuma Eto | Portfolio"><meta property="og:title" content="CRYSTAL FACTORY | Yuma Eto"><meta property="og:description" content="CRYSTAL FACTORYは、クリスタルを採掘し、工場を拡張していくピクセルアートのブラウザ向けクリッカーゲームです。"><meta property="og:url" content="https://mysite-rho-azure.vercel.app/projects/crystal-factory.html"><meta property="og:image" content="https://mysite-rho-azure.vercel.app/ogp.svg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"CRYSTAL FACTORY","description":"CRYSTAL FACTORYは、クリスタルを採掘し、工場を拡張していくピクセルアートのブラウザ向けクリッカーゲームです。","genre":["Incremental game","Clicker game"],"gamePlatform":"Web browser","playMode":"SinglePlayer","author":{"@type":"Person","name":"Yuma Eto"},"url":"https://mysite-rho-azure.vercel.app/projects/crystal-factory.html"}</script>
+<link rel="icon" href="../favicon.png" type="image/png"><link rel="stylesheet" href="../style.min.css"><script src="../script.js" defer></script>
+<style>
+.factory-hero{position:relative;isolation:isolate;overflow:hidden;padding:76px 0 68px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 78% 42%,rgba(35,145,210,.25),transparent 38%),linear-gradient(135deg,var(--bg),var(--surface) 72%)}
+.factory-hero:before{content:"";position:absolute;z-index:-1;inset:0;opacity:.17;background-image:linear-gradient(rgba(125,177,230,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(125,177,230,.12) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(90deg,transparent,#000)}
+.factory-kicker,.factory-index{font:10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;color:var(--accent)}
+.factory-title{font-size:clamp(42px,8vw,88px);line-height:1.02;letter-spacing:-.07em;margin:25px 0 20px;overflow-wrap:anywhere}
+.factory-title span{color:var(--accent)}.factory-tagline{font-size:clamp(16px,2.2vw,22px);color:var(--muted);line-height:1.9;max-width:700px}
+.factory-status{display:inline-flex;align-items:center;gap:9px;margin-top:28px;color:var(--accent-2);font:10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em}
+.factory-status:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.factory-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.factory-meta span{padding:7px 11px;border:1px solid var(--line);border-radius:3px;color:var(--muted);font:10px ui-monospace,SFMono-Regular,Menlo,monospace}
+.factory-content{padding:56px 0 24px}.factory-section{padding:0 0 44px;margin-bottom:42px;border-bottom:1px solid var(--line)}
+.factory-section h2{font-size:clamp(24px,3vw,34px);margin:9px 0 18px;letter-spacing:-.035em}.factory-section p{max-width:780px;color:var(--muted);font-size:14px;line-height:2.05}.factory-section .lead{font-size:16px;color:var(--text)}
+.factory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}.factory-feature{padding:22px;border:1px solid var(--line);background:var(--surface);border-radius:8px}
+.factory-feature h3{font-size:15px;margin:0 0 8px}.factory-feature p{font-size:12px;margin:0;line-height:1.9}
+.factory-note{padding:22px;border-left:2px solid var(--accent);background:var(--accent-soft);color:var(--muted);font-size:13px;line-height:1.9;margin-top:24px}
+.factory-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.language-switch{display:inline-flex;gap:8px;align-items:center;margin-top:22px;padding:8px 13px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:11px;text-decoration:none}
+.language-switch:hover{color:var(--accent);border-color:var(--accent)}@media(max-width:620px){.factory-hero{padding:52px 0}.factory-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="projects" data-language-ja-page="./crystal-factory.html" data-language-en-page="./crystal-factory-en.html" data-title-ja="CRYSTAL FACTORY | Yuma Eto" data-title-en="CRYSTAL FACTORY | Yuma Eto">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="topbar" id="topbar"><nav class="container nav-wrap" aria-label="メインナビゲーション">
+<a class="brand" href="../" aria-label="Home">YE<span>.</span></a>
+<ul class="nav-links" id="navLinks"><li><a href="../" data-nav="home">ホーム</a></li><li><a href="../about.html" data-nav="about">プロフィール</a></li><li><a href="../projects.html" data-nav="projects">制作</a></li><li><a href="../research.html" data-nav="research">研究・関心</a></li><li><a href="../learning.html" data-nav="learning">学習</a></li><li><a href="../journal.html" data-nav="journal">ジャーナル</a></li><li><a href="../yumeuma-ai.html" data-nav="ai">夢馬AI</a></li><li><a href="../feedback.html" data-nav="feedback">Feedback</a></li></ul>
+<div class="nav-actions"><button class="settings-toggle" id="settingsToggle" type="button" aria-label="設定を開く" aria-expanded="false" aria-controls="settingsPanel"><img src="../settings-icon.png" width="24" height="24" alt=""></button><button class="menu-toggle" id="menuToggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="navLinks">☰</button></div>
+</nav></header>
+<div class="settings-backdrop" id="settingsBackdrop" hidden></div>
+<aside class="settings-panel" id="settingsPanel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="settingsTitle" tabindex="-1">
+<div class="settings-header"><div><span class="settings-kicker mono">PREFERENCES</span><h2 id="settingsTitle">Settings</h2></div><button class="settings-close" id="settingsClose" type="button" aria-label="設定を閉じる">×</button></div>
+<div class="settings-content">
+<section class="setting-group" aria-labelledby="themeLabel"><h3 id="themeLabel">Theme</h3><div class="setting-options" role="group" aria-label="Theme"><button class="setting-option" type="button" data-theme-choice="light"><span class="option-icon">☼</span>Light<span class="option-check">✓</span></button><button class="setting-option" type="button" data-theme-choice="dark"><span class="option-icon">☾</span>Dark<span class="option-check">✓</span></button></div></section>
+<section class="setting-group" aria-labelledby="languageLabel"><h3 id="languageLabel">Language</h3><div class="setting-options" role="group" aria-label="Language"><button class="setting-option" type="button" data-language-choice="ja"><span class="option-icon language-icon">あ</span>日本語<span class="option-check">✓</span></button><button class="setting-option" type="button" data-language-choice="en"><span class="option-icon language-icon">A</span>English<span class="option-check">✓</span></button></div></section>
+</div><div class="settings-footer mono">YUMA ETO <span>·</span> SETTINGS</div></aside>
+<main id="main">
+<section class="factory-hero"><div class="container">
+<div class="factory-kicker">INDEPENDENT GAME PROJECT / 002</div>
+<h1 class="factory-title">CRYSTAL <span>FACTORY</span></h1><p class="factory-tagline">クリスタルを採掘し、工場を育てる。</p>
+<div class="factory-status">PLAYABLE / DEVELOPMENT IN PROGRESS</div><div class="factory-meta"><span>PIXEL ART</span><span>INCREMENTAL GAME</span><span>CLICKER</span><span>FACTORY BUILDING</span></div>
+<a class="language-switch" href="./crystal-factory-en.html" lang="en" onclick="try { localStorage.setItem('language', 'en'); } catch (_) {}">English version <span aria-hidden="true">↗</span></a>
+</div></section>
+<div class="container factory-content">
+<section class="factory-section"><div class="factory-index">01 / OVERVIEW</div><h2>ゲーム概要</h2><p class="lead">CRYSTAL FACTORYは、クリスタルを採掘しながら生産施設を増やし、自分だけの工場を発展させていくブラウザ向けのクリッカーゲームです。</p><p>最初はクリックでクリスタルを集め、資源を使って自動採掘機やクリスタルドリルを購入します。施設の生産力を高め、オフライン報酬やアップグレードを活用しながら、少しずつ工場を拡張していきます。</p></section>
+<section class="factory-section"><div class="factory-index">02 / GAME SYSTEMS</div><h2>ゲームシステム</h2><div class="factory-grid"><article class="factory-feature"><h3>手動採掘</h3><p>クリスタルをクリック・タップ、またはSpaceキーで採掘。ツルハシを強化すると、1回の採掘で得られる量が増えます。</p></article><article class="factory-feature"><h3>自動生産</h3><p>自動採掘機とクリスタルドリルを購入し、時間経過でクリスタルを生産。採掘機の強化で生産効率も上げられます。</p></article><article class="factory-feature"><h3>オフライン報酬</h3><p>ゲームを閉じている間の生産量を計算し、復帰時に報酬として受け取れます。報酬の計算対象は最大24時間です。</p></article><article class="factory-feature"><h3>セーブ・統計</h3><p>進行状況をブラウザに自動保存。採掘回数、累計獲得数、購入数、プレイ時間などを統計画面で確認できます。</p></article></div></section>
+<section class="factory-section"><div class="factory-index">03 / CRYSTAL EVOLUTION</div><h2>クリスタルの進化</h2><p class="lead">クリスタルは累計獲得数に応じて、5つの段階へ進化します。</p><div class="factory-grid"><article class="factory-feature"><h3>Blue → Cyan</h3><p>累計100個でシアンへ。</p></article><article class="factory-feature"><h3>Cyan → Purple</h3><p>累計500個でパープルへ。</p></article><article class="factory-feature"><h3>Purple → Gold</h3><p>累計2,000個でゴールドへ.</p></article><article class="factory-feature"><h3>Gold → Crimson</h3><p>累計10,000個でクリムゾンへ。</p></article></div><div class="factory-note">進化の基準は現在の所持数ではなく、セーブデータ内の累計獲得数です。クリスタルを施設購入などに使っても、進化段階は戻りません。</div></section>
+<section class="factory-section"><div class="factory-index">04 / TECHNOLOGIES</div><h2>使用技術</h2><div class="factory-meta"><span>PHASER 3</span><span>JAVASCRIPT</span><span>VITE</span><span>HTML / CSS</span><span>WEB AUDIO API</span><span>LOCAL STORAGE</span></div><p>Phaser 3でゲーム画面とゲーム内の動作を構築し、JavaScriptで採掘・生産・セーブなどのロジックを実装しています。Viteを開発サーバーとビルド環境として使用しています。</p></section>
+<section class="factory-section"><div class="factory-index">05 / DEVELOPMENT</div><h2>開発について</h2><p>基本操作から自動生産、セーブ、オフライン報酬、統計、多言語対応、結晶進化まで、機能をPhaseごとに分けて段階的に開発しました。各段階でPreviewを確認し、動作を検証しながら改善しています。</p><div class="factory-note">セーブデータは利用中のブラウザのlocalStorageに保存されます。現在、アカウントやクラウドを使ったセーブデータ同期には対応していません。</div>
+<div class="factory-links"><a class="button primary" href="https://crystal-factory.vercel.app/" target="_blank" rel="noopener noreferrer">ゲームをプレイする <span aria-hidden="true">↗</span></a><a class="button secondary" href="https://github.com/rufus505/crystal-factory" target="_blank" rel="noopener noreferrer">GitHubリポジトリを見る <span aria-hidden="true">↗</span></a></div>
+</section><div style="padding:8px 0 42px"><a class="button secondary" href="../projects.html">← Projects一覧へ戻る</a></div>
+</div></main>
+<footer><div class="container footer-inner"><span>© 2026 Yuma Eto</span><span>CURIOSITY → KNOWLEDGE → CREATION</span></div></footer>
+</body></html>
