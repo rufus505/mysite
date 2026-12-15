@@ -15,25 +15,17 @@
   root.setAttribute('aria-valuenow', '0');
   root.innerHTML = '<span class="reading-progress__fill"></span>';
   document.body.append(root);
-  let highestProgress = 0;
   let framePending = false;
-
-  try {
-    const saved = Number(localStorage.getItem(storageKey));
-    if (Number.isFinite(saved)) highestProgress = Math.max(0, Math.min(100, saved));
-  } catch (_) {}
 
   function updateProgress() {
     framePending = false;
     const scrollableHeight = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    const currentProgress = scrollableHeight === 0
+    const progress = scrollableHeight === 0
       ? (document.documentElement.scrollHeight > 0 ? 100 : 0)
-      : Math.round((window.scrollY / scrollableHeight) * 100);
-    const progress = Math.max(highestProgress, Math.min(100, currentProgress));
-    if (progress > highestProgress) {
-      highestProgress = progress;
-      try { localStorage.setItem(storageKey, String(highestProgress)); } catch (_) {}
-    }
+      : Math.max(0, Math.min(100, Math.round((window.scrollY / scrollableHeight) * 100)));
+
+    // Reflect the current reading position, including upward scrolling.
+    try { localStorage.setItem(storageKey, String(progress)); } catch (_) {}
 
     root.style.setProperty('--reading-progress', progress + '%');
     root.setAttribute('aria-valuenow', String(progress));
