@@ -14,7 +14,9 @@
 | --- | --- | --- |
 | Home | `/` | ポートフォリオの概要と各ページへの案内 |
 | About | `/about.html` | プロフィール、関心分野、制作への姿勢 |
-| Projects | `/projects.html` | AI実験、Web制作、探究活動など |
+| Projects | `/projects.html` | AI実験、Web制作、探究活動、Gamesコレクションなど |
+| Games | `/games.html` | ECHOES OF THE ABYSSとCRYSTAL FACTORYをまとめたゲーム作品一覧 |
+| Games (English) | `/games-en.html` | Gamesコレクションページの英語版 |
 | Personal Website | `/projects/personal-website.html` | ポートフォリオの開発環境、使用ツール、開発ワークフロー |
 | Personal Website (English) | `/projects/personal-website-en.html` | Personal Website詳細ページの英語版 |
 | Human-like AI Research | `/projects/human-like-ai.html` | AIと人間の文章表現を比較する探究活動 |
@@ -50,6 +52,16 @@ Projects・Research・Journalを横断検索する、サイト共通の検索イ
 - **表示件数:** 最大20件
 
 旧 `/portfolio-search.html` へのアクセスはトップページへ転送されます。
+
+### Games Collection
+
+ゲーム作品をまとめて紹介する一覧ページです。Projectsからは個々のゲームカードを分けて掲載せず、Gamesへの案内カードを通じてアクセスします。
+
+- 日本語版 `/games.html` と英語版 `/games-en.html` を用意しています。
+- 現在、次の2作品を掲載しています。
+  - **ECHOES OF THE ABYSS:** 古代文明とSF要素が交差する2Dドット絵の探索型RPG。
+  - **CRYSTAL FACTORY:** クリスタル採掘と自動生産を楽しむピクセルアートのインクリメンタル・クリッカーゲーム。
+- 各作品の詳細ページとゲーム本体へのリンクを維持しています。
 
 ### ECHOES OF THE ABYSS
 
@@ -174,11 +186,15 @@ mysite/
 ├── index.html
 ├── about.html
 ├── projects.html
+├── games.html
+├── games-en.html
 ├── projects/
 │   ├── personal-website.html
 │   ├── personal-website-en.html
 │   ├── human-like-ai.html
 │   ├── human-like-ai-en.html
+│   ├── echoes-of-the-abyss.html
+│   ├── echoes-of-the-abyss-en.html
 │   ├── crystal-factory.html
 │   ├── crystal-factory-en.html
 │   └── troubleshooting.html
