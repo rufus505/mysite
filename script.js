@@ -68,38 +68,35 @@ document.addEventListener('DOMContentLoaded', () => {
           'This portfolio features works in progress as well as completed projects. I update each entry as it develops.'
         ],
         '.card .tag': [
-          'AI EXPERIMENT', 'WEB DEVELOPMENT', 'RESEARCH', 'GAME DEVELOPMENT', 'GAME DEVELOPMENT', 'WORLD BUILDING', 'RESEARCH NOTES', 'ENGINEERING INTEREST'
+          'AI EXPERIMENT', 'WEB DEVELOPMENT', 'RESEARCH', 'GAME COLLECTION', 'WORLD BUILDING', 'RESEARCH NOTES', 'ENGINEERING INTEREST'
         ],
         '.card .status': [
-          'EXPLORING', 'IN PROGRESS', 'IN PROGRESS', 'IN DEVELOPMENT', 'IN DEVELOPMENT', 'ONGOING IDEA', 'LEARNING', 'LEARNING THE BASICS'
+          'EXPLORING', 'IN PROGRESS', 'IN PROGRESS', '2 TITLES', 'ONGOING IDEA', 'LEARNING', 'LEARNING THE BASICS'
         ],
         '.card h3': [
           'Yuma AI — Personal AI Experiment',
           'Personal Website',
-          '人間っぽいAI、AIっぽい人間！？',
-          'ECHOES OF THE ABYSS',
-          'CRYSTAL FACTORY',
+          'Human-like AI, AI-like Humans!?',
+          'Games',
           'Xeros — Worldbuilding Universe',
           'Geopolitics Research Notes',
-          '故障診断と原因の切り分け'
+          'Troubleshooting and Root Cause Analysis'
         ],
         '.card .button': [
-          '夢馬AIを使う <span aria-hidden="true">↗</span>',
-          'Personal Websiteの詳細を見る <span aria-hidden="true">↗</span>',
-          '研究の詳細を見る <span aria-hidden="true">↗</span>',
-          'ゲームの詳細を見る <span aria-hidden="true">↗</span>',
-          'ゲームの詳細を見る <span aria-hidden="true">↗</span>',
-          '取り組みの詳細を見る <span aria-hidden="true">↗</span>'
+          'Use Yumeuma AI <span aria-hidden="true">↗</span>',
+          'View Personal Website details <span aria-hidden="true">↗</span>',
+          'View research <span aria-hidden="true">↗</span>',
+          'Explore games <span aria-hidden="true">↗</span>',
+          'View project details <span aria-hidden="true">↗</span>'
         ],
         '.card p': [
-          'Google ColabとHugging FaceでAIモデルを動かし、Hugging Face Spaces上の夢馬AIをWebサイトに埋め込んで公開しています。',
-          'Vercelで公開しているポートフォリオ。HTML/CSS/JavaScriptを使い、情報設計からデザイン、実装、改善まで自分で進めています。',
-          'AIと人間の文章表現はどのように似ていくのか。文章の特徴や相互作用に注目し、問いを立てて調査・発表する探究活動です。',
-          '「深淵に眠る記憶を探す、終わりなき冒険。」古代文明とSF要素が交差する2Dドット絵の探索型RPGを制作しています。',
-          'クリスタルを採掘し、施設を増設して生産を自動化するピクセルアートのクリッカーゲーム。セーブ、オフライン報酬、結晶進化などを実装しています。',
-          '超生命体Xerosと惑星Glaevaを中心に、独自の設定や歴史を組み立てるSF世界観プロジェクト。',
-          '台湾海峡、朝鮮半島、日本の安全保障など、国際情勢に関する情報を集め、複数の視点から整理する個人学習。',
-          '身近なデジタル機器の不具合をきっかけに、ソフトウェアとハードウェアの違い、仮説の立て方、検証の進め方に関心を持ちました。'
+          'Run AI models with Google Colab and Hugging Face, and publish Yumeuma AI embedded in a website through Hugging Face Spaces.',
+          'A portfolio published on Vercel. I independently handle information architecture, design, implementation, and ongoing improvements using HTML, CSS, and JavaScript.',
+          'An inquiry-based project exploring how AI and human writing styles resemble one another, through textual features and their interaction.',
+          'A collection of game projects, featuring the exploration RPG ECHOES OF THE ABYSS and the clicker game CRYSTAL FACTORY.',
+          'A science-fiction worldbuilding project centered on the superorganism Xeros and the planet Glaeva.',
+          'Independent study of international affairs, including the Taiwan Strait, the Korean Peninsula, and Japan’s security environment.',
+          'An interest in distinguishing software and hardware issues, forming hypotheses, and testing possible causes of digital-device problems.'
         ],
         '#research .section-intro': [
           '答えを覚えるだけでなく、「なぜそうなるのか」「別の見方はできないか」を考えるためのテーマです。',
@@ -243,6 +240,7 @@ document.addEventListener('DOMContentLoaded', () => {
       function applyTranslations(language) {
         const english = language === 'en';
         Object.entries(translations).forEach(([selector, japaneseValues]) => {
+          if (document.body.dataset.translationScope === 'games' && selector.startsWith('.card')) return;
           const values = english ? (englishTranslations[selector] || japaneseValues) : japaneseValues;
           document.querySelectorAll(selector).forEach((node, index) => {
             if (node.closest('[data-no-translate]')) return;
