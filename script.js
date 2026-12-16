@@ -300,32 +300,25 @@ document.addEventListener('DOMContentLoaded', () => {
           const english = ['HTML / CSS', 'JavaScript', 'Python', 'Generative AI / LLMs', 'History of Mathematics / Proofs', 'World History', 'International Affairs', 'Korean'];
           node.textContent = (language === 'en' ? english : japanese)[index];
         });
-        document.querySelectorAll('.card .card-meta').forEach((meta, index) => {
-          const english = [
+        // Project cards have a fixed, documented order. Games collection pages use their own
+        // Japanese/English documents and must not inherit this Projects-only metadata mapping.
+        if (document.body.dataset.translationScope !== 'games') {
+          const projectMeta = [
             ['Python', 'Hugging Face', 'LLM'],
-            ['HTML', 'CSS', 'JavaScript', 'Vercel'],
+            ['HTML', 'CSS', 'JavaScript', 'Vercel', 'Hugging Face', 'etc.'],
             ['Generative AI', 'Writing', 'Research'],
-            ['Phaser 3', 'TypeScript', 'Vite', '2D RPG'],
-            ['Phaser 3', 'JavaScript', 'Vite', 'Incremental Game'],
+            ['Game Development', 'Phaser 3', 'Interactive'],
             ['Sci-Fi', 'Writing', 'Worldbuilding'],
             ['Geopolitics', 'History', 'Security'],
             ['Troubleshooting', 'Systems', 'Engineering']
           ];
-          const japanese = [
-            ['Python', 'Hugging Face', 'LLM'],
-            ['HTML', 'CSS', 'JavaScript', 'Vercel'],
-            ['Generative AI', 'Writing', 'Research'],
-            ['Phaser 3', 'TypeScript', 'Vite', '2D RPG'],
-            ['Phaser 3', 'JavaScript', 'Vite', 'Incremental Game'],
-            ['Sci-Fi', 'Writing', 'Worldbuilding'],
-            ['Geopolitics', 'History', 'Security'],
-            ['Troubleshooting', 'Systems', 'Engineering']
-          ];
-          meta.querySelectorAll('span').forEach((span, i) => {
-            const technologies = (language === 'en' ? english : japanese)[index] || [];
-            if (technologies[i]) span.textContent = technologies[i];
+          document.querySelectorAll('#projects .card .card-meta').forEach((meta, index) => {
+            meta.querySelectorAll('span').forEach((span, i) => {
+              const technologies = projectMeta[index] || [];
+              if (technologies[i]) span.textContent = technologies[i];
+            });
           });
-        });
+        }
       }
       function setLanguage(language) {
         const english = language === 'en';
