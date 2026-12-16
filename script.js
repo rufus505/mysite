@@ -68,17 +68,16 @@ document.addEventListener('DOMContentLoaded', () => {
           'This portfolio features works in progress as well as completed projects. I update each entry as it develops.'
         ],
         '.card .tag': [
-          'AI EXPERIMENT', 'WEB DEVELOPMENT', 'RESEARCH', 'GAME DEVELOPMENT', 'GAME DEVELOPMENT', 'WORLD BUILDING', 'RESEARCH NOTES', 'ENGINEERING INTEREST'
+          'AI EXPERIMENT', 'WEB DEVELOPMENT', 'RESEARCH', 'GAME COLLECTION', 'WORLD BUILDING', 'RESEARCH NOTES', 'ENGINEERING INTEREST'
         ],
         '.card .status': [
-          'EXPLORING', 'IN PROGRESS', 'IN PROGRESS', 'IN DEVELOPMENT', 'IN DEVELOPMENT', 'ONGOING IDEA', 'LEARNING', 'LEARNING THE BASICS'
+          'EXPLORING', 'IN PROGRESS', 'IN PROGRESS', '2 TITLES', 'ONGOING IDEA', 'LEARNING', 'LEARNING THE BASICS'
         ],
         '.card h3': [
-          'Yuma AI — Personal AI Experiment',
+          '夢馬AI — Personal AI Experiment',
           'Personal Website',
           '人間っぽいAI、AIっぽい人間！？',
-          'ECHOES OF THE ABYSS',
-          'CRYSTAL FACTORY',
+          'Games',
           'Xeros — Worldbuilding Universe',
           'Geopolitics Research Notes',
           '故障診断と原因の切り分け'
@@ -87,16 +86,14 @@ document.addEventListener('DOMContentLoaded', () => {
           '夢馬AIを使う <span aria-hidden="true">↗</span>',
           'Personal Websiteの詳細を見る <span aria-hidden="true">↗</span>',
           '研究の詳細を見る <span aria-hidden="true">↗</span>',
-          'ゲームの詳細を見る <span aria-hidden="true">↗</span>',
-          'ゲームの詳細を見る <span aria-hidden="true">↗</span>',
+          'ゲーム一覧を見る <span aria-hidden="true">↗</span>',
           '取り組みの詳細を見る <span aria-hidden="true">↗</span>'
         ],
         '.card p': [
           'Google ColabとHugging FaceでAIモデルを動かし、Hugging Face Spaces上の夢馬AIをWebサイトに埋め込んで公開しています。',
-          'Vercelで公開しているポートフォリオ。HTML/CSS/JavaScriptを使い、情報設計からデザイン、実装、改善まで自分で進めています。',
+          'Vercelで公開している個人ポートフォリオ。HTML/CSS/JavaScriptを使い、情報設計からデザイン、実装、公開後の改善まで一貫して取り組んでいます。',
           'AIと人間の文章表現はどのように似ていくのか。文章の特徴や相互作用に注目し、問いを立てて調査・発表する探究活動です。',
-          '「深淵に眠る記憶を探す、終わりなき冒険。」古代文明とSF要素が交差する2Dドット絵の探索型RPGを制作しています。',
-          'クリスタルを採掘し、施設を増設して生産を自動化するピクセルアートのクリッカーゲーム。セーブ、オフライン報酬、結晶進化などを実装しています。',
+          'ゲーム制作プロジェクトをまとめたページです。探索型RPGのECHOES OF THE ABYSSと、クリッカーゲームのCRYSTAL FACTORYを紹介しています。',
           '超生命体Xerosと惑星Glaevaを中心に、独自の設定や歴史を組み立てるSF世界観プロジェクト。',
           '台湾海峡、朝鮮半島、日本の安全保障など、国際情勢に関する情報を集め、複数の視点から整理する個人学習。',
           '身近なデジタル機器の不具合をきっかけに、ソフトウェアとハードウェアの違い、仮説の立て方、検証の進め方に関心を持ちました。'
@@ -172,32 +169,29 @@ document.addEventListener('DOMContentLoaded', () => {
         ],
         '.principle': ['Go beyond knowing: explore, experiment, create, and reflect.'],
         '#projects .section-intro': ['This portfolio features works in progress as well as completed projects. I update each entry as it develops.'],
-        '.card .tag': ['AI EXPERIMENT', 'WEB DEVELOPMENT', 'RESEARCH', 'GAME DEVELOPMENT', 'GAME DEVELOPMENT', 'WORLDBUILDING', 'RESEARCH NOTES', 'ENGINEERING INTEREST'],
-        '.card .status': ['EXPLORING', 'IN PROGRESS', 'IN PROGRESS', 'IN DEVELOPMENT', 'IN DEVELOPMENT', 'ONGOING IDEA', 'LEARNING', 'LEARNING THE BASICS'],
+        '.card .tag': ['AI EXPERIMENT', 'WEB DEVELOPMENT', 'RESEARCH', 'GAME COLLECTION', 'WORLDBUILDING', 'RESEARCH NOTES', 'ENGINEERING INTEREST'],
+        '.card .status': ['EXPLORING', 'IN PROGRESS', 'IN PROGRESS', '2 TITLES', 'ONGOING IDEA', 'LEARNING', 'LEARNING THE BASICS'],
         '.card h3': [
           'Yuma AI — Personal AI Experiment',
           'Personal Website',
           'Human-like AI, AI-like Humans!?',
-          'ECHOES OF THE ABYSS',
-          'CRYSTAL FACTORY',
+          'Games',
           'Xeros — Worldbuilding Universe',
           'Geopolitics Research Notes',
           'Troubleshooting and Root Cause Analysis'
         ],
         '.card .button': [
           'Use Yumeuma AI <span aria-hidden="true">↗</span>',
-          'View project details <span aria-hidden="true">↗</span>',
+          'View Personal Website details <span aria-hidden="true">↗</span>',
           'View research <span aria-hidden="true">↗</span>',
-          'View game details <span aria-hidden="true">↗</span>',
-          'View game details <span aria-hidden="true">↗</span>',
-          'View project <span aria-hidden="true">↗</span>'
+          'Explore games <span aria-hidden="true">↗</span>',
+          'View project details <span aria-hidden="true">↗</span>'
         ],
         '.card p': [
-          'An AI project using Google Colab and Hugging Face. The Yuma AI demo is now embedded in this portfolio through Hugging Face Spaces.',
-          'A portfolio hosted on Vercel. I work on its information architecture, design, implementation, and improvements using HTML, CSS, and JavaScript.',
-          'How are AI-generated and human-written texts becoming similar? This research project explores writing characteristics and interaction through investigation and presentation.',
-          'An endless adventure in search of memories sleeping in the abyss. A 2D pixel-art exploration RPG blending dark fantasy, ancient civilizations, and science fiction.',
-          'A pixel-art incremental clicker game about mining crystals, expanding automated production, and evolving your crystal through lifetime milestones.',
+          'An AI project using Google Colab and Hugging Face. The Yumeuma AI demo is embedded in this portfolio through Hugging Face Spaces.',
+          'A portfolio hosted on Vercel. I independently work on its information architecture, design, implementation, and ongoing improvements using HTML, CSS, and JavaScript.',
+          'An inquiry-based project exploring how AI and human writing styles resemble one another through textual features and their interaction.',
+          'A collection of game projects, featuring the exploration RPG ECHOES OF THE ABYSS and the clicker game CRYSTAL FACTORY.',
           'A science-fiction universe built around the super-organism Xeros and the planet Glaeva, with original settings and history.',
           'Independent study of international affairs, including the Taiwan Strait, the Korean Peninsula, and Japan’s security environment, organized from multiple perspectives.',
           'A malfunction in a familiar digital device sparked my interest in the differences between software and hardware, forming hypotheses, and testing possible causes.'
@@ -243,6 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
       function applyTranslations(language) {
         const english = language === 'en';
         Object.entries(translations).forEach(([selector, japaneseValues]) => {
+          if (document.body.dataset.translationScope === 'games' && selector.startsWith('.card')) return;
           const values = english ? (englishTranslations[selector] || japaneseValues) : japaneseValues;
           document.querySelectorAll(selector).forEach((node, index) => {
             if (node.closest('[data-no-translate]')) return;
@@ -305,32 +300,25 @@ document.addEventListener('DOMContentLoaded', () => {
           const english = ['HTML / CSS', 'JavaScript', 'Python', 'Generative AI / LLMs', 'History of Mathematics / Proofs', 'World History', 'International Affairs', 'Korean'];
           node.textContent = (language === 'en' ? english : japanese)[index];
         });
-        document.querySelectorAll('.card .card-meta').forEach((meta, index) => {
-          const english = [
+        // Project cards have a fixed, documented order. Games collection pages use their own
+        // Japanese/English documents and must not inherit this Projects-only metadata mapping.
+        if (document.body.dataset.translationScope !== 'games') {
+          const projectMeta = [
             ['Python', 'Hugging Face', 'LLM'],
-            ['HTML', 'CSS', 'JavaScript', 'Vercel'],
+            ['HTML', 'CSS', 'JavaScript', 'Vercel', 'Hugging Face', 'etc.'],
             ['Generative AI', 'Writing', 'Research'],
-            ['Phaser 3', 'TypeScript', 'Vite', '2D RPG'],
-            ['Phaser 3', 'JavaScript', 'Vite', 'Incremental Game'],
+            ['Game Development', 'Phaser 3', 'Interactive'],
             ['Sci-Fi', 'Writing', 'Worldbuilding'],
             ['Geopolitics', 'History', 'Security'],
             ['Troubleshooting', 'Systems', 'Engineering']
           ];
-          const japanese = [
-            ['Python', 'Hugging Face', 'LLM'],
-            ['HTML', 'CSS', 'JavaScript', 'Vercel'],
-            ['Generative AI', 'Writing', 'Research'],
-            ['Phaser 3', 'TypeScript', 'Vite', '2D RPG'],
-            ['Phaser 3', 'JavaScript', 'Vite', 'Incremental Game'],
-            ['Sci-Fi', 'Writing', 'Worldbuilding'],
-            ['Geopolitics', 'History', 'Security'],
-            ['Troubleshooting', 'Systems', 'Engineering']
-          ];
-          meta.querySelectorAll('span').forEach((span, i) => {
-            const technologies = (language === 'en' ? english : japanese)[index] || [];
-            if (technologies[i]) span.textContent = technologies[i];
+          document.querySelectorAll('#projects .card .card-meta').forEach((meta, index) => {
+            meta.querySelectorAll('span').forEach((span, i) => {
+              const technologies = projectMeta[index] || [];
+              if (technologies[i]) span.textContent = technologies[i];
+            });
           });
-        });
+        }
       }
       function setLanguage(language) {
         const english = language === 'en';
