@@ -98,8 +98,43 @@
     });
     $(id).addEventListener("change", render);
   });
-  $("downloadPng").addEventListener("click", () => qr && qr.download({name:"qr-code",extension:"png"}));
-  $("downloadSvg").addEventListener("click", () => qr && qr.download({name:"qr-code",extension:"svg"}));
+  async function downloadQr(extension) {
+    const button = extension === "png" ? $("downloadPng") : $("downloadSvg");
+    const status = $("downloadStatus");
+    if (!qr || button.disabled) return;
+    const originalLabel = button.innerHTML;
+    button.disabled = true;
+    $("downloadPng").disabled = true;
+    $("downloadSvg").disabled = true;
+    status.textContent = language === "en" ? "Preparing your file…" : "ファイルを準備しています…";
+    try {
+      // Generate a Blob directly, then trigger a browser download. This is more
+      // reliable across Safari and Chromium than the library's built-in downloader.
+      const blob = await qr.getRawData(extension);
+      if (!(blob instanceof Blob) || blob.size === 0) throw new Error("Empty QR export");
+      const objectUrl = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = objectUrl;
+      link.download = "qr-code." + extension;
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 30000);
+      status.textContent = language === "en" ? "Download started: qr-code." + extension : "ダウンロードを開始しました：qr-code." + extension;
+    } catch (error) {
+      console.error("QR export failed:", error);
+      status.textContent = language === "en"
+        ? "Could not export the file. Please try again or check your browser's download settings."
+        : "ファイルを保存できませんでした。もう一度試すか、ブラウザのダウンロード設定を確認してください。";
+    } finally {
+      $("downloadPng").disabled = false;
+      $("downloadSvg").disabled = false;
+      button.innerHTML = originalLabel;
+    }
+  }
+  $("downloadPng").addEventListener("click", () => downloadQr("png"));
+  $("downloadSvg").addEventListener("click", () => downloadQr("svg"));
   $("resetQr").addEventListener("click", reset);
   document.querySelectorAll("[data-language-choice]").forEach((button) => button.addEventListener("click", () => {
     applyLanguage(button.dataset.languageChoice);
