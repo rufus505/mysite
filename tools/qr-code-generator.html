@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e1b">
+  <meta name="author" content="Yuma Eto">
+  <meta name="description" content="URLやテキストからQRコードを生成。色・ドット・角の形をカスタマイズしてPNG・SVGで保存できます。">
+  <link rel="canonical" href="https://mysite-rho-azure.vercel.app/tools/qr-code-generator.html">
+  <title>QR Code Generator | Yuma Eto</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yuma Eto">
+  <meta property="og:title" content="QR Code Generator | Yuma Eto">
+  <meta property="og:description" content="Create and customize QR codes from text or URLs. Export as PNG or SVG.">
+  <meta property="og:url" content="https://mysite-rho-azure.vercel.app/tools/qr-code-generator.html">
+  <link rel="icon" href="../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../style.min.css">
+  <link rel="stylesheet" href="./qr-code-generator.css">
+  <script src="../script.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.9.2/lib/qr-code-styling.js" defer></script>
+  <script src="./qr-code-generator.js" defer></script>
+</head>
+<body data-page="tools" data-title-ja="QR Code Generator | Yuma Eto" data-title-en="QR Code Generator | Yuma Eto">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header class="topbar" id="topbar">
+    <nav class="container nav-wrap" aria-label="メインナビゲーション">
+      <a class="brand" href="../" aria-label="ホーム">YE<span>.</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../" data-nav="home">ホーム</a></li>
+        <li><a href="../about.html" data-nav="about">About</a></li>
+        <li><a href="../projects.html" data-nav="projects">Projects</a></li>
+        <li><a href="../research.html" data-nav="research">Research</a></li>
+        <li><a href="../learning.html" data-nav="learning">Learning</a></li>
+        <li><a href="../journal.html" data-nav="journal">Journal</a></li>
+        <li><a href="../yumeuma-ai.html" data-nav="ai">夢馬AI</a></li>
+        <li><a href="../feedback.html" data-nav="feedback">Feedback</a></li>
+        <li><a href="./qr-code-generator.html" aria-current="page">QR Code Generator</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="settings-toggle" id="settingsToggle" type="button" aria-label="設定を開く" aria-expanded="false" aria-controls="settingsPanel"><img src="../settings-icon.png" width="24" height="24" alt="" aria-hidden="true"></button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="navLinks">☰</button>
+      </div>
+    </nav>
+  </header>
+  <div class="settings-backdrop" id="settingsBackdrop" hidden></div>
+  <aside class="settings-panel" id="settingsPanel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="settingsTitle" tabindex="-1">
+    <div class="settings-header">
+      <div><span class="settings-kicker mono">PREFERENCES</span><h2 id="settingsTitle">Settings</h2></div>
+      <button class="settings-close" id="settingsClose" type="button" aria-label="設定を閉じる">×</button>
+    </div>
+    <div class="settings-content">
+      <section class="setting-group" aria-labelledby="themeLabel">
+        <h3 id="themeLabel">Theme</h3>
+        <div class="setting-options" role="group" aria-label="Theme">
+          <button class="setting-option" type="button" data-theme-choice="light"><span class="option-icon">☼</span>Light<span class="option-check">✓</span></button>
+          <button class="setting-option" type="button" data-theme-choice="dark"><span class="option-icon">☾</span>Dark<span class="option-check">✓</span></button>
+        </div>
+      </section>
+      <section class="setting-group" aria-labelledby="languageLabel">
+        <h3 id="languageLabel">Language</h3>
+        <div class="setting-options" role="group" aria-label="Language">
+          <button class="setting-option" type="button" data-language-choice="ja"><span class="option-icon language-icon">あ</span>日本語<span class="option-check">✓</span></button>
+          <button class="setting-option" type="button" data-language-choice="en"><span class="option-icon language-icon">A</span>English<span class="option-check">✓</span></button>
+        </div>
+      </section>
+    </div>
+    <div class="settings-footer mono">YUMA ETO <span>·</span> SETTINGS</div>
+  </aside>
+
+  <main id="main" class="qr-page">
+    <div class="page-intro container">
+      <div class="eyebrow">TOOLS / GENERATOR</div>
+      <h1 data-i18n="title">QR Code Generator<span>.</span></h1>
+      <p data-i18n="intro">URLや文章からQRコードを作成。デザインを自由にカスタマイズできます。</p>
+    </div>
+
+    <section class="container qr-workspace" aria-label="QR code generator">
+      <div class="qr-controls">
+        <section class="qr-panel">
+          <div class="qr-panel-heading"><span class="qr-step">01</span><div><h2 data-i18n="contentTitle">内容</h2><p data-i18n="contentDesc">QRコードにしたいURLまたは文章を入力してください。</p></div></div>
+          <label class="qr-label" for="qrText" data-i18n="inputLabel">URL / テキスト</label>
+          <textarea id="qrText" rows="4" maxlength="2500" placeholder="https://example.com" data-i18n-placeholder="inputPlaceholder"></textarea>
+          <div class="qr-input-meta"><span id="inputHint" data-i18n="inputHint">最大2,500文字</span><span id="charCount">0 / 2500</span></div>
+          <p class="qr-error" id="qrError" role="alert" hidden></p>
+        </section>
+
+        <section class="qr-panel">
+          <div class="qr-panel-heading"><span class="qr-step">02</span><div><h2 data-i18n="designTitle">デザイン</h2><p data-i18n="designDesc">形や色を組み合わせて、自分好みに調整できます。</p></div></div>
+          <div class="qr-field-grid">
+            <div class="qr-field"><label class="qr-label" for="dotStyle" data-i18n="dotStyle">ドットの形</label><select id="dotStyle"><option value="square">Square</option><option value="dots">Dots</option><option value="rounded" selected>Rounded</option><option value="classy">Classy</option><option value="classy-rounded">Classy rounded</option><option value="extra-rounded">Extra rounded</option></select></div>
+            <div class="qr-field"><label class="qr-label" for="cornerStyle" data-i18n="cornerStyle">角の形</label><select id="cornerStyle"><option value="square">Square</option><option value="dot">Dot</option><option value="extra-rounded" selected>Rounded</option></select></div>
+          </div>
+          <div class="qr-field-grid qr-colors">
+            <div class="qr-field"><label class="qr-label" for="foreground" data-i18n="foreground">前景色</label><div class="qr-color-control"><input id="foreground" type="color" value="#142238"><output for="foreground" id="foregroundValue">#142238</output></div></div>
+            <div class="qr-field"><label class="qr-label" for="background" data-i18n="background">背景色</label><div class="qr-color-control"><input id="background" type="color" value="#ffffff"><output for="background" id="backgroundValue">#FFFFFF</output></div></div>
+          </div>
+          <div class="qr-field">
+            <label class="qr-label" for="fillStyle" data-i18n="fillStyle">塗り方</label>
+            <select id="fillStyle"><option value="solid" data-i18n="solid">単色</option><option value="gradient" data-i18n="gradient">グラデーション</option></select>
+          </div>
+          <div class="qr-field-grid" id="gradientFields" hidden>
+            <div class="qr-field"><label class="qr-label" for="gradientEnd" data-i18n="gradientEnd">グラデーション終点</label><input id="gradientEnd" type="color" value="#4285f4"></div>
+            <div class="qr-field"><label class="qr-label" for="gradientAngle" data-i18n="gradientAngle">角度</label><select id="gradientAngle"><option value="0">0°</option><option value="45">45°</option><option value="90" selected>90°</option><option value="135">135°</option><option value="180">180°</option></select></div>
+          </div>
+          <div class="qr-field">
+            <div class="qr-range-heading"><label class="qr-label" for="qrSize" data-i18n="size">出力サイズ</label><output id="sizeValue" for="qrSize">512 px</output></div>
+            <input id="qrSize" type="range" min="128" max="1024" step="32" value="512">
+            <div class="qr-range-ends"><span>128 px</span><span>1024 px</span></div>
+          </div>
+          <div class="qr-field">
+            <label class="qr-label" for="errorLevel" data-i18n="errorLevel">誤り訂正レベル</label>
+            <select id="errorLevel"><option value="L">L — 低</option><option value="M">M — 標準</option><option value="Q">Q — 高</option><option value="H" selected>H — 最高</option></select>
+            <p class="qr-help" data-i18n="errorHelp">高いほど一部が隠れたり汚れたりしても読み取りやすくなりますが、QRコードは複雑になります。</p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="qr-preview-panel">
+        <div class="qr-preview-heading"><div><span class="qr-step">03</span><h2 data-i18n="previewTitle">プレビュー</h2></div><span class="qr-live"><i></i><span data-i18n="live">LIVE</span></span></div>
+        <div class="qr-preview-stage"><div id="qrPreview" class="qr-preview" aria-label="Generated QR code"><div class="qr-placeholder" data-i18n="placeholder">内容を入力すると<br>ここにQRコードが表示されます</div></div></div>
+        <p class="qr-preview-note" data-i18n="previewNote">ダウンロード前に、実際の端末で読み取れることを確認してください。</p>
+        <div class="qr-downloads">
+          <button type="button" id="downloadPng" class="qr-download qr-primary" disabled><span>↓</span> PNG</button>
+          <button type="button" id="downloadSvg" class="qr-download" disabled><span>↓</span> SVG</button>
+        </div>
+        <p class="qr-download-status" id="downloadStatus" role="status" aria-live="polite"></p>
+        <button type="button" id="resetQr" class="qr-reset" data-i18n="reset">設定をリセット</button>
+        <div class="qr-privacy"><span aria-hidden="true">◈</span><p data-i18n="privacy">入力した内容はこのブラウザ内で処理され、当サイトのサーバーには送信されません。</p></div>
+      </aside>
+    </section>
+    <footer class="container qr-footer"><span>YUMA ETO / TOOLS</span><a href="../">← <span data-i18n="backHome">ホームへ戻る</span></a></footer>
+  </main>
+</body>
+</html>
