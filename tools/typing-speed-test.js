@@ -1,7 +1,7 @@
 (() => {
 const $=id=>document.getElementById(id), STORE="mysiteTypingHistoryV1";
 const phrases={
-ja:[["きょうもあたらしいことをまなんでいこう","kyoumoatarashiikotowomanandeikou"],["ちいさなつみかさねが大きな力になる","chiisanatsumikasanegaooinachikaraninaru"],["じぶんのかんがえをことばにしてつたえる","jibunnokangaewokotobaninishitsutaeru"],["しらないことをしらべるのはたのしい","shiranaikotowoshiraberunohatanoshii"],["まちがいからまなび次の一歩につなげよう","machigai karamanabitsuginोipponitsunageyou".replaceAll(" ","")]],
+ja:[["きょうもあたらしいことをまなんでいこう","kyoumoatarashiikotowomanandeikou"],["ちいさなつみかさねがおおきなちからになる","chiisanatsumikasanegaoookinachikaraninaru"],["じぶんのかんがえをことばにしてつたえる","jibunnokangaewokotobaninishitsutaeru"],["しらないことをしらべるのはたのしい","shiranaikotowoshiraberunohatanoshii"],["まちがいからまなびつぎのいっぽにつなげよう","machigaikaranamanabitsuginoipponitsunageyou"]],
 en:[["Curiosity turns questions into new discoveries.","Curiosityturnsquestionsintonewdiscoveries."],["Small steps every day lead to meaningful progress.","Smallsteps everydaylead tomeaningfulprogress.".replaceAll(" ","")],["Practice with focus and let your skills grow.","Practicewithfocusand letyourskillsgrow.".replaceAll(" ","")],["Learning begins when we ask better questions.","Learningbeginswhenweaskbetterquestions."]]
 };
 const dict={
