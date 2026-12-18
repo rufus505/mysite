@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080e1b">
+<meta name="author" content="Yuma Eto"><meta name="description" content="日本語・英語のタイピング速度と正確率を測定し、過去の記録をブラウザに保存できるTyping Speed Test。">
+<link rel="canonical" href="https://mysite-rho-azure.vercel.app/tools/typing-speed-test.html">
+<title>Typing Speed Test | Yuma Eto</title><meta property="og:type" content="website"><meta property="og:site_name" content="Yuma Eto"><meta property="og:title" content="Typing Speed Test | Yuma Eto"><meta property="og:description" content="日本語・英語のタイピング速度と正確率を測定。"><meta property="og:url" content="https://mysite-rho-azure.vercel.app/tools/typing-speed-test.html">
+<link rel="icon" href="../favicon.png" type="image/png"><link rel="stylesheet" href="../style.min.css"><link rel="stylesheet" href="./typing-speed-test.css">
+<script src="../script.js" defer></script><script src="./typing-speed-test.js" defer></script>
+</head>
+<body data-page="tools" data-title-ja="Typing Speed Test | Yuma Eto" data-title-en="Typing Speed Test | Yuma Eto">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="topbar" id="topbar"><nav class="container nav-wrap" aria-label="メインナビゲーション">
+<a class="brand" href="../" aria-label="ホーム">YE<span>.</span></a>
+<ul class="nav-links" id="navLinks"><li><a href="../" data-nav="home">ホーム</a></li><li><a href="../about.html" data-nav="about">About</a></li><li><a href="../projects.html" data-nav="projects">Projects</a></li><li><a href="../research.html" data-nav="research">Research</a></li><li><a href="../learning.html" data-nav="learning">Learning</a></li><li><a href="../journal.html" data-nav="journal">Journal</a></li><li><a href="../yumeuma-ai.html" data-nav="ai">夢馬AI</a></li><li><a href="../feedback.html" data-nav="feedback">Feedback</a></li></ul>
+<div class="nav-actions"><button class="settings-toggle" id="settingsToggle" type="button" aria-label="設定を開く" aria-expanded="false" aria-controls="settingsPanel"><img src="../settings-icon.png" width="24" height="24" alt="" aria-hidden="true"></button><button class="menu-toggle" id="menuToggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="navLinks">☰</button></div>
+</nav></header>
+<div class="settings-backdrop" id="settingsBackdrop" hidden></div><aside class="settings-panel" id="settingsPanel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="settingsTitle" tabindex="-1"><div class="settings-header"><div><span class="settings-kicker mono">PREFERENCES</span><h2 id="settingsTitle">Settings</h2></div><button class="settings-close" id="settingsClose" type="button" aria-label="設定を閉じる">×</button></div><div class="settings-content"><section class="setting-group" aria-labelledby="themeLabel"><h3 id="themeLabel">Theme</h3><div class="setting-options" role="group" aria-label="Theme"><button class="setting-option" type="button" data-theme-choice="light"><span class="option-icon">☼</span>Light<span class="option-check">✓</span></button><button class="setting-option" type="button" data-theme-choice="dark"><span class="option-icon">☾</span>Dark<span class="option-check">✓</span></button></div></section><section class="setting-group" aria-labelledby="languageLabel"><h3 id="languageLabel">Language</h3><div class="setting-options" role="group" aria-label="Language"><button class="setting-option" type="button" data-language-choice="ja"><span class="option-icon language-icon">あ</span>日本語<span class="option-check">✓</span></button><button class="setting-option" type="button" data-language-choice="en"><span class="option-icon language-icon">A</span>English<span class="option-check">✓</span></button></div></section></div><div class="settings-footer mono">YUMA ETO <span>·</span> SETTINGS</div></aside>
+<main id="main" class="typing-page">
+<div class="page-intro container"><div class="eyebrow">TOOLS / PERFORMANCE</div><h1 data-i18n="title">Typing Speed Test<span>.</span></h1><p data-i18n="intro">タイピング速度と正確率を測定して、成長を記録しよう。</p></div>
+<section class="container typing-workspace">
+<div class="typing-toolbar">
+<div class="mode-switch" role="group" aria-label="Language mode"><button type="button" class="mode-btn active" data-mode="ja">日本語</button><button type="button" class="mode-btn" data-mode="en">English</button></div>
+<div class="duration-switch" role="group" aria-label="Test duration"><button type="button" data-duration="15">15s</button><button type="button" class="active" data-duration="30">30s</button><button type="button" data-duration="60">60s</button><button type="button" data-duration="120">120s</button></div>
+</div>
+<div class="typing-stats">
+<div class="typing-stat"><span data-i18n="timeLeft">残り時間</span><strong id="timeLeft">30</strong><small>s</small></div>
+<div class="typing-stat"><span data-i18n="speed">速度</span><strong id="liveSpeed">0</strong><small id="speedUnit">文字/分</small></div>
+<div class="typing-stat"><span data-i18n="accuracy">正確率</span><strong id="liveAccuracy">100</strong><small>%</small></div>
+<div class="typing-stat"><span data-i18n="errors">ミス</span><strong id="liveErrors">0</strong><small data-i18n="count">回</small></div>
+</div>
+<div class="typing-panel">
+<div class="typing-panel-head"><span class="typing-kicker" data-i18n="promptLabel">TYPE THE TEXT BELOW</span><span id="testStatus" role="status" data-i18n="ready">準備完了</span></div>
+<div id="promptText" class="prompt-text" aria-label="Typing prompt"></div>
+<p id="romajiHint" class="romaji-hint"></p>
+<label class="sr-only" for="typingInput" data-i18n="inputLabel">ここに入力</label>
+<textarea id="typingInput" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="クリックして入力を開始…" disabled></textarea>
+<div class="typing-actions"><button type="button" class="button primary" id="startButton" data-i18n="start">スタート</button><button type="button" class="button secondary" id="resetButton" data-i18n="reset">リセット</button></div>
+<p class="typing-help" data-i18n="help">スタート後、入力欄にフォーカスしてタイピングしてください。最初のキー入力で計測が始まります。</p>
+</div>
+<div class="result-panel" id="resultPanel" hidden><div class="result-heading"><span class="typing-kicker" data-i18n="resultLabel">TEST RESULT</span><h2 data-i18n="finished">測定完了！</h2></div><div class="result-grid"><div><span data-i18n="finalSpeed">タイピング速度</span><strong id="finalSpeed">0</strong><small id="finalUnit">文字/分</small></div><div><span data-i18n="finalAccuracy">正確率</span><strong id="finalAccuracy">100%</strong></div><div><span data-i18n="finalErrors">ミスタイプ</span><strong id="finalErrors">0</strong></div></div><button type="button" class="button primary" id="againButton" data-i18n="again">もう一度挑戦</button></div>
+</section>
+<section class="container history-section"><div class="section-heading"><span class="section-index">02</span><h2 data-i18n="historyTitle">記録・履歴</h2><div class="heading-line"></div></div><div class="history-summary"><div><span data-i18n="best">最高速度</span><strong id="bestScore">—</strong></div><div><span data-i18n="average">平均速度</span><strong id="averageScore">—</strong></div><div><span data-i18n="tests">測定回数</span><strong id="testCount">0</strong></div></div><div class="history-table-wrap"><table class="history-table"><thead><tr><th data-i18n="date">日時</th><th data-i18n="language">言語</th><th data-i18n="recordSpeed">速度</th><th data-i18n="recordAccuracy">正確率</th><th data-i18n="duration">時間</th></tr></thead><tbody id="historyRows"><tr><td colspan="5" class="empty-history" data-i18n="empty">まだ記録がありません。</td></tr></tbody></table></div><button type="button" id="clearHistory" class="clear-history" data-i18n="clear">履歴をすべて削除</button></section>
+<p class="typing-privacy container" data-i18n="privacy">記録はこのブラウザのlocalStorageに保存されます。サーバーには送信されません。</p>
+<footer class="container typing-footer"><a href="../">← <span data-i18n="home">ホームへ戻る</span></a><span>TOOLS / TYPING SPEED TEST</span></footer>
+</main></body></html>
