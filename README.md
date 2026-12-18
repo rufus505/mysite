@@ -164,7 +164,7 @@ Command Paletteは検索専用エンジンを使用します。LLMの読み込�
 - **Formspree:** フィードバックフォームの受付
 - **Hugging Face Spaces:** 夢馬AIの実行・公開環境
 - **Gradio:** 夢馬AIのチャットインターフェース
-- **Qwen3-4B-Instruct-2507:** 夢馬AIで使用している言語モデル
+- **Qwen2.5-3B-Instruct:** 夢馬AIで使用している言語モデル
 - **Google Search Console:** サイト所有権の確認、サイトマップ送信、検索インデックス状況の確認
 - **Google Fonts:** Webフォント
 
