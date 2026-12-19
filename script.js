@@ -291,6 +291,17 @@ document.addEventListener('DOMContentLoaded', () => {
           });
         }
 
+        const recommendedCard = document.querySelector('.recommended-card');
+        if (recommendedCard) {
+          const copy = language === 'en'
+            ? { badge: 'RECOMMENDED', title: 'New here? Start with About.', description: 'Get to know my interests and how I approach learning, research, and creating.', link: 'Read my profile' }
+            : { badge: 'おすすめ', title: '初めての方へ', description: 'まずはAboutで、夢馬の興味や学び・制作への取り組みを紹介します。', link: 'プロフィールを見る' };
+          recommendedCard.querySelector('[data-recommended-badge]').textContent = copy.badge;
+          recommendedCard.querySelector('[data-recommended-title]').textContent = copy.title;
+          recommendedCard.querySelector('[data-recommended-description]').textContent = copy.description;
+          recommendedCard.querySelector('[data-recommended-link]').textContent = copy.link;
+        }
+
         // Content that is intentionally identical in both languages remains unchanged.
         document.querySelectorAll('.fact span').forEach((node, index) => {
           node.textContent = ['TECHNOLOGY', 'LOGIC & PROOFS', 'PAST & SOCIETY', 'IMAGINATION'][index];
