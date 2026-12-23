@@ -4,7 +4,7 @@
 <meta name="author" content="Yuma Eto"><meta name="description" content="Yuma Etoのmysiteへのご意見、ご感想、不具合報告、機能提案を送信できます。">
 <link rel="canonical" href="https://mysite-rho-azure.vercel.app/feedback.html"><title>Feedback | Yuma Eto — ご意見・不具合報告</title>
 <meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="Yuma Eto | Portfolio"><meta property="og:title" content="Feedback | Yuma Eto"><meta property="og:description" content="サイトへのご意見、ご感想、不具合報告、機能提案をお寄せください。"><meta property="og:url" content="https://mysite-rho-azure.vercel.app/feedback.html"><meta property="og:image" content="https://mysite-rho-azure.vercel.app/ogp.svg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="./favicon.png" type="image/png"><link rel="stylesheet" href="./style.min.css"><link rel="stylesheet" href="./feedback.css"><script src="./script.js" defer></script><script src="./feedback.js" defer></script>
+<link rel="icon" href="./favicon.png" type="image/png"><link rel="stylesheet" href="./style.min.css"><link rel="stylesheet" href="./feedback.css"><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><script src="./script.js" defer></script><script src="./feedback.js" defer></script>
 </head><body data-page="feedback" data-title-ja="Feedback | Yuma Eto — ご意見・不具合報告" data-title-en="Feedback | Yuma Eto">
 <a class="skip-link" href="#main">本文へスキップ</a>
 <header class="topbar" id="topbar"><nav class="container nav-wrap" aria-label="メインナビゲーション"><a class="brand" href="./" aria-label="ホーム">YE<span>.</span></a>
@@ -26,6 +26,7 @@
 <div class="form-field"><label for="feedbackEmail">返信用メールアドレス <span class="optional">任意</span></label><input id="feedbackEmail" name="_replyto" type="email" autocomplete="email" placeholder="name@example.com"><small>返信が必要な場合のみ入力してください。</small></div>
 <div class="form-honeypot" aria-hidden="true"><label for="feedbackWebsite">この欄は入力しないでください</label><input id="feedbackWebsite" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
 <input type="hidden" name="_subject" value="[mysite] 新しいフィードバック"><input type="hidden" name="browser" id="feedbackBrowser"><input type="hidden" name="os" id="feedbackOS"><input type="hidden" name="page_url" id="feedbackPageURL"><input type="hidden" name="submitted_at" id="feedbackSubmittedAt">
+<div class="turnstile-wrap"><div class="cf-turnstile" data-sitekey="0x4AAAAAAG9W-1sWEbQ8z_er" data-theme="auto"></div></div>
 <div class="feedback-consent"><p>送信すると、入力した内容と上記の環境情報がフィードバック受付サービスに送信されます。</p></div>
 <button class="button primary feedback-submit" id="feedbackSubmit" type="submit">フィードバックを送信する <span aria-hidden="true">↗</span></button><p class="feedback-status" id="feedbackStatus" role="status" aria-live="polite"></p>
 </form></div></div></section></main><footer><div class="container footer-inner"><span>© 2026 Yuma Eto</span><span><a href="./">BACK TO PORTFOLIO ↑</a></span></div></footer>
