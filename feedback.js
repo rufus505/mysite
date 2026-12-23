@@ -59,6 +59,13 @@
   if(!form.reportValidity())return;
   if(form.elements._gotcha.value)return;
 
+  const turnstileToken=form.querySelector('[name="cf-turnstile-response"]')?.value;
+  if(!turnstileToken){
+   status.classList.add('is-error');
+   status.textContent='人間確認の読み込みが完了していません。少し待ってから、もう一度お試しください。';
+   return;
+  }
+
   submit.disabled=true;
   submit.textContent='送信しています…';
   fillMetadata();
@@ -88,6 +95,7 @@
     ?'通信に失敗しました。ネットワークを確認して、もう一度お試しください。'
     :error.message||'送信に失敗しました。もう一度お試しください。';
   }finally{
+   if(window.turnstile)window.turnstile.reset();
    submit.disabled=false;
    submit.innerHTML='フィードバックを送信する <span aria-hidden="true">↗</span>';
    fillMetadata();
