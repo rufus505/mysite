@@ -262,9 +262,10 @@ document.addEventListener('DOMContentLoaded', () => {
                   'A record of projects involving AI experiments, web development, and independent research.',
                   'Questions about AI and society, world affairs, mathematics, and science.',
                   'Learning topics and the process of turning questions into understanding.',
-                  'Insights and reflections from projects and learning.'
+                  'Insights and reflections from projects and learning.',
+                  'Create QR codes from URLs or text and customize their appearance.'
                 ],
-                buttons: ['View profile ↗', 'View projects ↗', 'Explore research ↗', 'View learning notes ↗', 'Read journal ↗']
+                buttons: ['View profile ↗', 'View projects ↗', 'Explore research ↗', 'View learning notes ↗', 'Read journal ↗', 'Open QR Code Generator ↗']
               }
             : {
                 intro: '関心のある分野や活動を、それぞれのページで詳しく紹介しています。',
@@ -273,9 +274,10 @@ document.addEventListener('DOMContentLoaded', () => {
                   'AI実験、Web制作、探究活動などの制作記録。',
                   'AIと社会、国際情勢、数学・科学などの問い。',
                   '学習テーマと、問いから理解へ進むプロセス。',
-                  '制作や学習の中で生まれた気づきと考察。'
+                  '制作や学習の中で生まれた気づきと考察。',
+                  'URLやテキストからQRコードを生成し、デザインをカスタマイズ。'
                 ],
-                buttons: ['プロフィールを見る ↗', '制作を見る ↗', '研究テーマを見る ↗', '学習記録を見る ↗', 'ジャーナルを読む ↗']
+                buttons: ['プロフィールを見る ↗', '制作を見る ↗', '研究テーマを見る ↗', '学習記録を見る ↗', 'ジャーナルを読む ↗', 'ツールを使う ↗']
               };
           const intro = exploreSection.querySelector('.section-intro');
           if (intro) intro.textContent = exploreCopy.intro;
