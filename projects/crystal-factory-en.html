@@ -17,6 +17,7 @@
 .factory-title span{color:var(--accent)}.factory-tagline{font-size:clamp(16px,2.2vw,22px);color:var(--muted);line-height:1.9;max-width:700px}
 .factory-status{display:inline-flex;align-items:center;gap:9px;margin-top:28px;color:var(--accent-2);font:10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em}
 .factory-status:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.factory-hero-actions{margin-top:22px}.factory-play-cta{display:inline-flex;align-items:center;gap:12px;padding:13px 22px;font-weight:700;box-shadow:0 8px 28px rgba(25,125,190,.22)}.factory-play-cta span{font-size:16px;transition:transform .2s ease}.factory-play-cta:hover span{transform:translate(3px,-3px)}
 .factory-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.factory-meta span{padding:7px 11px;border:1px solid var(--line);border-radius:3px;color:var(--muted);font:10px ui-monospace,SFMono-Regular,Menlo,monospace}
 .factory-content{padding:56px 0 24px}.factory-section{padding:0 0 44px;margin-bottom:42px;border-bottom:1px solid var(--line)}
 .factory-section h2{font-size:clamp(24px,3vw,34px);margin:9px 0 18px;letter-spacing:-.035em}.factory-section p{max-width:780px;color:var(--muted);font-size:14px;line-height:2.05}.factory-section .lead{font-size:16px;color:var(--text)}
@@ -45,7 +46,8 @@
 <section class="factory-hero"><div class="container">
 <div class="factory-kicker">INDEPENDENT GAME PROJECT / 002</div>
 <h1 class="factory-title">CRYSTAL <span>FACTORY</span></h1><p class="factory-tagline">Mine crystals. Build your factory.</p>
-<div class="factory-status">PLAYABLE / IN DEVELOPMENT</div><div class="factory-meta"><span>PIXEL ART</span><span>INCREMENTAL GAME</span><span>CLICKER</span><span>FACTORY BUILDING</span></div>
+<div class="factory-status">PLAYABLE / IN DEVELOPMENT</div>
+<div class="factory-hero-actions"><a class="button primary factory-play-cta" href="https://crystal-factory.vercel.app/" target="_blank" rel="noopener noreferrer">Play Now <span aria-hidden="true">↗</span></a></div><div class="factory-meta"><span>PIXEL ART</span><span>INCREMENTAL GAME</span><span>CLICKER</span><span>FACTORY BUILDING</span></div>
 <a class="language-switch" href="./crystal-factory.html" lang="ja" onclick="try { localStorage.setItem('language', 'ja'); } catch (_) {}">日本語版 <span aria-hidden="true">↗</span></a>
 </div></section>
 <div class="container factory-content">
