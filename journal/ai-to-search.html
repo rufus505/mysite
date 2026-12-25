@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080e1b">
+<meta name="author" content="Yuma Eto">
+<meta name="description" content="ポートフォリオ専用AIを構想し、WebLLM・RAGの検証を経て、独自のクライアントサイド検索へ設計を変更した開発記録。">
+<link rel="canonical" href="https://mysite-rho-azure.vercel.app/journal/ai-to-search.html">
+<title>AIを目指して、検索にたどり着くまで | Yuma Eto</title>
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Yuma Eto | Portfolio">
+<meta property="og:title" content="AIを目指して、検索にたどり着くまで | Yuma Eto">
+<meta property="og:description" content="WebLLM・RAGへの挑戦と、独自クライアントサイド検索の開発記録。">
+<meta property="og:url" content="https://mysite-rho-azure.vercel.app/journal/ai-to-search.html">
+<meta property="og:image" content="https://mysite-rho-azure.vercel.app/ogp.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIを目指して、検索にたどり着くまで | Yuma Eto">
+<meta name="twitter:description" content="WebLLM・RAGへの挑戦と、独自クライアントサイド検索の開発記録。">
+<meta name="twitter:image" content="https://mysite-rho-azure.vercel.app/ogp.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AIを目指して、検索にたどり着くまで","description":"WebLLM・RAGへの挑戦と、独自クライアントサイド検索の開発記録。","url":"https://mysite-rho-azure.vercel.app/journal/ai-to-search.html","inLanguage":"ja","author":{"@type":"Person","name":"Yuma Eto","url":"https://mysite-rho-azure.vercel.app/about.html"},"isPartOf":{"@type":"WebSite","name":"Yuma Eto | Portfolio","url":"https://mysite-rho-azure.vercel.app/"}}</script>
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="stylesheet" href="../style.min.css">
+<script src="../script.js" defer></script>
+<style>
+.article-hero{padding:48px 0 54px;border-bottom:1px solid var(--line)}
+.article-kicker{font:10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+.article-hero h1{max-width:950px;font-size:clamp(38px,6.5vw,72px);line-height:1.18;letter-spacing:-.06em;margin:22px 0}
+.article-hero h1 span{color:var(--accent)}
+.article-deck{max-width:760px;color:var(--muted);font-size:clamp(15px,2vw,18px);line-height:2}
+.article-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:25px;color:var(--subtle);font:10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em}
+.article-layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:52px;align-items:start;padding-top:48px}
+.article-toc{position:sticky;top:104px;border-top:1px solid var(--line);padding-top:15px}
+.article-toc b{display:block;margin-bottom:12px;color:var(--accent);font:10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em}
+.article-toc a{display:block;padding:8px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;text-decoration:none}
+.article-toc a:hover{color:var(--accent)}
+.article-body{min-width:0;max-width:820px}
+.article-section{padding:0 0 48px;margin:0 0 44px;border-bottom:1px solid var(--line);scroll-margin-top:100px}
+.article-section:last-child{border:0}
+.article-section h2{font-size:clamp(24px,3vw,32px);margin:9px 0 20px}
+.article-section h3{font-size:17px;margin:26px 0 9px}
+.article-section p,.article-section li{color:var(--muted);font-size:14px;line-height:2.05}
+.article-section p{margin:0 0 15px}
+.article-section strong{color:var(--text)}
+.article-lead{font-size:16px!important;color:var(--text)!important}
+.question-panel,.note-panel{padding:22px 24px;margin:24px 0;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--surface);border-radius:0 8px 8px 0}
+.question-panel small{display:block;margin-bottom:9px;color:var(--accent);font:10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.13em}
+.question-panel p,.note-panel p{margin:0;color:var(--text);font-size:16px;line-height:1.9}
+.note-panel p{font-size:13px;color:var(--muted)}
+.phase-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.phase-card{padding:18px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+.phase-card small{color:var(--accent);font:10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em}
+.phase-card h3{margin:9px 0;font-size:15px}
+.phase-card p{font-size:12px;margin:0;line-height:1.85}
+.data-table{width:100%;border-collapse:collapse;margin:20px 0;font-size:12px}
+.data-table th,.data-table td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}
+.data-table th{background:var(--surface);color:var(--accent-2)}
+.data-table td{color:var(--muted)}
+.pr-list{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}
+.pr-list a{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:999px;color:var(--accent-2);font:11px ui-monospace,SFMono-Regular,Menlo,monospace;text-decoration:none}
+.pr-list a:hover{border-color:var(--accent)}
+.back-link{display:inline-flex;margin:8px 0 52px;color:var(--accent-2);font-size:13px;text-decoration:none}
+@media(max-width:800px){.article-layout{grid-template-columns:1fr;gap:24px}.article-toc{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.article-toc b{grid-column:1/-1}}
+@media(max-width:620px){.phase-grid{grid-template-columns:1fr}.article-hero{padding-top:30px}.article-layout{padding-top:30px}}
+</style>
+</head>
+<body data-page="journal" data-title-ja="AIを目指して、検索にたどり着くまで | Yuma Eto" data-title-en="From AI to Search | Yuma Eto">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="topbar" id="topbar"><nav class="container nav-wrap" aria-label="メインナビゲーション">
+<a class="brand" href="../" aria-label="ホーム">YE<span>.</span></a>
+<ul class="nav-links" id="navLinks">
+<li><a href="../" data-nav="home">ホーム</a></li><li><a href="../about.html" data-nav="about">About</a></li><li><a href="../projects.html" data-nav="projects">Projects</a></li><li><a href="../research.html" data-nav="research">Research</a></li><li><a href="../learning.html" data-nav="learning">Learning</a></li><li><a href="../journal.html" data-nav="journal">Journal</a></li><li><a href="../yumeuma-ai.html" data-nav="ai">夢馬AI</a></li>
+</ul><div class="nav-actions"><button class="settings-toggle" id="settingsToggle" type="button" aria-label="設定を開く" aria-expanded="false" aria-controls="settingsPanel"><img src="../settings-icon.png" width="24" height="24" alt="" aria-hidden="true"></button><button class="menu-toggle" id="menuToggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="navLinks">☰</button></div>
+</nav></header>
+<div class="settings-backdrop" id="settingsBackdrop" hidden></div>
+<aside class="settings-panel" id="settingsPanel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="settingsTitle" tabindex="-1">
+<div class="settings-header"><div><span class="settings-kicker mono">PREFERENCES</span><h2 id="settingsTitle">Settings</h2></div><button class="settings-close" id="settingsClose" type="button" aria-label="設定を閉じる">×</button></div>
+<div class="settings-content">
+<section class="setting-group" aria-labelledby="themeLabel"><h3 id="themeLabel">Theme</h3><div class="setting-options" role="group" aria-label="Theme"><button class="setting-option" type="button" data-theme-choice="light"><span class="option-icon">☼</span>Light<span class="option-check">✓</span></button><button class="setting-option" type="button" data-theme-choice="dark"><span class="option-icon">☾</span>Dark<span class="option-check">✓</span></button></div></section>
+<section class="setting-group" aria-labelledby="languageLabel"><h3 id="languageLabel">Language</h3><div class="setting-options" role="group" aria-label="Language"><button class="setting-option" type="button" data-language-choice="ja"><span class="option-icon language-icon">あ</span>日本語<span class="option-check">✓</span></button><button class="setting-option" type="button" data-language-choice="en"><span class="option-icon language-icon">A</span>English<span class="option-check">✓</span></button></div></section>
+</div><div class="settings-footer mono">YUMA ETO <span>·</span> SETTINGS</div></aside>
+<main id="main" data-no-translate>
+<div class="container article-hero">
+<div class="article-kicker">JOURNAL / DEVELOPMENT LOG</div>
+<h1>AIを目指して、<br>検索にたどり着くまで<span>.</span></h1>
+<p class="article-deck">WebLLM・RAGへの挑戦と、独自クライアントサイド検索の開発記録。</p>
+<div class="article-meta"><span>PORTFOLIO ENGINEERING</span><span>AI / WEBGPU / SEARCH</span><span>YUMA ETO</span></div>
+</div>
+<section class="container article-layout">
+<aside class="article-toc" aria-label="ページ内目次"><b>CONTENTS / 目次</b>
+<a href="#intro">01　はじめに</a><a href="#concept">02　最初の構想</a><a href="#implementation">03　RAGとWebLLM</a><a href="#problem">04　生成処理の問題</a><a href="#pivot">05　方針転換</a><a href="#palette">06　統合と現在</a><a href="#reflection">07　振り返り</a>
+</aside>
+<div class="article-body">
+<article class="article-section" id="intro"><div class="article-kicker">01 / INTRODUCTION</div><h2>はじめに</h2>
+<p class="article-lead">ポートフォリオサイトに、自分の制作物や研究内容について質問できるAIを搭載したい。そんな構想から「夢馬AI for Portfolios」の開発は始まった。</p>
+<p>目指していたのは、サイト内のページを検索するだけの機能ではない。訪問者が自然な文章で質問すると、ポートフォリオに掲載された情報を参照し、その内容に沿った回答を生成するシステムだ。</p>
+<p>当初はWebLLMとRAGを組み合わせ、ブラウザ上だけでAIを動かすことを考えていた。しかし、実装と検証を進めるうちに、当初の構想とは異なる方向へ進むことになった。</p>
+</article>
+<article class="article-section" id="concept"><div class="article-kicker">02 / INITIAL CONCEPT</div><h2>最初の構想：ポートフォリオを理解するAI</h2>
+<p>プロフィール、スキル、制作物、研究内容などを構造化し、質問に関連する情報をAIに渡す仕組みを考えた。中心にあったのがRAG（Retrieval-Augmented Generation）だ。</p>
+<p>構想していた処理は、ポートフォリオの情報をJSON形式に整理し、質問に関連する情報を検索、上位の情報をAIに渡して回答を生成するというものだった。</p>
+<div class="question-panel"><small>INITIAL GOAL</small><p>ポートフォリオの情報を参照しながら、訪問者の質問に答える専用AIをブラウザ上で動かす。</p></div>
+<p>データは <strong>portfolio-data.json</strong> にまとめ、作品やトピックごとに整理する方針だった。ブラウザ内で推論するためにWebLLMとWebGPUを検討し、PC向けのQwen2.5-3B-Instruct、スマートフォン向けのgemma-3-1b-it-q4f16_1-MLCなどを候補としていた。</p>
+<p>モデル選定や端末ごとの切り替え方は検討段階の案であり、実装時には候補が変化している。</p>
+</article>
+<article class="article-section" id="implementation"><div class="article-kicker">03 / IMPLEMENTATION</div><h2>RAGとWebLLMの実装</h2>
+<p>まずポートフォリオ情報の構造化と検索機能に取り組んだ。GitHubのPR #12では、JSON形式のデータと独自の日本語検索エンジンを実装した。</p>
+<ul><li>文字N-gramによる日本語検索</li><li>同義語辞書による検索語の拡張</li><li>タイトルやタグなど、フィールドごとの重み付け</li><li>完全一致や関連度を考慮したランキング</li><li>日本語クエリに対する検索テスト</li></ul>
+<p>次にPR #13でWebLLMを利用した文章生成を試した。Web Workerで推論処理を行い、WebGPUを利用してブラウザ内でモデルを動かす構成である。</p>
+<p>検索エンジンから関連情報を最大3件取得し、AIに渡すコンテキストとして構成する方式を採用した。これは文字N-gramなどによる語彙的な検索を使った簡易的なRAGであり、Embeddingモデルやベクトルデータベースを利用したベクトル検索ではない。</p>
+<div class="pr-list"><a href="https://github.com/rufus505/mysite/pull/12" target="_blank" rel="noopener noreferrer">PR #12 · Search foundation ↗</a><a href="https://github.com/rufus505/mysite/pull/13" target="_blank" rel="noopener noreferrer">PR #13 · WebLLM / RAG ↗</a></div>
+</article>
+<article class="article-section" id="problem"><div class="article-kicker">04 / THE PROBLEM</div><h2>検索は成功した。しかし、文章を生成できなかった</h2>
+<p>実際のブラウザ環境で検証した結果、質問に関連する情報を取得し、AIに渡すコンテキストを組み立てるところまでは動作した。</p>
+<p>一方、その後のAIによる文章生成は正常に完了しなかった。検証時には <strong>Object has already been disposed</strong> というエラーも発生した。</p>
+<div class="note-panel"><p>エラーの根本原因は特定できなかった。ブラウザ、GPU、モデル、ライブラリなど、どの要因に起因するのかを確定できる診断結果は得られていない。そのため、特定の技術が原因だったとは断定しない。</p></div>
+<p>生成処理が安定しない状態では、訪問者が安心して利用できる機能にはならない。そこで、AIによる文章生成にこだわり続けるのではなく、確実に動作する検索機能を完成させる方向へ考えを切り替えた。</p>
+</article>
+<article class="article-section" id="pivot"><div class="article-kicker">05 / DESIGN PIVOT</div><h2>方針転換：AI生成をやめ、検索に集中する</h2>
+<p>PR #15では、WebLLM、WebGPU、推論用Workerに依存しない検索専用の方式へ変更した。それまでAI案内システムの一部として考えていた検索処理を、独立した機能として整理し直した。</p>
+<p>検索エンジンは日本語の文字N-gram、同義語展開、フィールドごとの重み付け、完全一致を考慮したスコア調整、関連度ランキングを組み合わせている。</p>
+<table class="data-table"><thead><tr><th>対象フィールド</th><th>重み</th></tr></thead><tbody><tr><td>タイトル</td><td>5.0</td></tr><tr><td>タグ</td><td>4.2</td></tr><tr><td>概要</td><td>3.0</td></tr><tr><td>カテゴリ</td><td>2.0</td></tr><tr><td>技術情報</td><td>1.8</td></tr><tr><td>本文</td><td>1.2</td></tr></tbody></table>
+<p>タイトルやタグに一致する情報を優先しつつ、本文などの一致も検索結果に反映する設計だ。MiniSearchやOramaも候補として検討したが、最終的には独自の検索処理を実装した。</p>
+<div class="pr-list"><a href="https://github.com/rufus505/mysite/pull/15" target="_blank" rel="noopener noreferrer">PR #15 · Search-only approach ↗</a></div>
+</article>
+<article class="article-section" id="palette"><div class="article-kicker">06 / INTEGRATION</div><h2>Command Paletteへの統合</h2>
+<p>検索機能は独立しただけでは終わらなかった。その後、ポートフォリオ全体を横断して情報を探せるようにするため、Command Paletteへ統合した。</p>
+<p>現在は <strong>⌘K</strong> または <strong>Ctrl+K</strong> で開き、Projects、Research、Journalの情報を横断して検索できる。検索結果は関連度順に表示され、キーボードで選択して目的のページへ移動できる。</p>
+<div class="pr-list"><a href="https://github.com/rufus505/mysite/pull/25" target="_blank" rel="noopener noreferrer">PR #25 · Command Palette ↗</a><a href="https://github.com/rufus505/mysite/pull/26" target="_blank" rel="noopener noreferrer">PR #26 · Search integration ↗</a><a href="https://github.com/rufus505/mysite/pull/27" target="_blank" rel="noopener noreferrer">PR #27 · Documentation ↗</a></div>
+<p>AIに情報を探させるために作った検索エンジンは、現在ではサイト全体の情報へアクセスするための共通インターフェースとして利用されている。</p>
+</article>
+<article class="article-section" id="reflection"><div class="article-kicker">07 / REFLECTION</div><h2>振り返り：目的に合わせて設計を見直す</h2>
+<div class="phase-grid">
+<div class="phase-card"><small>PHASE 01</small><h3>AI案内の構想</h3><p>ポートフォリオ情報を構造化し、質問に応じて回答する専用AIを計画。</p></div>
+<div class="phase-card"><small>PHASE 02</small><h3>RAG / WebLLMの検証</h3><p>情報検索は動作したが、生成処理でエラーが発生。根本原因は特定できず。</p></div>
+<div class="phase-card"><small>PHASE 03</small><h3>独自検索へ転換</h3><p>検索エンジンを独立させ、Command Paletteへ統合。</p></div>
+</div>
+<p>今回の開発を振り返ると、当初の目標と最終的な成果は大きく異なっている。しかし、最初に決めた技術を使い続けることが必ずしも最善とは限らない。</p>
+<p>今回の目的は、訪問者がポートフォリオの情報を簡単に見つけられるようにすることだった。AIによる文章生成はそのための手段の一つだったが、検索エンジンを独立させ、Command Paletteに統合することで、別の形で目的に近づくことができた。</p>
+<p>「AIを作ろう」と考えて始めた開発は、最終的に独自の検索システムへとたどり着いた。実際に検証し、問題を把握し、目的に合わせて設計を見直すことも、開発の重要な一部だと感じた。</p>
+</article>
+<a class="back-link" href="../journal.html">← Journal一覧へ戻る</a>
+</div></section>
+</main>
+<footer><div class="container footer-inner"><span>© 2026 Yuma Eto</span><span>CURIOSITY → KNOWLEDGE → CREATION</span></div></footer>
+</body>
+</html>
