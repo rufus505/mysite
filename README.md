@@ -29,6 +29,7 @@
 | Research | `/research.html` | AIと社会、国際情勢、数学・科学など |
 | Learning | `/learning.html` | 学習プロセスと学習テーマ |
 | Journal | `/journal.html` | 学びや制作を通じた気づき・考察 |
+| AI to Search — Development Journal | `/journal/ai-to-search.html` | Portfolio AI構想、WebLLM・RAGの検証、独自検索エンジンへの方針転換を記録した記事 |
 | Yumeuma AI | `/yumeuma-ai.html` | Hugging Face Spaces上のAIデモ |
 | Feedback | `/feedback.html` | ご意見・ご感想・不具合報告フォーム |
 
@@ -41,6 +42,15 @@
 - 対応する詳細ページを開いたときも、保存済みの言語設定に合わせて表示
 - レスポンシブデザインとキーボード操作・アクセシビリティへの配慮
 - Service Workerによる静的アセットのキャッシュと、オフライン時のHTMLフォールバック
+
+### Journal Article — AI to Search
+
+「AIを目指して、検索にたどり着くまで」は、ポートフォリオ専用AIの構想から、WebLLM・RAGの実装検証、独自クライアントサイド検索への方針転換、Command Paletteへの統合までを振り返る開発記録です。
+
+- **記事:** [AIを目指して、検索にたどり着くまで](/journal/ai-to-search.html)
+- WebLLMによる生成処理は正常に完了せず、エラーの根本原因は特定できていません。
+- RAGの検索部分では文字N-gramなどによる語彙的検索を使用しており、Embeddingモデルやベクトルデータベースによるベクトル検索とは区別しています。
+- 記事はサイト右上のSettingsで選択した日本語／英語に連動して表示されます。
 
 ### Command Palette
 
