@@ -59,17 +59,31 @@
       });
     });
     setText($('.question-panel p')[0], pick(["Run a dedicated AI in the browser that can answer visitors’ questions using information from the portfolio.","ポートフォリオの情報を参照しながら、訪問者の質問に答える専用AIをブラウザ上で動かす。"]));
-    $('.article-section ul li').forEach((node,i) => setText(node, ["Japanese search using character N-grams","Expanding search terms with a synonym dictionary","Field weighting for titles, tags, and other content","Ranking based on exact matches and relevance","Search tests using Japanese queries"][i]));
-    setText($('.note-panel p')[0], ["The root cause of the error could not be determined. No diagnostic evidence established whether it originated in the browser, GPU, model, library, or another component. I therefore do not claim that any particular technology was responsible."][0]);
-    $('table.data-table thead th').forEach((node,i) => setText(node, ["Content field","Weight"][i]));
+    const searchFeatures = [
+      ["Japanese search using character N-grams","文字N-gramによる日本語検索"],
+      ["Expanding search terms with a synonym dictionary","同義語辞書による検索語の拡張"],
+      ["Field weighting for titles, tags, and other content","タイトルやタグなど、フィールドごとの重み付け"],
+      ["Ranking based on exact matches and relevance","完全一致や関連度を考慮したランキング"],
+      ["Search tests using Japanese queries","日本語クエリに対する検索テスト"]
+    ];
+    $('.article-section ul li').forEach((node,i) => { if (searchFeatures[i]) setText(node, searchFeatures[i][en ? 0 : 1]); });
+    setText($('.note-panel p')[0], pick(["The root cause of the error could not be determined. No diagnostic evidence established whether it originated in the browser, GPU, model, library, or another component. I therefore do not claim that any particular technology was responsible.","エラーの根本原因は特定できなかった。ブラウザ、GPU、モデル、ライブラリなど、どの要因に起因するのかを確定できる診断結果は得られていない。そのため、特定の技術が原因だったとは断定しない。"]));
+    $('table.data-table thead th').forEach((node,i) => setText(node, pick([["Content field","対象フィールド"],["Weight","重み"]][i] || ["",""])));
     $('table.data-table tbody tr').forEach((row,i) => {
       const cells = $('td', row);
-      setText(cells[0], ["Title","Tags","Summary","Category","Technologies","Body"][i]);
+      setText(cells[0], pick([["Title","タイトル"],["Tags","タグ"],["Summary","概要"],["Category","カテゴリ"],["Technologies","技術情報"],["Body","本文"]][i] || ["",""]));
     });
     $('.phase-card').forEach((card,i) => {
       const h = $('h3',card)[0], p = $('p',card)[0];
-      setText(h, [["AI assistant concept","Structure portfolio information and plan a dedicated AI that answers questions."],["RAG / WebLLM testing","Retrieval worked, but generation failed. The root cause remained unknown."],["Pivot to custom search","Separate the search engine and integrate it into the Command Palette."]][i][0]);
-      setText(p, [["AI assistant concept","Structure portfolio information and plan a dedicated AI that answers questions."],["RAG / WebLLM testing","Retrieval worked, but generation failed. The root cause remained unknown."],["Pivot to custom search","Separate the search engine and integrate it into the Command Palette."]][i][1]);
+      const phases = [
+        [["AI assistant concept","AI案内の構想"],["Structure portfolio information and plan a dedicated AI that answers questions.","ポートフォリオ情報を構造化し、質問に回答する専用AIを計画。"]],
+        [["RAG / WebLLM testing","RAG / WebLLMの検証"],["Retrieval worked, but generation failed. The root cause remained unknown.","情報検索は動作したが、生成処理でエラーが発生。根本原因は特定できず。"]],
+        [["Pivot to custom search","独自検索へ転換"],["Separate the search engine and integrate it into the Command Palette.","検索エンジンを独立させ、Command Paletteへ統合。"]]
+      ];
+      if (phases[i]) {
+        setText(h, phases[i][0][en ? 0 : 1]);
+        setText(p, phases[i][1][en ? 0 : 1]);
+      }
     });
     const back = $('.back-link')[0];
     setText(back, pick(["← Back to Journal","← Journal一覧へ戻る"]));
