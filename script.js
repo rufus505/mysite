@@ -136,13 +136,15 @@ document.addEventListener('DOMContentLoaded', () => {
           '学びの途中で気づいたことや、今後深めたい問いを残す場所です。ここでは、これまでの会話や取り組みから確認できる関心を出発点として整理しています。',
           'A space for recording discoveries along the way and questions I want to explore further. These entries reflect interests that have emerged through my learning and projects.'
         ],
-        '.journal-item .label': ['ENGINEERING', 'AI EXPERIMENT', 'MATHEMATICS'],
+        '.journal-item .label': ['DEVELOPMENT LOG', 'ENGINEERING', 'AI EXPERIMENT', 'MATHEMATICS'],
         '.journal-item h3': [
+          'AIを目指して、検索にたどり着くまで',
           '不具合の原因を考えることも、ものづくりの入口',
           'AIモデルを自分の環境で動かしてみる',
           '数学を、発見の歴史から理解したい'
         ],
         '.journal-item p': [
+          'WebLLM・RAGへの挑戦から、独自クライアントサイド検索とCommand Paletteへの統合までを振り返る開発記録。',
           '機器の問題をきっかけに、症状だけで判断せず、原因を仮定して切り分ける考え方に興味を持った。',
           'モデルを実際に動かすことで、AIを使う側から、仕組みを理解して作る側へ関心が広がった。',
           '公式を覚えるだけでなく、人類がどのような問題に出会い、考え方を発展させてきたのかを追って学びたい。'
@@ -215,13 +217,15 @@ document.addEventListener('DOMContentLoaded', () => {
           'Use results and challenges to guide the next step'
         ],
         '#journal .section-intro': ['A space for recording discoveries along the way and questions I want to explore further. These entries reflect interests that have emerged through my learning and projects.'],
-        '.journal-item .label': ['ENGINEERING', 'AI EXPERIMENT', 'MATHEMATICS'],
+        '.journal-item .label': ['DEVELOPMENT LOG', 'ENGINEERING', 'AI EXPERIMENT', 'MATHEMATICS'],
         '.journal-item h3': [
+          'From AI to Search',
           'Understanding failures can be the starting point of engineering',
           'Running an AI model in my own environment',
           'Understanding mathematics through the history of discovery'
         ],
         '.journal-item p': [
+          'A development log tracing the attempt to build a portfolio AI with WebLLM and RAG, the shift to custom client-side search, and its integration into the Command Palette.',
           'A device issue sparked my interest in diagnosing problems by forming hypotheses and isolating possible causes instead of judging by symptoms alone.',
           'Running a model myself expanded my interest from using AI to understanding how it works and learning how to build with it.',
           'Rather than only memorizing formulas, I want to explore the problems people encountered and how mathematical ideas developed over time.'
