@@ -54,6 +54,7 @@
 .phase-card small{color:var(--accent);font:10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em}
 .phase-card h3{margin:9px 0;font-size:15px}
 .phase-card p{font-size:12px;margin:0;line-height:1.85}
+.article-figure{margin:26px 0 30px}.article-figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.article-figure figcaption{margin-top:10px;color:var(--subtle);font-size:12px;line-height:1.8}
 .data-table{width:100%;border-collapse:collapse;margin:20px 0;font-size:12px}
 .data-table th,.data-table td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}
 .data-table th{background:var(--surface);color:var(--accent-2)}
@@ -101,6 +102,7 @@
 <article class="article-section" id="concept"><div class="article-kicker">02 / INITIAL CONCEPT</div><h2>最初の構想：ポートフォリオを理解するAI</h2>
 <p>プロフィール、スキル、制作物、研究内容などを構造化し、質問に関連する情報をAIに渡す仕組みを考えた。中心にあったのがRAG（Retrieval-Augmented Generation）だ。</p>
 <p>構想していた処理は、ポートフォリオの情報をJSON形式に整理し、質問に関連する情報を検索、上位の情報をAIに渡して回答を生成するというものだった。</p>
+<figure class="article-figure"><img src="../assets/yumaai-for-portfolios.jpeg" alt="夢馬AI for Portfoliosの画面。左側にWebGPUの実行環境とモデル選択、右側にポートフォリオについて質問する会話画面が表示されている。" loading="lazy" decoding="async"><figcaption data-caption="yumeuma">夢馬AI for Portfoliosの実行画面。WebLLMを使い、ブラウザ内でポートフォリオについて質問できるAIを目指した。</figcaption></figure>
 <div class="question-panel"><small>INITIAL GOAL</small><p>ポートフォリオの情報を参照しながら、訪問者の質問に答える専用AIをブラウザ上で動かす。</p></div>
 <p>データは <strong>portfolio-data.json</strong> にまとめ、作品やトピックごとに整理する方針だった。ブラウザ内で推論するためにWebLLMとWebGPUを検討し、PC向けのQwen2.5-3B-Instruct、スマートフォン向けのgemma-3-1b-it-q4f16_1-MLCなどを候補としていた。</p>
 <p>モデル選定や端末ごとの切り替え方は検討段階の案であり、実装時には候補が変化している。</p>
@@ -121,6 +123,7 @@
 <article class="article-section" id="pivot"><div class="article-kicker">05 / DESIGN PIVOT</div><h2>方針転換：AI生成をやめ、検索に集中する</h2>
 <p>PR #15では、WebLLM、WebGPU、推論用Workerに依存しない検索専用の方式へ変更した。それまでAI案内システムの一部として考えていた検索処理を、独立した機能として整理し直した。</p>
 <p>検索エンジンは日本語の文字N-gram、同義語展開、フィールドごとの重み付け、完全一致を考慮したスコア調整、関連度ランキングを組み合わせている。</p>
+<figure class="article-figure"><img src="../assets/portfolio-search.jpeg" alt="Portfolio Searchの画面。検索入力欄、カテゴリ選択、検索ボタン、検索結果エリアが表示されている。" loading="lazy" decoding="async"><figcaption data-caption="search">Portfolio Searchの画面。AIによる文章生成から方針を転換し、ポートフォリオ内の情報を横断検索する機能として開発した。</figcaption></figure>
 <table class="data-table"><thead><tr><th>対象フィールド</th><th>重み</th></tr></thead><tbody><tr><td>タイトル</td><td>5.0</td></tr><tr><td>タグ</td><td>4.2</td></tr><tr><td>概要</td><td>3.0</td></tr><tr><td>カテゴリ</td><td>2.0</td></tr><tr><td>技術情報</td><td>1.8</td></tr><tr><td>本文</td><td>1.2</td></tr></tbody></table>
 <p>タイトルやタグに一致する情報を優先しつつ、本文などの一致も検索結果に反映する設計だ。MiniSearchやOramaも候補として検討したが、最終的には独自の検索処理を実装した。</p>
 <div class="pr-list"><a href="https://github.com/rufus505/mysite/pull/15" target="_blank" rel="noopener noreferrer">PR #15 · Search-only approach ↗</a></div>
