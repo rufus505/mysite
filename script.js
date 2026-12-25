@@ -143,6 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
           'AIモデルを自分の環境で動かしてみる',
           '数学を、発見の歴史から理解したい'
         ],
+        '.journal-item .button': ['記事を読む ↗'],
         '.journal-item p': [
           'WebLLM・RAGへの挑戦から、独自クライアントサイド検索とCommand Paletteへの統合までを振り返る開発記録。',
           '機器の問題をきっかけに、症状だけで判断せず、原因を仮定して切り分ける考え方に興味を持った。',
@@ -224,6 +225,7 @@ document.addEventListener('DOMContentLoaded', () => {
           'Running an AI model in my own environment',
           'Understanding mathematics through the history of discovery'
         ],
+        '.journal-item .button': ['Read the article ↗'],
         '.journal-item p': [
           'A development log tracing the attempt to build a portfolio AI with WebLLM and RAG, the shift to custom client-side search, and its integration into the Command Palette.',
           'A device issue sparked my interest in diagnosing problems by forming hypotheses and isolating possible causes instead of judging by symptoms alone.',
