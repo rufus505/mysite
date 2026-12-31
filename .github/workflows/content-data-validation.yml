@@ -1,18 +1,11 @@
 name: Portfolio content data validation
 
 on:
-  pull_request:
-    paths:
-      - "portfolio-data.json"
-      - "data/**"
-      - "scripts/build-content-blocks.mjs"
-      - "scripts/validate-portfolio-data.mjs"
-      - "tests/portfolio-search-schema-invariance.test.mjs"
-      - "**/*.html"
-      - ".github/workflows/content-data-validation.yml"
+  # Run on every branch push so this newly introduced workflow is tested
+  # before merge as well as on main after merge. Path filters keep it focused.
   push:
     branches:
-      - main
+      - "**"
     paths:
       - "portfolio-data.json"
       - "data/**"
@@ -26,7 +19,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: content-data-validation-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  group: content-data-validation-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
