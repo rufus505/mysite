@@ -102,7 +102,32 @@ if (pageMap) {
       }
     }
     if (page.translationSource && !fs.existsSync(path.join(root, page.translationSource))) {
-      errors.push(`${label}.translationSource points to missing file: ${page.translationSource}`);
+      errors.push(label + '.translationSource points to missing file: ' + page.translationSource);
+    }
+    if (page.translationSelectors !== undefined) {
+      if (!page.translationSource) errors.push(label + '.translationSelectors requires translationSource.');
+      if (!Array.isArray(page.translationSelectors) || page.translationSelectors.length === 0) {
+        errors.push(label + '.translationSelectors must be a non-empty array.');
+      } else {
+        for (const [selectorIndex, item] of page.translationSelectors.entries()) {
+          const selectorLabel = label + '.translationSelectors[' + selectorIndex + ']';
+          if (!item || typeof item !== 'object' || typeof item.selector !== 'string' || !item.selector.trim()) {
+            errors.push(selectorLabel + '.selector must be a non-empty string.');
+            continue;
+          }
+          if (item.headingSelector !== undefined && (typeof item.headingSelector !== 'string' || !item.headingSelector.trim())) {
+            errors.push(selectorLabel + '.headingSelector must be a non-empty string.');
+          }
+          for (const field of ['index', 'headingIndex']) {
+            if (item[field] !== undefined && (!Number.isInteger(item[field]) || item[field] < 0)) {
+              errors.push(selectorLabel + '.' + field + ' must be a non-negative integer.');
+            }
+          }
+          if (item.indices !== undefined && (!Array.isArray(item.indices) || item.indices.some(value => !Number.isInteger(value) || value < 0))) {
+            errors.push(selectorLabel + '.indices must be an array of non-negative integers.');
+          }
+        }
+      }
     }
     if (page.extract !== undefined) {
       if (!page.extract || typeof page.extract !== 'object' || typeof page.extract.className !== 'string' || !page.extract.className.trim()) {
