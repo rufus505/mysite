@@ -77,12 +77,16 @@ if (data) {
 
 if (pageMap) {
   if (!Array.isArray(pageMap.pages)) errors.push('data/page-language-map.json: pages must be an array.');
+  const mappedRecordIds = new Set();
+  const sourceCounts = new Map();
   for (const [index, page] of (pageMap.pages || []).entries()) {
     const label = `pages[${index}]`;
     if (!page || typeof page !== 'object') {
       errors.push(`${label} must be an object.`);
       continue;
     }
+    if (mappedRecordIds.has(page.recordId)) errors.push(`${label}: duplicate page-map recordId "${page.recordId}".`);
+    mappedRecordIds.add(page.recordId);
     if (!data?.records?.some(record => record.id === page.recordId)) errors.push(`${label}: unknown recordId "${page.recordId}".`);
     for (const language of ['ja', 'en']) {
       const relativePath = page[language];
@@ -91,13 +95,38 @@ if (pageMap) {
           errors.push(`${label}.${language} must be a path or null.`);
         } else if (!fs.existsSync(path.join(root, relativePath))) {
           errors.push(`${label}.${language} points to missing file: ${relativePath}`);
+        } else {
+          const key = `${language}:${relativePath}`;
+          sourceCounts.set(key, (sourceCounts.get(key) || 0) + 1);
         }
       }
     }
     if (page.translationSource && !fs.existsSync(path.join(root, page.translationSource))) {
       errors.push(`${label}.translationSource points to missing file: ${page.translationSource}`);
     }
+    if (page.extract !== undefined) {
+      if (!page.extract || typeof page.extract !== 'object' || typeof page.extract.className !== 'string' || !page.extract.className.trim()) {
+        errors.push(`${label}.extract.className must be a non-empty string.`);
+      }
+      if (page.extract?.index !== undefined && (!Number.isInteger(page.extract.index) || page.extract.index < 0)) {
+        errors.push(`${label}.extract.index must be a non-negative integer.`);
+      }
+      if (page.extract?.childIndex !== undefined && (!Number.isInteger(page.extract.childIndex) || page.extract.childIndex < 0)) {
+        errors.push(`${label}.extract.childIndex must be a non-negative integer.`);
+      }
+      if (page.extract?.childTag !== undefined && (typeof page.extract.childTag !== 'string' || !/^[a-z][a-z0-9-]*$/i.test(page.extract.childTag))) {
+        errors.push(`${label}.extract.childTag must be a valid HTML tag name.`);
+      }
+    }
     if (!page.ja && !page.en) errors.push(`${label} must define at least one language page.`);
+  }
+  for (const page of pageMap.pages || []) {
+    for (const language of ['ja', 'en']) {
+      const relativePath = page[language];
+      if (relativePath && sourceCounts.get(`${language}:${relativePath}`) > 1 && !page.extract) {
+        errors.push(`${page.recordId}: shared source ${relativePath} requires a record-specific extract scope.`);
+      }
+    }
   }
 }
 
