@@ -124,17 +124,102 @@ function extractBlocks(html, recordId, language, filePath, scope) {
 
 
 function decodeJsString(raw) {
-  return raw.replace(/\\\\(\\\\|["'nt])/g, (_, escaped) => ({
-    '\\\\': '\\\\', '"': '"', "'": "'", n: '\\n', t: '\\t'
-  })[escaped] ?? escaped);
+  return raw.replace(/\\(["'\\nt])/g, (_, escaped) => {
+    if (escaped === 'n') return '\n';
+    if (escaped === 't') return '\t';
+    return escaped;
+  });
 }
 
 function readStringArray(source, variableName, selector) {
-  const variablePattern = new RegExp('\\\\bconst\\\\s+' + variableName + '\\\\s*=\\\\s*\\\\{');
-  const variableMatch = variablePattern.exec(source);
-  if (!variableMatch) throw new Error(`Translation object "${variableName}" was not found.`);
-  const key = JSON.stringify(selector);
-  const propertyPattern = new RegExp(key.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\
+  const variableMarker = 'const ' + variableName + ' = {';
+  const variableStart = source.indexOf(variableMarker);
+  if (variableStart < 0) throw new Error('Translation object "' + variableName + '" was not found.');
+  const keyStart = source.indexOf(JSON.stringify(selector), variableStart + variableMarker.length);
+  if (keyStart < 0) throw new Error('Translation selector "' + selector + '" was not found in ' + variableName + '.');
+  const arrayStart = source.indexOf('[', keyStart);
+  const colon = source.indexOf(':', keyStart);
+  if (arrayStart < 0 || colon < 0 || arrayStart < colon) throw new Error('Invalid translation array for "' + selector + '".');
+
+  let quote = null;
+  let escaped = false;
+  let depth = 1;
+  let end = arrayStart + 1;
+  for (; end < source.length; end++) {
+    const char = source[end];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (char === '\\') escaped = true;
+      else if (char === quote) quote = null;
+      continue;
+    }
+    if (char === '"' || char === "'") quote = char;
+    else if (char === '[') depth++;
+    else if (char === ']') {
+      depth--;
+      if (depth === 0) break;
+    }
+  }
+  if (depth !== 0) throw new Error('Unclosed translation array for "' + selector + '".');
+
+  const arraySource = source.slice(arrayStart + 1, end);
+  const values = [];
+  for (let index = 0; index < arraySource.length; index++) {
+    const delimiter = arraySource[index];
+    if (delimiter !== '"' && delimiter !== "'") continue;
+    let raw = '';
+    let isEscaped = false;
+    for (index++; index < arraySource.length; index++) {
+      const next = arraySource[index];
+      if (isEscaped) {
+        raw += '\\' + next;
+        isEscaped = false;
+      } else if (next === '\\') {
+        isEscaped = true;
+      } else if (next === delimiter) {
+        break;
+      } else {
+        raw += next;
+      }
+    }
+    values.push(decodeJsString(raw));
+  }
+  return values;
+}
+
+function extractTranslatedBlocks(page, recordId, language) {
+  if (!page.translationSource || !Array.isArray(page.translationSelectors)) return [];
+  const sourcePath = path.join(root, page.translationSource);
+  if (!fs.existsSync(sourcePath)) throw new Error('Translation source not found: ' + page.translationSource);
+  const source = fs.readFileSync(sourcePath, 'utf8');
+  const variableName = language === 'en' ? 'englishTranslations' : 'translations';
+  const blocks = [];
+  for (const item of page.translationSelectors) {
+    const values = readStringArray(source, variableName, item.selector);
+    const indices = item.indices || [item.index ?? 0];
+    for (const index of indices) {
+      const content = cleanText(values[index] || '');
+      if (!content) throw new Error('Missing ' + language + ' translation for ' + recordId + ': ' + item.selector + '[' + index + ']');
+      let heading = item.heading || recordId;
+      if (item.headingSelector) {
+        const headings = readStringArray(source, variableName, item.headingSelector);
+        heading = cleanText(headings[item.headingIndex ?? index] || '');
+        if (!heading) throw new Error('Missing translated heading for ' + recordId + ': ' + item.headingSelector);
+      }
+      blocks.push({
+        id: recordId + '-' + language + '-' + String(blocks.length + 1).padStart(2, '0'),
+        language,
+        heading,
+        content,
+        order: blocks.length + 1,
+        keywords: []
+      });
+    }
+  }
+  if (!blocks.length) throw new Error('No translated content extracted for ' + recordId + ' (' + language + ').');
+  return blocks;
+}
+
 let updatedRecords = 0;') + '\\\\s*:\\\\s*\\\\[');
   const propertyMatch = propertyPattern.exec(source.slice(variableMatch.index));
   if (!propertyMatch) throw new Error(`Translation selector "${selector}" was not found in ${variableName}.`);
