@@ -8,7 +8,18 @@
       "translationSource": "script.js",
       "extract": {
         "className": "about-copy"
-      }
+      },
+      "translationSelectors": [
+        {
+          "heading": "Profile",
+          "selector": ".about-copy>p",
+          "indices": [
+            0,
+            1,
+            2
+          ]
+        }
+      ]
     },
     {
       "recordId": "project-yumeuma-ai",
@@ -49,7 +60,15 @@
         "className": "research-side",
         "childTag": "article",
         "childIndex": 0
-      }
+      },
+      "translationSelectors": [
+        {
+          "headingSelector": ".research-side h3",
+          "headingIndex": 0,
+          "selector": ".research-side p",
+          "index": 0
+        }
+      ]
     },
     {
       "recordId": "research-geopolitics",
@@ -60,7 +79,15 @@
         "className": "research-side",
         "childTag": "article",
         "childIndex": 1
-      }
+      },
+      "translationSelectors": [
+        {
+          "headingSelector": ".research-side h3",
+          "headingIndex": 1,
+          "selector": ".research-side p",
+          "index": 1
+        }
+      ]
     },
     {
       "recordId": "research-math-science",
@@ -71,7 +98,15 @@
         "className": "research-side",
         "childTag": "article",
         "childIndex": 2
-      }
+      },
+      "translationSelectors": [
+        {
+          "headingSelector": ".research-side h3",
+          "headingIndex": 2,
+          "selector": ".research-side p",
+          "index": 2
+        }
+      ]
     },
     {
       "recordId": "journal-engineering",
@@ -82,7 +117,15 @@
         "className": "journal-list",
         "childTag": "article",
         "childIndex": 1
-      }
+      },
+      "translationSelectors": [
+        {
+          "headingSelector": ".journal-item h3",
+          "headingIndex": 1,
+          "selector": ".journal-item p",
+          "index": 1
+        }
+      ]
     },
     {
       "recordId": "journal-ai-model",
@@ -93,7 +136,15 @@
         "className": "journal-list",
         "childTag": "article",
         "childIndex": 2
-      }
+      },
+      "translationSelectors": [
+        {
+          "headingSelector": ".journal-item h3",
+          "headingIndex": 2,
+          "selector": ".journal-item p",
+          "index": 2
+        }
+      ]
     },
     {
       "recordId": "journal-mathematics",
@@ -104,7 +155,15 @@
         "className": "journal-list",
         "childTag": "article",
         "childIndex": 3
-      }
+      },
+      "translationSelectors": [
+        {
+          "headingSelector": ".journal-item h3",
+          "headingIndex": 3,
+          "selector": ".journal-item p",
+          "index": 3
+        }
+      ]
     }
   ]
 }
