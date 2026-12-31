@@ -135,7 +135,11 @@ function readStringArray(source, variableName, selector) {
   const variableMarker = 'const ' + variableName + ' = {';
   const variableStart = source.indexOf(variableMarker);
   if (variableStart < 0) throw new Error('Translation object "' + variableName + '" was not found.');
-  const keyStart = source.indexOf(JSON.stringify(selector), variableStart + variableMarker.length);
+  const searchStart = variableStart + variableMarker.length;
+  const singleKeyStart = source.indexOf("'" + selector + "'", searchStart);
+  const doubleKeyStart = source.indexOf('"' + selector + '"', searchStart);
+  const keyCandidates = [singleKeyStart, doubleKeyStart].filter(index => index >= 0);
+  const keyStart = keyCandidates.length ? Math.min(...keyCandidates) : -1;
   if (keyStart < 0) throw new Error('Translation selector "' + selector + '" was not found in ' + variableName + '.');
   const arrayStart = source.indexOf('[', keyStart);
   const colon = source.indexOf(':', keyStart);
