@@ -1,18 +1,110 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "pages": [
-    { "recordId": "profile-overview", "ja": "about.html", "en": null, "translationSource": "script.js" },
-    { "recordId": "project-yumeuma-ai", "ja": "yumeuma-ai.html", "en": null },
-    { "recordId": "project-personal-website", "ja": "projects/personal-website.html", "en": "projects/personal-website-en.html" },
-    { "recordId": "research-human-like-ai", "ja": "projects/human-like-ai.html", "en": "projects/human-like-ai-en.html" },
-    { "recordId": "project-troubleshooting", "ja": "projects/troubleshooting.html", "en": null },
-    { "recordId": "project-echoes-of-the-abyss", "ja": "projects/echoes-of-the-abyss.html", "en": "projects/echoes-of-the-abyss-en.html" },
-    { "recordId": "project-crystal-factory", "ja": "projects/crystal-factory.html", "en": "projects/crystal-factory-en.html" },
-    { "recordId": "research-ai-and-society", "ja": "research.html", "en": null, "translationSource": "script.js" },
-    { "recordId": "research-geopolitics", "ja": "research.html", "en": null, "translationSource": "script.js" },
-    { "recordId": "research-math-science", "ja": "research.html", "en": null, "translationSource": "script.js" },
-    { "recordId": "journal-engineering", "ja": "journal.html", "en": null, "translationSource": "script.js" },
-    { "recordId": "journal-ai-model", "ja": "journal.html", "en": null, "translationSource": "script.js" },
-    { "recordId": "journal-mathematics", "ja": "journal.html", "en": null, "translationSource": "script.js" }
+    {
+      "recordId": "profile-overview",
+      "ja": "about.html",
+      "en": null,
+      "translationSource": "script.js",
+      "extract": {
+        "className": "about-copy"
+      }
+    },
+    {
+      "recordId": "project-yumeuma-ai",
+      "ja": "yumeuma-ai.html",
+      "en": null
+    },
+    {
+      "recordId": "project-personal-website",
+      "ja": "projects/personal-website.html",
+      "en": "projects/personal-website-en.html"
+    },
+    {
+      "recordId": "research-human-like-ai",
+      "ja": "projects/human-like-ai.html",
+      "en": "projects/human-like-ai-en.html"
+    },
+    {
+      "recordId": "project-troubleshooting",
+      "ja": "projects/troubleshooting.html",
+      "en": null
+    },
+    {
+      "recordId": "project-echoes-of-the-abyss",
+      "ja": "projects/echoes-of-the-abyss.html",
+      "en": "projects/echoes-of-the-abyss-en.html"
+    },
+    {
+      "recordId": "project-crystal-factory",
+      "ja": "projects/crystal-factory.html",
+      "en": "projects/crystal-factory-en.html"
+    },
+    {
+      "recordId": "research-ai-and-society",
+      "ja": "research.html",
+      "en": null,
+      "translationSource": "script.js",
+      "extract": {
+        "className": "research-side",
+        "childTag": "article",
+        "childIndex": 0
+      }
+    },
+    {
+      "recordId": "research-geopolitics",
+      "ja": "research.html",
+      "en": null,
+      "translationSource": "script.js",
+      "extract": {
+        "className": "research-side",
+        "childTag": "article",
+        "childIndex": 1
+      }
+    },
+    {
+      "recordId": "research-math-science",
+      "ja": "research.html",
+      "en": null,
+      "translationSource": "script.js",
+      "extract": {
+        "className": "research-side",
+        "childTag": "article",
+        "childIndex": 2
+      }
+    },
+    {
+      "recordId": "journal-engineering",
+      "ja": "journal.html",
+      "en": null,
+      "translationSource": "script.js",
+      "extract": {
+        "className": "journal-list",
+        "childTag": "article",
+        "childIndex": 1
+      }
+    },
+    {
+      "recordId": "journal-ai-model",
+      "ja": "journal.html",
+      "en": null,
+      "translationSource": "script.js",
+      "extract": {
+        "className": "journal-list",
+        "childTag": "article",
+        "childIndex": 2
+      }
+    },
+    {
+      "recordId": "journal-mathematics",
+      "ja": "journal.html",
+      "en": null,
+      "translationSource": "script.js",
+      "extract": {
+        "className": "journal-list",
+        "childTag": "article",
+        "childIndex": 3
+      }
+    }
   ]
 }

@@ -32,19 +32,68 @@ function cleanText(html) {
     .trim();
 }
 
+function findMatchingElement(html, openingMatch) {
+  const tag = openingMatch[1];
+  const start = openingMatch.index;
+  const tokenPattern = new RegExp('<\\/?' + tag + '\\b[^>]*>', 'gi');
+  tokenPattern.lastIndex = start;
+  let depth = 0;
+  let token;
+  while ((token = tokenPattern.exec(html))) {
+    if (/^<\//.test(token[0])) depth--;
+    else if (!/\/>$/.test(token[0])) depth++;
+    if (depth === 0) return html.slice(start, tokenPattern.lastIndex);
+  }
+  throw new Error('Unclosed <' + tag + '> element while applying extraction scope.');
+}
+
+function elementsByClass(html, className) {
+  const matches = [];
+  const openingPattern = /<([a-z][\w:-]*)\b([^>]*)>/gi;
+  let match;
+  while ((match = openingPattern.exec(html))) {
+    const classMatch = match[2].match(/\bclass\s*=\s*["']([^"']*)["']/i);
+    if (!classMatch || !classMatch[1].split(/\s+/).includes(className)) continue;
+    matches.push(findMatchingElement(html, match));
+    openingPattern.lastIndex = match.index + matches[matches.length - 1].length;
+  }
+  return matches;
+}
+
+function applyScope(html, scope, filePath) {
+  if (!scope) return html;
+  if (!scope.className) throw new Error(`Invalid extraction scope for ${filePath}: className is required.`);
+  const matches = elementsByClass(html, scope.className);
+  if (!matches.length) throw new Error(`Extraction scope .${scope.className} not found in ${filePath}.`);
+  const selected = Number.isInteger(scope.index) ? matches[scope.index] : matches[0];
+  if (!selected) throw new Error(`Extraction scope .${scope.className} index ${scope.index} not found in ${filePath}.`);
+  if (!scope.childTag) return selected;
+
+  const childTag = scope.childTag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const childPattern = new RegExp('<(' + childTag + ')\\b[^>]*>', 'gi');
+  const children = [];
+  let match;
+  while ((match = childPattern.exec(selected))) {
+    const element = findMatchingElement(selected, match);
+    children.push(element);
+    childPattern.lastIndex = match.index + element.length;
+  }
+  const child = children[scope.childIndex ?? 0];
+  if (!child) throw new Error(`Child <${scope.childTag}> index ${scope.childIndex ?? 0} not found in .${scope.className} in ${filePath}.`);
+  return child;
+}
+
 function extractMain(html, filePath) {
   const mainMatch = html.match(/<main\b[^>]*\bid\s*=\s*["']main["'][^>]*>([\s\S]*?)<\/main\s*>/i)
     || html.match(/<main\b[^>]*>([\s\S]*?)<\/main\s*>/i);
   if (mainMatch) return mainMatch[1];
-
   const articleMatch = html.match(/<article\b[^>]*class\s*=\s*["'][^"']*article-section[^"']*["'][^>]*>([\s\S]*?)<\/article\s*>/i);
   if (articleMatch) return articleMatch[1];
-
-  throw new Error(`Could not find main/article content in ${filePath}. Add a page-specific extraction override instead of indexing the whole document.`);
+  throw new Error(`Could not find main/article content in ${filePath}.`);
 }
 
-function extractBlocks(html, recordId, language, filePath) {
-  const main = extractMain(html, filePath)
+function extractBlocks(html, recordId, language, filePath, scope) {
+  const main = applyScope(extractMain(html, filePath), scope, filePath)
     .replace(/<(script|style|noscript|svg|template|nav|header|footer|button|form|aside)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ');
   const titleMatch = main.match(/<h1\b[^>]*>([\s\S]*?)<\/h1\s*>/i);
   const defaultHeading = titleMatch ? cleanText(titleMatch[1]) : recordId;
@@ -53,7 +102,6 @@ function extractBlocks(html, recordId, language, filePath) {
   let current = { heading: defaultHeading, html: '' };
   let lastIndex = 0;
   let match;
-
   while ((match = sectionPattern.exec(main))) {
     current.html += main.slice(lastIndex, match.index);
     const body = cleanText(current.html);
@@ -64,24 +112,20 @@ function extractBlocks(html, recordId, language, filePath) {
   current.html += main.slice(lastIndex);
   const finalBody = cleanText(current.html);
   if (finalBody) sections.push({ heading: current.heading, content: finalBody });
-
-  return sections
-    .filter(section => section.content.length >= 20)
-    .map((section, index) => ({
-      id: `${recordId}-${language}-${String(index + 1).padStart(2, '0')}`,
-      language,
-      heading: section.heading,
-      content: section.content,
-      order: index + 1,
-      keywords: []
-    }));
+  return sections.filter(section => section.content.length >= 20).map((section, index) => ({
+    id: `${recordId}-${language}-${String(index + 1).padStart(2, '0')}`,
+    language,
+    heading: section.heading,
+    content: section.content,
+    order: index + 1,
+    keywords: []
+  }));
 }
 
 let updatedRecords = 0;
 for (const page of pageMap.pages) {
   const record = recordsById.get(page.recordId);
   if (!record) throw new Error(`Unknown record in page map: ${page.recordId}`);
-
   const generatedByLanguage = {};
   for (const language of ['ja', 'en']) {
     const relativePath = page[language];
@@ -89,22 +133,21 @@ for (const page of pageMap.pages) {
     const fullPath = path.join(root, relativePath);
     if (!fs.existsSync(fullPath)) throw new Error(`Mapped HTML file not found: ${relativePath}`);
     const html = fs.readFileSync(fullPath, 'utf8');
-    const blocks = extractBlocks(html, record.id, language, relativePath);
-    if (!blocks.length) throw new Error(`No meaningful content blocks extracted from ${relativePath}`);
+    const blocks = extractBlocks(html, record.id, language, relativePath, page.extract);
+    if (!blocks.length) throw new Error(`No meaningful content blocks extracted from ${relativePath} for ${record.id}`);
     generatedByLanguage[language] = {
       fullContent: blocks.map(block => `${block.heading}\n${block.content}`).join('\n\n'),
       blocks
     };
   }
 
-  const override = overrides.records.find(item => item.recordId === record.id);
+  const recordOverrides = overrides.records.filter(item => item.recordId === record.id);
   const existingFull = record.fullContentByLanguage || {};
   const existingBlocks = Array.isArray(record.contentBlocks) ? record.contentBlocks : [];
   const nextFull = { ...existingFull };
   const nextBlocks = existingBlocks.filter(block => !generatedByLanguage[block.language]);
-
   for (const [language, generated] of Object.entries(generatedByLanguage)) {
-    const languageOverride = override?.language === language ? override : null;
+    const languageOverride = recordOverrides.find(item => item.language === language);
     nextFull[language] = languageOverride?.fullContent || generated.fullContent;
     const blocks = languageOverride?.blocks || generated.blocks;
     nextBlocks.push(...blocks.map((block, index) => ({
@@ -115,8 +158,7 @@ for (const page of pageMap.pages) {
       keywords: Array.isArray(block.keywords) ? block.keywords : []
     })));
   }
-
-  if (override && !generatedByLanguage[override.language]) {
+  for (const override of recordOverrides.filter(item => !generatedByLanguage[item.language])) {
     if (override.fullContent) nextFull[override.language] = override.fullContent;
     if (override.blocks) {
       const retained = nextBlocks.filter(block => block.language !== override.language);
@@ -129,7 +171,6 @@ for (const page of pageMap.pages) {
       })));
     }
   }
-
   record.fullContentByLanguage = nextFull;
   record.contentBlocks = nextBlocks;
   updatedRecords++;
