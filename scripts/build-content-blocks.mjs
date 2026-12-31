@@ -122,6 +122,100 @@ function extractBlocks(html, recordId, language, filePath, scope) {
   }));
 }
 
+
+function decodeJsString(raw) {
+  return raw.replace(/\\\\(\\\\|["'nt])/g, (_, escaped) => ({
+    '\\\\': '\\\\', '"': '"', "'": "'", n: '\\n', t: '\\t'
+  })[escaped] ?? escaped);
+}
+
+function readStringArray(source, variableName, selector) {
+  const variablePattern = new RegExp('\\\\bconst\\\\s+' + variableName + '\\\\s*=\\\\s*\\\\{');
+  const variableMatch = variablePattern.exec(source);
+  if (!variableMatch) throw new Error(`Translation object "${variableName}" was not found.`);
+  const key = JSON.stringify(selector);
+  const propertyPattern = new RegExp(key.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\
+let updatedRecords = 0;') + '\\\\s*:\\\\s*\\\\[');
+  const propertyMatch = propertyPattern.exec(source.slice(variableMatch.index));
+  if (!propertyMatch) throw new Error(`Translation selector "${selector}" was not found in ${variableName}.`);
+  const start = variableMatch.index + propertyMatch.index + propertyMatch[0].length;
+  let quote = null;
+  let escaped = false;
+  let depth = 1;
+  let end = start;
+  for (; end < source.length; end++) {
+    const char = source[end];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (char === '\\\\') escaped = true;
+      else if (char === quote) quote = null;
+      continue;
+    }
+    if (char === '"' || char === "'" || char === '`') quote = char;
+    else if (char === '[') depth++;
+    else if (char === ']' && --depth === 0) break;
+  }
+  if (depth !== 0) throw new Error(`Unclosed translation array for "${selector}".`);
+  const arraySource = source.slice(start, end);
+  const values = [];
+  for (let index = 0; index < arraySource.length; index++) {
+    const char = arraySource[index];
+    if (char !== '"' && char !== "'" && char !== '`') continue;
+    const delimiter = char;
+    let raw = '';
+    let isEscaped = false;
+    index++;
+    for (; index < arraySource.length; index++) {
+      const next = arraySource[index];
+      if (isEscaped) {
+        raw += '\\\\' + next;
+        isEscaped = false;
+      } else if (next === '\\\\') {
+        isEscaped = true;
+      } else if (next === delimiter) {
+        break;
+      } else {
+        raw += next;
+      }
+    }
+    values.push(decodeJsString(raw));
+  }
+  return values;
+}
+
+function extractTranslatedBlocks(page, recordId, language) {
+  if (!page.translationSource || !Array.isArray(page.translationSelectors)) return [];
+  const sourcePath = path.join(root, page.translationSource);
+  if (!fs.existsSync(sourcePath)) throw new Error(`Translation source not found: ${page.translationSource}`);
+  const source = fs.readFileSync(sourcePath, 'utf8');
+  const variableName = language === 'en' ? 'englishTranslations' : 'translations';
+  const blocks = [];
+  for (const item of page.translationSelectors) {
+    const values = readStringArray(source, variableName, item.selector);
+    const indices = item.indices || [item.index ?? 0];
+    for (const index of indices) {
+      const content = cleanText(values[index] || '');
+      if (!content) throw new Error(`Missing ${language} translation for ${recordId}: ${item.selector}[${index}]`);
+      let heading = item.heading || recordId;
+      if (item.headingSelector) {
+        const headings = readStringArray(source, variableName, item.headingSelector);
+        heading = cleanText(headings[item.headingIndex ?? index] || '');
+        if (!heading) throw new Error(`Missing translated heading for ${recordId}: ${item.headingSelector}[${item.headingIndex ?? index}]`);
+      }
+      blocks.push({
+        id: `${recordId}-${language}-${String(blocks.length + 1).padStart(2, '0')}`,
+        language,
+        heading,
+        content,
+        order: blocks.length + 1,
+        keywords: []
+      });
+    }
+  }
+  if (!blocks.length) throw new Error(`No translated content extracted for ${recordId} (${language}).`);
+  return blocks;
+}
+
 let updatedRecords = 0;
 for (const page of pageMap.pages) {
   const record = recordsById.get(page.recordId);
@@ -137,6 +231,14 @@ for (const page of pageMap.pages) {
     if (!blocks.length) throw new Error(`No meaningful content blocks extracted from ${relativePath} for ${record.id}`);
     generatedByLanguage[language] = {
       fullContent: blocks.map(block => `${block.heading}\n${block.content}`).join('\n\n'),
+      blocks
+    };
+  }
+
+  if (!generatedByLanguage.en && page.translationSource && page.translationSelectors?.length) {
+    const blocks = extractTranslatedBlocks(page, record.id, 'en');
+    generatedByLanguage.en = {
+      fullContent: blocks.map(block => `${block.heading}\\n${block.content}`).join('\\n\\n'),
       blocks
     };
   }
