@@ -1,0 +1,45 @@
+name: Portfolio content data validation
+
+on:
+  pull_request:
+    paths:
+      - "portfolio-data.json"
+      - "data/**"
+      - "scripts/build-content-blocks.mjs"
+      - "scripts/validate-portfolio-data.mjs"
+      - "tests/portfolio-search-schema-invariance.test.mjs"
+      - "**/*.html"
+      - ".github/workflows/content-data-validation.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "portfolio-data.json"
+      - "data/**"
+      - "scripts/build-content-blocks.mjs"
+      - "scripts/validate-portfolio-data.mjs"
+      - "tests/portfolio-search-schema-invariance.test.mjs"
+      - "**/*.html"
+      - ".github/workflows/content-data-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: content-data-validation-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-content-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate portfolio content data
+        run: node scripts/validate-portfolio-data.mjs
+      - name: Verify search schema invariance
+        run: node tests/portfolio-search-schema-invariance.test.mjs
